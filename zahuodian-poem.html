@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每日一诗 · 杂货店 · 给聆遇的游乐园</title>
+<meta name="description" content="现代诗与古诗，每日随机一首。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+<style>
+:root{
+  --ink:#2b2320;
+  --ink-soft:#6b5b53;
+  --paper:#fbf6ef;
+  --line:rgba(43,35,32,.14);
+  --accent:#c2707f;
+  --accent-soft:rgba(194,112,127,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:#ece2d7}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:transparent;
+  line-height:1.72;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 18% 8%,#f7dce6,transparent 62%),
+    radial-gradient(55% 60% at 88% 26%,#d7e4f6,transparent 64%),
+    radial-gradient(70% 60% at 50% 100%,#f3e6d6,transparent 70%),
+    #ece2d7;
+}
+main{
+  position:relative;z-index:1;
+  max-width:720px;margin:0 auto;
+  padding:clamp(20px,4vh,40px) clamp(16px,4.5vw,32px) 80px;
+}
+.back{
+  display:inline-flex;align-items:center;
+  font-size:13px;letter-spacing:.09em;
+  color:var(--ink-soft);text-decoration:none;
+  padding:5px 0;margin:0 0 16px;
+  transition:color .18s ease;
+}
+.back:hover{color:var(--ink)}
+.head h1{
+  font-family:var(--font-body);
+  font-size:clamp(25px,4.4vw,33px);
+  font-weight:normal;letter-spacing:.26em;line-height:1.12;
+  margin:0;
+}
+.head-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.mail-link{
+  flex:none;font-size:11.5px;letter-spacing:.14em;
+  color:var(--ink-soft);text-decoration:none;
+  background:rgba(255,255,255,.42);
+  border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.mail-link:hover{background:rgba(255,255,255,.95);color:var(--ink);border-color:rgba(43,35,32,.28)}
+.head .sub{
+  font-size:11px;letter-spacing:.34em;
+  color:rgba(107,91,83,.68);margin:7px 0 0;
+}
+.head .intro{
+  margin:16px 0 0;
+  font-size:clamp(13px,1.6vw,14.5px);
+  color:var(--ink-soft);letter-spacing:.03em;line-height:1.85;
+}
+/* ---------------- 顶栏：现代诗 / 古诗 ---------------- */
+.tabs{
+  display:flex;gap:6px;
+  margin:clamp(18px,3.4vh,26px) 0 0;
+  padding:4px;
+  background:rgba(253,249,242,.62);
+  border:1px solid var(--line);
+  border-radius:999px;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.tab{
+  flex:1 1 0;
+  font:inherit;font-size:13.5px;letter-spacing:.24em;
+  color:var(--ink-soft);
+  background:transparent;border:0;border-radius:999px;
+  padding:9px 6px;cursor:pointer;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{
+  color:var(--ink);
+  background:rgba(255,252,247,.95);
+  box-shadow:0 6px 16px rgba(84,60,52,.10);
+}
+.tab .n{
+  display:inline-block;margin-left:4px;
+  font-size:10.5px;letter-spacing:.06em;
+  color:rgba(107,91,83,.55);
+}
+/* ---------------- 搜索 ---------------- */
+.find{
+  display:flex;gap:9px;align-items:center;
+  margin:14px 0 0;
+}
+.find input{
+  flex:1 1 auto;min-width:0;
+  font:inherit;font-size:14px;letter-spacing:.02em;
+  color:var(--ink);
+  background:rgba(255,255,255,.74);
+  border:1px solid var(--line);border-radius:999px;
+  padding:10px 16px;outline:none;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .2s ease,background .2s ease;
+}
+.find input::placeholder{color:rgba(107,91,83,.5)}
+.find input:focus{border-color:rgba(43,35,32,.32);background:#fff}
+.find .go{
+  flex:0 0 auto;
+  font:inherit;font-size:13px;letter-spacing:.1em;
+  color:#fff;background:var(--accent);
+  border:0;border-radius:999px;
+  padding:10px 18px;cursor:pointer;
+  box-shadow:0 8px 18px rgba(194,112,127,.24);
+  transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+}
+.find .go:hover{transform:translateY(-1px);box-shadow:0 11px 22px rgba(194,112,127,.3)}
+.find .go:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+/* ---------------- 日期 ---------------- */
+.dayline{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin:clamp(17px,3vh,24px) 0 0;
+  font-size:11.5px;letter-spacing:.2em;
+  color:rgba(107,91,83,.72);
+}
+.dayline .dot{opacity:.5}
+.dayline .tag{color:var(--accent);letter-spacing:.16em}
+.dayline .cnt{margin-left:auto;font-size:10.5px;letter-spacing:.1em;color:rgba(107,91,83,.5)}
+/* ---------------- 诗卡 ---------------- */
+.poem{
+  position:relative;
+  margin:clamp(13px,2.4vh,18px) 0 0;
+  padding:clamp(22px,4.4vw,34px) clamp(18px,4.6vw,30px);
+  background:
+    linear-gradient(180deg,rgba(255,252,246,.96),rgba(252,246,236,.92)),
+    radial-gradient(120% 80% at 50% 0%,#fffdf8,transparent 70%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 18px 40px rgba(84,60,52,.10);
+  -webkit-backdrop-filter:blur(10px) saturate(1.04);
+  backdrop-filter:blur(10px) saturate(1.04);
+  animation:card-in .3s ease both;
+}
+@keyframes card-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.poem::before{
+  content:"";position:absolute;left:50%;top:14px;
+  width:26px;height:2px;margin-left:-13px;
+  background:rgba(194,112,127,.4);border-radius:2px;
+}
+.poem h2{
+  font-family:var(--font-body);
+  font-size:clamp(20px,3.4vw,25px);
+  font-weight:normal;letter-spacing:.14em;
+  line-height:1.4;text-align:center;
+  margin:8px 0 0;
+}
+.poem .pMeta{
+  text-align:center;
+  font-size:12px;letter-spacing:.14em;
+  color:rgba(107,91,83,.8);
+  margin:8px 0 0;
+}
+.poem .pBody{
+  margin:clamp(18px,3.2vh,26px) 0 0;
+  white-space:pre-wrap;
+  font-size:clamp(14.5px,1.9vw,16px);
+  line-height:2.1;
+  letter-spacing:.05em;
+  color:#3a302b;
+  word-break:break-word;
+}
+.poem.ancient .pBody{
+  text-align:center;
+  line-height:2.2;
+  letter-spacing:.1em;
+}
+.poem .pBody.bad{
+  text-align:center;color:rgba(107,91,83,.72);
+  font-size:13.5px;letter-spacing:.06em;line-height:1.9;
+}
+.poem .pFoot{
+  margin:clamp(16px,2.6vh,22px) 0 0;
+  text-align:center;
+  font-size:10.5px;letter-spacing:.2em;
+  color:rgba(107,91,83,.5);
+}
+.poem .pFoot .again{
+  font:inherit;font-size:10.5px;letter-spacing:.14em;
+  color:var(--accent);background:none;border:0;border-bottom:1px solid rgba(194,112,127,.35);
+  padding:0 0 1px;cursor:pointer;
+}
+/* ---------------- 古诗讲解（白话 · 作者 · 背景） ---------------- */
+.xl-bar{
+  margin:14px 0 0;
+  display:flex;justify-content:flex-end;
+}
+.xl-btn{
+  font:inherit;font-size:11.5px;letter-spacing:.14em;
+  color:var(--ink-soft);
+  background:rgba(255,255,255,.42);
+  border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.xl-btn:hover:not(:disabled){background:rgba(255,255,255,.95);color:var(--ink);border-color:rgba(43,35,32,.28)}
+.xl-btn:disabled{opacity:.55;cursor:default}
+.xl{
+  margin:12px 0 0;
+  padding:14px 16px;
+  background:rgba(255,255,255,.5);
+  border:1px solid var(--line);border-radius:14px;
+  text-align:left;
+  animation:xl-in .3s ease both;
+}
+.xl[hidden],.xl-btn[hidden]{display:none}
+@keyframes xl-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.xl-i+.xl-i{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(43,35,32,.1)}
+.xl-k{display:block;font-size:10.5px;letter-spacing:.2em;color:rgba(107,91,83,.62);margin:0 0 3px}
+.xl-v{font-size:13.5px;line-height:1.95;color:var(--ink);white-space:pre-wrap}
+.xl-err{font-size:13px;line-height:1.9;color:var(--accent)}
+.xl:not(.is-err) .xl-err{display:none}
+.xl.is-err .xl-i{display:none}
+/* ---------------- 动作 ---------------- */
+.acts{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin:16px 0 0;
+}
+.btn{
+  font:inherit;font-size:13px;letter-spacing:.12em;
+  color:var(--ink);
+  background:rgba(255,252,247,.82);
+  border:1px solid var(--line);border-radius:999px;
+  padding:10px 20px;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.95);box-shadow:0 8px 18px rgba(84,60,52,.08)}
+.btn:active{transform:none}
+.btn.ghost{background:rgba(255,255,255,.42)}
+/* ---------------- 结果 ---------------- */
+.rhead{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin:clamp(17px,3vh,24px) 0 0;
+}
+.rhead .sum{font-size:12px;letter-spacing:.16em;color:rgba(107,91,83,.78)}
+.rhead .clear{
+  margin-left:auto;
+  font:inherit;font-size:11.5px;letter-spacing:.1em;
+  color:var(--ink-soft);background:none;border:0;
+  border-bottom:1px solid rgba(107,91,83,.28);
+  padding:0 0 1px;cursor:pointer;
+}
+.rmsg{
+  margin:9px 0 0;font-size:11.5px;letter-spacing:.06em;
+  color:rgba(107,91,83,.6);min-height:1.2em;
+}
+.hits{
+  list-style:none;
+  display:flex;flex-direction:column;gap:8px;
+  margin:12px 0 0;
+}
+.hits li{animation:hit-in .22s ease both}
+@keyframes hit-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hit{
+  display:block;width:100%;text-align:left;
+  font:inherit;color:inherit;
+  background:rgba(253,249,242,.82);
+  border:1px solid var(--line);border-radius:14px;
+  padding:12px 15px;cursor:pointer;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.hit:hover{background:rgba(255,255,255,.95);transform:translateY(-1px);box-shadow:0 10px 22px rgba(84,60,52,.08)}
+.hit .t{font-size:14.5px;letter-spacing:.08em}
+.hit .m{font-size:11px;letter-spacing:.12em;color:rgba(107,91,83,.7);margin-top:2px}
+.hit .x{
+  font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin-top:5px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+/* ---------------- 读诗 ---------------- */
+.linkback{
+  display:inline-flex;align-items:center;
+  font:inherit;font-size:12px;letter-spacing:.12em;
+  color:var(--ink-soft);background:none;border:0;
+  padding:2px 0;margin:clamp(15px,2.6vh,20px) 0 0;cursor:pointer;
+}
+.linkback:hover{color:var(--ink)}
+/* ---------------- 空态 ---------------- */
+.empty{
+  margin:18px 0 0;font-size:13px;letter-spacing:.04em;
+  color:var(--ink-soft);line-height:1.9;
+}
+.empty code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:11.5px;background:rgba(255,255,255,.6);
+  border:1px solid rgba(43,35,32,.1);border-radius:6px;
+  padding:1px 5px;
+}
+/* ---------------- 翻页 ---------------- */
+.pager{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:16px 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink-soft);
+}
+.pager button{
+  font:inherit;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(253,249,242,.9);
+  color:var(--ink-soft);cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.pager button:hover:not(:disabled){background:rgba(255,255,255,.95);color:var(--ink)}
+.pager button:disabled{opacity:.38;cursor:default}
+.pginfo{letter-spacing:.08em}
+.pgjump{margin-left:auto;display:flex;align-items:center;gap:5px}
+.pgjump input{
+  width:56px;font:inherit;text-align:center;padding:5px 4px;
+  border:1px solid var(--line);border-radius:8px;
+  background:rgba(255,255,255,.75);color:var(--ink);
+}
+@media (prefers-reduced-motion:reduce){
+  .poem,.hits li{animation:none}
+  .xl{animation:none}
+  .tab,.btn,.hit,.find .go,.back,.pager button,.xl-btn{transition:none}
+  .btn:hover,.hit:hover,.find .go:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main class="page">
+  <a class="back" id="back" href="zahuodian.html">‹ 回杂货店</a>
+  <header class="head">
+    <div class="head-row">
+      <h1>每日一诗</h1>
+      <a class="mail-link" href="zahuodian-poem-mail.html">邮件服务</a>
+    </div>
+    <div class="sub">A POEM A DAY</div>
+    <p class="intro">现代诗与古诗，每日随机一首。</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="诗库">
+    <button class="tab" id="tabModern" role="tab" aria-selected="true" data-tab="modern" type="button">现代诗<span class="n" data-n="modern"></span></button>
+    <button class="tab" id="tabAncient" role="tab" aria-selected="false" data-tab="ancient" type="button">古诗<span class="n" data-n="ancient"></span></button>
+  </div>
+
+  <div class="find">
+    <input id="q" type="search" placeholder="搜诗名、作者、诗句" aria-label="搜索诗句" autocomplete="off" spellcheck="false">
+    <button class="go" id="go" type="button">找</button>
+  </div>
+
+  <section id="todayView">
+    <div class="dayline">
+      <span id="dayDate">—</span>
+      <span class="dot">·</span>
+      <span class="tag" id="dayTag">今日</span>
+      <span class="cnt" id="dayCnt"></span>
+    </div>
+    <article class="poem" id="poemCard">
+      <h2 id="pTitle">—</h2>
+      <p class="pMeta" id="pMeta"></p>
+      <div class="pBody" id="pBody">正在取诗……</div>
+      <p class="pFoot" id="pFoot"></p>
+      <div class="xl-bar"><button class="xl-btn" id="pXlBtn" type="button" hidden>智能翻译</button></div>
+      <div class="xl" id="pXl" hidden>
+        <div class="xl-i"><span class="xl-k">白话</span><p class="xl-v" id="pXlT"></p></div>
+        <div class="xl-i"><span class="xl-k">作者</span><p class="xl-v" id="pXlA"></p></div>
+        <div class="xl-i"><span class="xl-k">背景</span><p class="xl-v" id="pXlB"></p></div>
+        <p class="xl-err" id="pXlErr"></p>
+      </div>
+    </article>
+    <div class="acts">
+      <button class="btn" id="rand" type="button">随机一首</button>
+    </div>
+  </section>
+
+  <section id="resultsView" hidden>
+    <div class="rhead">
+      <span class="sum" id="rSum">找到 0 首</span>
+      <button class="clear" id="rClear" type="button">回今日</button>
+    </div>
+    <p class="rmsg" id="rMsg" role="status" aria-live="polite"></p>
+    <ol class="hits" id="hits"></ol>
+    <nav class="pager" id="pager" hidden aria-label="翻页">
+      <button id="pgPrev" type="button">‹ 上一页</button>
+      <span class="pginfo" id="pgInfo">第 1 / 1 页</span>
+      <button id="pgNext" type="button">下一页 ›</button>
+      <label class="pgjump">到第 <input id="pgTo" type="number" min="1" inputmode="numeric" aria-label="跳到第几页">页</label>
+    </nav>
+  </section>
+
+  <section id="readingView" hidden>
+    <button class="linkback" id="rBack" type="button">‹ 回搜索结果</button>
+    <article class="poem" id="readCard">
+      <h2 id="rTitle">—</h2>
+      <p class="pMeta" id="rMeta"></p>
+      <div class="pBody" id="rBody"></div>
+      <p class="pFoot" id="rFoot"></p>
+      <div class="xl-bar"><button class="xl-btn" id="rXlBtn" type="button" hidden>智能翻译</button></div>
+      <div class="xl" id="rXl" hidden>
+        <div class="xl-i"><span class="xl-k">白话</span><p class="xl-v" id="rXlT"></p></div>
+        <div class="xl-i"><span class="xl-k">作者</span><p class="xl-v" id="rXlA"></p></div>
+        <div class="xl-i"><span class="xl-k">背景</span><p class="xl-v" id="rXlB"></p></div>
+        <p class="xl-err" id="rXlErr"></p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     诗库放在腾讯云 COS 公开桶（lingyu-park）：
+       poems/manifest.json
+       poems/<modern|ancient>/<卷号>.json     ← 每卷是一个数组
+       poems/<modern|ancient>/<id>.txt       ← 每首的正文
+
+     manifest 形状：
+     {
+       "updated": "2026-11-21",
+       "tabs": {
+         "modern":  { "count": 12000, "shards": [ {"p":"poems/modern/00.json","n":200}, … ] },
+         "ancient": { "count": 310000, "shards": [ … ] }
+       }
+     }
+     每首：{ "i":"m0001", "t":"题目", "a":"作者", "d":"年份或朝代", "x":"首句", "f":"poems/modern/m0001.txt" }
+     正文也可以直接写在 "text" 里（示例语料就是这么放的）。
+     ========================================================== */
+  var BASE = "https://lingyu-park-1512583080.cos.ap-guangzhou.myqcloud.com";
+  var MANIFEST_URL = BASE + "/poems/manifest.json";
+
+  var DEMO = {
+    modern: [
+      { i: "d-m1", t: "偶然", a: "徐志摩", d: "1926", x: "我是天空里的一片云",
+        text: "我是天空里的一片云，\n偶尔投影在你的波心——\n你不必讶异，\n更无须欢喜——\n在转瞬间消灭了踪影。\n\n你我相逢在黑夜的海上，\n你有你的，我有我的，方向；\n你记得也好，\n最好你忘掉，\n在这交会时互放的光亮！" },
+      { i: "d-m2", t: "月夜", a: "沈尹默", d: "1918", x: "霜风呼呼的吹着",
+        text: "霜风呼呼的吹着，\n月光明明的照着。\n我和一株顶高的树并排立着，\n却没有靠着。" },
+      { i: "d-m3", t: "葬我", a: "朱湘", d: "1926", x: "葬我在荷花池内",
+        text: "葬我在荷花池内，\n耳边有水蚓拖声，\n在绿荷叶的灯上\n萤火虫时暗时明——\n\n葬我在马缨花下，\n永作着芬芳的梦——\n葬我在泰山之巅，\n风声呜咽过孤松——\n\n不然，就烧我成灰，\n投入泛滥的春江，\n与落花一同漂去\n无人知道的地方。" },
+      { i: "d-m4", t: "希望", a: "胡适", d: "1921", x: "我从山中来，带着兰花草",
+        text: "我从山中来，带着兰花草。\n种在小园中，希望花开早。\n一日看三回，看得花时过。\n兰花却依然，苞也无一个。\n\n眼见秋天到，移兰入暖房。\n朝朝频顾惜，夜夜不能忘。\n但愿花开早，能将宿愿偿。\n满庭花簇簇，开得许多香。" }
+    ],
+    ancient: [
+      { i: "d-a1", t: "静夜思", a: "李白", d: "唐", x: "床前明月光",
+        text: "床前明月光，疑是地上霜。\n举头望明月，低头思故乡。" },
+      { i: "d-a2", t: "春晓", a: "孟浩然", d: "唐", x: "春眠不觉晓",
+        text: "春眠不觉晓，处处闻啼鸟。\n夜来风雨声，花落知多少。" },
+      { i: "d-a3", t: "登鹳雀楼", a: "王之涣", d: "唐", x: "白日依山尽",
+        text: "白日依山尽，黄河入海流。\n欲穷千里目，更上一层楼。" },
+      { i: "d-a4", t: "江雪", a: "柳宗元", d: "唐", x: "千山鸟飞绝",
+        text: "千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。" },
+      { i: "d-a5", t: "相思", a: "王维", d: "唐", x: "红豆生南国",
+        text: "红豆生南国，春来发几枝。\n愿君多采撷，此物最相思。" },
+      { i: "d-a6", t: "天净沙 · 秋思", a: "马致远", d: "元", x: "枯藤老树昏鸦",
+        text: "枯藤老树昏鸦，\n小桥流水人家，\n古道西风瘦马。\n夕阳西下，\n断肠人在天涯。" }
+    ]
+  };
+
+  var st = { v: "today", tab: "modern", q: "", poem: null, random: false };
+  var manifest = null;
+  var mode = "demo";
+  var shardCache = {};
+  var indexCache = {};
+  var indexLoading = {};
+  var seen = {};
+  var seq = 0;
+  var searchSeq = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function getJSON(url, ms, cacheMode) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error("timeout"));
+      }, ms || 10000);
+      fetch(url, { cache: cacheMode || "no-store", signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (d) {
+        if (done) return; done = true; clearTimeout(timer); resolve(d);
+      }).catch(function (e) {
+        if (done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+
+  function getText(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error("timeout"));
+      }, ms || 12000);
+      fetch(url, { cache: "force-cache", signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.text();
+      }).then(function (t) {
+        if (done) return; done = true; clearTimeout(timer);
+        resolve(String(t || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"));
+      }).catch(function (e) {
+        if (done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+
+  function hash32(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function cnDate(d) {
+    return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  }
+  var WEEK = "日一二三四五六";
+
+  /* ---------------- 诗库元信息 ---------------- */
+  function tabMeta(tab) {
+    if (mode === "demo") {
+      return { count: DEMO[tab].length, demo: true, shards: [], index: "" };
+    }
+    var t = manifest && manifest.tabs && manifest.tabs[tab];
+    if (!t) return { count: 0, shards: [], index: "" };
+    var shards = Array.isArray(t.shards) ? t.shards : [];
+    var n = Number(t.count);
+    if (!n) {
+      n = 0;
+      for (var i = 0; i < shards.length; i++) n += Number(shards[i].n) || 0;
+    }
+    return { count: n, shards: shards, index: t.index || "", demo: false };
+  }
+
+  function shardURL(p) {
+    var u = /^https?:/i.test(p) ? p : BASE + "/" + String(p).replace(/^\/+/, "");
+    // 带上 manifest 版本号：库里有增删时旧的分卷缓存会自然失效
+    var v = encodeURIComponent((manifest && manifest.updated) || "1");
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + v;
+  }
+
+  function getShard(tab, p) {
+    var key = tab + "|" + p;
+    if (shardCache[key]) return shardCache[key];
+    shardCache[key] = getJSON(shardURL(p), 12000).then(function (arr) {
+      if (!Array.isArray(arr)) throw new Error("bad shard");
+      for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].i) seen[arr[i].i] = arr[i];
+      return arr;
+    });
+    shardCache[key]["catch"](function () { delete shardCache[key]; });
+    return shardCache[key];
+  }
+
+  // 搜索索引：每首只放题目/作者/朝代/首句 + 全局序号，按栏一个文件
+  // 真库第一次搜的时候取回来（古诗约 13MB gzip），之后本页缓存
+  function loadIndex(tab) {
+    if (indexCache[tab]) return Promise.resolve(indexCache[tab]);
+    if (indexLoading[tab]) return indexLoading[tab];
+    var meta = tabMeta(tab);
+    if (!meta.index) return Promise.resolve(null);
+    // 索引文件也按 manifest 的更新日期带版本号（shardURL 已统一加），浏览器可以放心缓存
+    var url = shardURL(meta.index);
+    indexLoading[tab] = getJSON(url, 60000, "force-cache").then(function (arr) {
+      if (!Array.isArray(arr)) throw new Error("bad index");
+      // 原样存数组，不把 34 万首全变成对象，省内存；只在命中时拼结果
+      indexCache[tab] = arr;
+      return arr;
+    }).catch(function (e) {
+      delete indexLoading[tab];
+      throw e;
+    });
+    return indexLoading[tab];
+  }
+
+  // 把「总第几条」翻成「哪一卷的第几条」
+  function itemAt(tab, idx) {
+    var meta = tabMeta(tab);
+    if (meta.demo) return Promise.resolve(DEMO[tab][idx] || null);
+    var acc = 0;
+    for (var i = 0; i < meta.shards.length; i++) {
+      var sh = meta.shards[i];
+      var n = Number(sh.n) || 0;
+      if (idx < acc + n) {
+        var want = idx - acc;
+        return getShard(tab, sh.p).then(function (list) { return list[want] || null; });
+      }
+      acc += n;
+    }
+    return Promise.resolve(null);
+  }
+
+  // 每日一首：日期当种子，同一天刷新不变，过零点自然换
+  // 同时和最近几天错开——确定性算法，同一天谁来算都是同一首，不存在「本机历史」
+  function dailyIndex(tab, day) {
+    var meta = tabMeta(tab);
+    var n = meta.count || 0;
+    if (!n) return 0;
+    var idx = hash32(tab + "|" + ymd(day)) % n;
+    var keep = Math.min(5, Math.max(1, n - 2));
+    var guard = 0;
+    while (guard++ < n) {
+      var clash = false;
+      for (var k = 1; k <= keep; k++) {
+        var d2 = new Date(day.getTime() - k * 86400000);
+        if (hash32(tab + "|" + ymd(d2)) % n === idx) { clash = true; break; }
+      }
+      if (!clash) break;
+      idx = (idx + 1) % n;
+    }
+    return idx;
+  }
+
+  var recentRandom = { modern: [], ancient: [] };
+  function randomIndex(tab, avoid) {
+    var n = tabMeta(tab).count || 0;
+    if (n <= 1) return 0;
+    var seen = recentRandom[tab] || (recentRandom[tab] = []);
+    // 记住最近抽过的几首，别让「随机一首」连着撞同一批诗
+    var maxKeep = Math.min(5, Math.max(1, n - 2));
+    var bad = {};
+    if (typeof avoid === "number" && avoid >= 0) bad[avoid] = 1;
+    for (var k = 0; k < seen.length; k++) bad[seen[k]] = 1;
+    var idx = Math.floor(Math.random() * n);
+    var guard = 0;
+    while (bad[idx] && guard++ < 30) idx = Math.floor(Math.random() * n);
+    if (bad[idx]) {
+      // 极小概率连撞：从当前点往后找最近一首没抽过的
+      for (var j = 1; j <= 30; j++) {
+        var t = (idx + j) % n;
+        if (!bad[t]) { idx = t; break; }
+      }
+    }
+    seen.push(idx);
+    while (seen.length > maxKeep) seen.shift();
+    return idx;
+  }
+
+  /* ---------------- 取正文 ---------------- */
+  function poemText(item) {
+    if (!item) return Promise.resolve("");
+    if (typeof item.text === "string" && item.text) return Promise.resolve(item.text);
+    if (item.__text) return Promise.resolve(item.__text);
+    if (!item.f) return Promise.resolve("");
+    return getText(shardURL(item.f), 12000).then(function (t) {
+      item.__text = t;
+      return t;
+    }, function () { return ""; });
+  }
+
+  /* ---------------- 古诗讲解：白话 · 作者 · 背景 ---------------- */
+  var xlCache = {};
+  var xlBusy = false;
+
+  function xlKey(item) {
+    if (!item) return "";
+    return item.i || ((item.t || "") + "|" + (item.a || ""));
+  }
+
+  function xlNodes(p) {
+    return {
+      box: $(p + "Xl"), btn: $(p + "XlBtn"),
+      t: $(p + "XlT"), a: $(p + "XlA"), b: $(p + "XlB"), err: $(p + "XlErr")
+    };
+  }
+
+  // 换一首诗：收起上次的讲解，按钮回到原样
+  function xlReset(p) {
+    var u = xlNodes(p);
+    if (!u.box) return;
+    u.box.hidden = true;
+    u.box.classList.remove("is-err");
+    u.btn.disabled = false;
+    u.btn.textContent = "智能翻译";
+  }
+
+  // 只有古诗才显示这个按钮
+  function xlSync(p, tab) {
+    var u = xlNodes(p);
+    if (!u.btn) return;
+    u.btn.hidden = tab !== "ancient";
+    if (u.btn.hidden) u.box.hidden = true;
+  }
+
+  function xlPaint(p, data) {
+    var u = xlNodes(p);
+    u.box.classList.remove("is-err");
+    u.t.textContent = data.translation || "（这一首的译文没拿到，再试一次吧）";
+    u.a.textContent = data.author || "（没有查到可靠的作者信息）";
+    u.b.textContent = data.background || "（写作背景不详）";
+    u.box.hidden = false;
+    u.btn.textContent = "收起";
+  }
+
+  function xlFail(p, msg) {
+    var u = xlNodes(p);
+    u.box.classList.add("is-err");
+    u.err.textContent = msg || "笺注没出来，再试一次。";
+    u.box.hidden = false;
+    u.btn.textContent = "再试一次";
+  }
+
+  function xlAsk(p, item) {
+    var u = xlNodes(p);
+    if (!u.btn || u.btn.hidden || !item) return;
+    // 已经展开：再点一下就收起来
+    if (!u.box.hidden) {
+      u.box.hidden = true;
+      u.box.classList.remove("is-err");
+      u.btn.textContent = "智能翻译";
+      return;
+    }
+    var k = xlKey(item);
+    if (k && xlCache[k]) { xlPaint(p, xlCache[k]); return; }
+    if (xlBusy) return;
+
+    var sb = sbConf();
+    var tokP = (window.Park && window.Park.session) ? window.Park.session() : Promise.resolve(null);
+    xlBusy = true;
+    u.btn.disabled = true;
+    u.btn.textContent = "请稍等";
+
+    Promise.all([poemText(item), tokP]).then(function (arr) {
+      var text = arr[0], s = arr[1];
+      if (!text) throw new Error("这首诗的正文没取到，换一首试试。");
+      if (!s || !s.access_token) throw new Error("登录状态失效了，重新登录一下吧。");
+      if (!sb || !sb.url || !sb.key) throw new Error("页面没连上后台，刷新一下再试。");
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 100000);
+      return fetch(sb.url + "/functions/v1/zahuodian-tool", {
+        method: "POST",
+        headers: {
+          "apikey": sb.key,
+          "Authorization": "Bearer " + s.access_token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "poem_explain",
+          title: item.t || "", author: item.a || "", dynasty: item.d || "", text: text
+        }),
+        signal: ctrl.signal
+      }).then(function (r) {
+        clearTimeout(timer);
+        return r.json().then(function (j) {
+          return { ok: r.ok, status: r.status, j: j };
+        }, function () {
+          return { ok: r.ok, status: r.status, j: null };
+        });
+      }, function (e) {
+        clearTimeout(timer);
+        throw e;
+      });
+    }).then(function (res) {
+      var j = res.j || {};
+      if (!res.ok || !j.ok) {
+        throw new Error(j.msg || (res.status === 429 ? "问得太急了，歇一会儿再来。" : "笺注没出来，再试一次。"));
+      }
+      var data = {
+        translation: j.translation || "",
+        author: j.author || "",
+        background: j.background || ""
+      };
+      if (k) xlCache[k] = data;
+      xlPaint(p, data);
+    }).catch(function (e) {
+      var msg = (e && e.name === "AbortError")
+        ? "等太久了，可能网络不太顺，再试一次。"
+        : ((e && e.message) || "笺注没出来，再试一次。");
+      xlFail(p, msg);
+    }).then(function () {
+      xlBusy = false;
+      u.btn.disabled = false;
+    });
+  }
+
+  /* ---------------- 渲染：小工具 ---------------- */
+  function fillCard(cardId, p, item, tab) {
+    var card = $(cardId);
+    card.classList.toggle("ancient", tab === "ancient");
+    xlReset(p);
+    xlSync(p, tab);
+    $(p + "Title").textContent = (item && item.t) || "（无题）";
+    var bits = [];
+    if (item && item.d) bits.push(item.d);
+    if (item && item.a) bits.push(item.a);
+    $(p + "Meta").textContent = bits.join(" · ") || "佚名";
+    var body = $(p + "Body");
+    body.classList.remove("bad");
+    body.textContent = "正在取诗……";
+    var my = ++seq;
+    poemText(item).then(function (t) {
+      if (my !== seq) return;
+      if (t) {
+        body.textContent = t;
+      } else {
+        body.classList.add("bad");
+        body.textContent = "这首诗的正文没取到。可能是文件还没上传，或者网络没接上。";
+      }
+    });
+  }
+
+  function setFoot(p, text, again) {
+    var f = $(p + "Foot");
+    f.textContent = "";
+    if (text) f.appendChild(document.createTextNode(text));
+    if (again) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "again";
+      b.textContent = "回到今天这首";
+      b.addEventListener("click", function () {
+        st.random = false;
+        renderToday();
+      });
+      f.appendChild(document.createTextNode(" · "));
+      f.appendChild(b);
+    }
+  }
+
+  /* ---------------- 今日 ---------------- */
+  function renderToday() {
+    var tab = st.tab;
+    var meta = tabMeta(tab);
+    var d = new Date();
+    $("dayDate").textContent = cnDate(d) + " · 星期" + WEEK.charAt(d.getDay());
+    $("dayTag").textContent = st.random ? "随手一翻" : "今日";
+    $("dayCnt").textContent = meta.demo
+      ? "示例 · " + meta.count + " 首"
+      : (meta.count ? "共 " + num(meta.count) + " 首" : "这一栏还是空的");
+
+    if (!meta.count) {
+      $(("p") + "Title").textContent = "还没有诗";
+      $("pMeta").textContent = "";
+      var b0 = $("pBody");
+      b0.classList.add("bad");
+      b0.textContent = "诗库还没上传，或者这一栏是空的。";
+      setFoot("p", "", false);
+      return;
+    }
+    var cur = null;
+    if (st.poem) {
+      if (typeof st.poem.__idx === "number") cur = st.poem.__idx;
+      else if (typeof st.poem.g === "number") cur = st.poem.g;
+      else if (typeof st.poem.n === "number") cur = st.poem.n;
+    }
+    var idx = st.random ? randomIndex(tab, cur) : dailyIndex(tab, d);
+    var my = ++seq;
+    itemAt(tab, idx).then(function (item) {
+      if (my !== seq) return;
+      if (!item) {
+        $("pTitle").textContent = "（这一首不在）";
+        $("pMeta").textContent = "";
+        var b = $("pBody");
+        b.classList.add("bad");
+        b.textContent = "翻到了空白的一页，换一首试试。";
+        return;
+      }
+      item.__idx = idx;
+      st.poem = item;
+      fillCard("poemCard", "p", item, tab);
+      setFoot("p", "乐园·诗库", st.random);
+    });
+  }
+
+  /* ---------------- 搜索结果 ---------------- */
+  function match(item, q) {
+    var hay = (item.t || "") + "\n" + (item.a || "") + "\n" + (item.d || "") + "\n" + (item.x || "") + "\n" + (item.text || "");
+    return hay.toLowerCase().indexOf(q) >= 0;
+  }
+
+  function searchAll(tab, q, onProg) {
+    var meta = tabMeta(tab);
+    if (meta.demo) {
+      var out = [];
+      for (var i = 0; i < DEMO[tab].length; i++) {
+        if (match(DEMO[tab][i], q)) out.push(DEMO[tab][i]);
+      }
+      onProg(1, 1, out.length);
+      return Promise.resolve(out);
+    }
+    var shards = meta.shards || [];
+    var res = [];
+    var cur = 0;
+    var t0 = Date.now();
+    return new Promise(function (resolve) {
+      function step() {
+        if (cur >= shards.length || res.length >= 200 || Date.now() - t0 > 15000) {
+          resolve(res);
+          return;
+        }
+        var sh = shards[cur++];
+        getShard(tab, sh.p).then(function (list) {
+          for (var k = 0; k < list.length && res.length < 200; k++) {
+            if (list[k] && match(list[k], q)) res.push(list[k]);
+          }
+          onProg(cur, shards.length, res.length);
+          step();
+        }, function () {
+          onProg(cur, shards.length, res.length);
+          step();
+        });
+      }
+      step();
+    });
+  }
+
+  function matchIndex(e, q) {
+    var hay = (e[0] || "") + "\n" + (e[1] || "") + "\n" + (e[2] || "") + "\n" + (e[3] || "");
+    return hay.toLowerCase().indexOf(q) >= 0;
+  }
+
+  // 索引里每首是 [题目, 作者, 朝代/日期, 首句, 全局序号] 的数组；
+  // 列表和读诗都用对象，所以命中后先转一次，别把数组直接往下传
+  function idxItem(e) {
+    var it = { t: e[0] || "", a: e[1] || "", d: e[2] || "", x: e[3] || "" };
+    if (typeof e[4] === "number") it.g = e[4];
+    return it;
+  }
+
+  /* ---------------- 分页 & 全库搜索 ---------------- */
+  var PAGE_SIZE = 20;
+  var resCache = {};
+
+  function sbConf() {
+    return (window.Park && window.Park.sb) || null;
+  }
+
+  function cacheKey(tab, q, page) { return tab + "|" + q + "|" + page; }
+  function cacheSet(ck, res) {
+    // 缓存太多就整体清一次，别让搜索结果一直占着内存
+    if (resCache && Object.keys(resCache).length > 60) resCache = {};
+    resCache[ck] = res;
+  }
+
+  // 正文在 Supabase 的两张只读表里，由 poem_search 按页取；
+  // 页面拿不到整表，只能一页一页问，防止有人把全库打包拖走
+  function remoteSearch(tab, q, page) {
+    var sb = sbConf();
+    if (!sb || !sb.url || !sb.key) return Promise.reject(new Error("no-sb"));
+    var url = sb.url + "/rest/v1/rpc/poem_search?apikey=" + encodeURIComponent(sb.key);
+    var tries = 0;
+    var t0 = Date.now();
+    function once() {
+      tries++;
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+      return fetch(url, {
+        method: "POST",
+        headers: {
+          "apikey": sb.key,
+          "Authorization": "Bearer " + sb.key,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ p_q: q, p_tab: tab, p_page: page, p_size: PAGE_SIZE }),
+        signal: ctrl.signal
+      }).then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (rows) {
+        if (!Array.isArray(rows)) throw new Error("bad rows");
+        var total = rows.length ? (Number(rows[0].total) || 0) : 0;
+        var list = rows.map(function (r) {
+          var it = { i: tab + ":" + r.n, n: r.n, t: r.t, a: r.a, d: r.d, x: r.x, text: r.body };
+          seen[it.i] = it;
+          return it;
+        });
+        return { list: list, total: total };
+      }).catch(function (e) {
+        clearTimeout(timer);
+        // 数据库偶尔忙，快速失败就等半秒再试一次；已经卡了很久的慢失败就别再让人等第二轮
+        if (tries < 2 && (!e || e.name !== "AbortError") && (Date.now() - t0) < 6000) {
+          return new Promise(function (res) { setTimeout(res, 600); }).then(once);
+        }
+        throw e;
+      });
+    }
+    return once();
+  }
+
+  function paintPager(total, page) {
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    var pager = $("pager");
+    if (!total || pages <= 1) { pager.hidden = true; return; }
+    pager.hidden = false;
+    $("pgInfo").textContent = "第 " + page + " / " + pages + " 页";
+    $("pgPrev").disabled = page <= 1;
+    $("pgNext").disabled = page >= pages;
+    $("pgTo").placeholder = String(page);
+    $("pgTo").max = String(pages);
+  }
+
+  function gotoPage(p) {
+    var pages = Math.max(1, Math.ceil((st.total || 0) / PAGE_SIZE));
+    p = Math.min(Math.max(1, p), pages);
+    if (p === st.page) return;
+    history.replaceState({ v: "results", tab: st.tab, q: st.q, page: p }, "", location.href);
+    renderResults(st.q, p, false);
+  }
+
+  function paintResults(q, list, total, page, keepScroll, note) {
+    st.page = page;
+    st.total = total;
+    var hits = $("hits");
+    hits.textContent = "";
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    $("rSum").textContent = total
+      ? "「" + q + "」找到 " + num(total) + " 首 · 第 " + page + " / " + pages + " 页"
+      : "「" + q + "」没有找到";
+    $("rMsg").textContent = note || "";
+    if (!list.length) {
+      var li0 = document.createElement("li");
+      li0.className = "empty";
+      li0.textContent = mode === "demo"
+        ? "示例里没有这一句。真正的诗库接上后，这里会搜全部。"
+        : "换个词试试。题目、作者、诗句里的句子都能搜。";
+      hits.appendChild(li0);
+      paintPager(0, 1);
+      if (!keepScroll) window.scrollTo(0, 0);
+      return;
+    }
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        if (Array.isArray(item)) item = idxItem(item);
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hit";
+        var t = document.createElement("div");
+        t.className = "t";
+        t.textContent = item.t || "（无题）";
+        var m = document.createElement("div");
+        m.className = "m";
+        m.textContent = [item.d, item.a].filter(Boolean).join(" · ") || "佚名";
+        b.appendChild(t);
+        b.appendChild(m);
+        if (item.x) {
+          var x = document.createElement("div");
+          x.className = "x";
+          x.textContent = item.x;
+          b.appendChild(x);
+        }
+        b.addEventListener("click", function () { openPoem(item); });
+        li.appendChild(b);
+        hits.appendChild(li);
+      })(list[i]);
+    }
+    paintPager(total, page);
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+
+  // 全库连不上时的兜底：只按题目/作者/朝代/首句找，最多 200 首
+  function fallbackSearch(tab, q, keepScroll, my) {
+    loadIndex(tab).then(function (list) {
+      if (my !== searchSeq) return;
+      var qq = q.toLowerCase();
+      var out = [];
+      for (var i = 0; i < list.length && out.length < 200; i++) {
+        if (matchIndex(list[i], qq)) out.push(idxItem(list[i]));
+      }
+      // 兜底结果也缓存一份，不然从诗里退回来又要重新扫一遍
+      cacheSet(cacheKey(tab, q, 1), { list: out, total: out.length });
+      paintResults(q, out, out.length, 1, keepScroll, "全库暂时连不上，这是离线兜底：只搜题目、作者、首句。");
+    }).catch(function () {
+      if (my !== searchSeq) return;
+      $("rMsg").textContent = "诗目也没取到，改成逐卷找……";
+      searchAll(tab, q.toLowerCase(), function (done, total, n) {
+        if (my !== searchSeq) return;
+        if (total > 1) $("rMsg").textContent = "翻到第 " + done + " / " + total + " 卷，已找到 " + n + " 首";
+      }).then(function (list) {
+        if (my !== searchSeq) return;
+        cacheSet(cacheKey(tab, q, 1), { list: list, total: list.length });
+        paintResults(q, list, list.length, 1, keepScroll, "这是逐卷兜底：只搜题目、作者、朝代、首句和正文，且限前 200 首。");
+      });
+    });
+  }
+
+  function renderResults(q, page, keepScroll) {
+    st.v = "results";
+    st.q = q;
+    st.page = page || 1;
+    $("todayView").hidden = true;
+    $("readingView").hidden = true;
+    $("resultsView").hidden = false;
+    $("q").value = q;
+    $("hits").textContent = "";
+    $("pager").hidden = true;
+    $("rSum").textContent = "正在找……";
+    $("rMsg").textContent = "";
+    var my = ++searchSeq;
+    var tab = st.tab;
+    var pg = st.page;
+
+    if (mode === "demo") {
+      searchAll(tab, q.toLowerCase(), function (done, total, n) {
+        if (my !== searchSeq) return;
+        if (total > 1) $("rMsg").textContent = "翻到第 " + done + " / " + total + " 卷，已找到 " + n + " 首";
+      }).then(function (list) {
+        if (my !== searchSeq) return;
+        paintResults(q, list, list.length, 1, keepScroll);
+      });
+      return;
+    }
+
+    // 翻回来过的页直接用缓存，不再打一次数据库
+    var ck = cacheKey(tab, q, pg);
+    if (resCache[ck]) {
+      paintResults(q, resCache[ck].list, resCache[ck].total, pg, keepScroll);
+      return;
+    }
+
+    $("rMsg").textContent = "正在全库找……第一次会慢一点。";
+    remoteSearch(tab, q, pg).then(function (res) {
+      if (my !== searchSeq) return;
+      cacheSet(ck, res);
+      paintResults(q, res.list, res.total, pg, keepScroll);
+    }).catch(function () {
+      if (my !== searchSeq) return;
+      if (pg > 1) {
+        // 后面的页失败，先退回第一页，不让人卡在空白上
+        $("rMsg").textContent = "这一页没取到，先回到第一页。";
+        gotoPage(1);
+        return;
+      }
+      $("rMsg").textContent = "全库暂时连不上，先按题目、作者、首句找……";
+      fallbackSearch(tab, q, keepScroll, my);
+    });
+  }
+
+  /* ---------------- 读一首 ---------------- */
+  function openPoem(item) {
+    if (!item) return;
+    if (Array.isArray(item)) item = idxItem(item);
+    st.v = "poem";
+    st.poem = item;
+    history.pushState({ v: "poem", tab: st.tab, q: st.q, page: st.page, id: item.i || "" }, "", location.href);
+    // 搜索结果来自索引，只有题目/作者/首句，正文要回分卷里取
+    if (!item.text && typeof item.g === "number" && mode !== "demo") {
+      $("todayView").hidden = true;
+      $("resultsView").hidden = true;
+      $("readingView").hidden = false;
+      $("rTitle").textContent = item.t || "（无题）";
+      $("rMeta").textContent = [item.d, item.a].filter(Boolean).join(" · ") || "佚名";
+      $("rFoot").textContent = "";
+      setFoot("r", "乐园·诗库", false);
+      var body = $("rBody");
+      body.classList.remove("bad");
+      body.textContent = "正在取诗……";
+      var my = ++seq;
+      itemAt(st.tab, item.g).then(function (full) {
+        if (my !== seq || st.v !== "poem") return;
+        if (full) {
+          full.__idx = item.g;
+          st.poem = full;
+          showReading(full);
+        } else {
+          body.classList.add("bad");
+          body.textContent = "这首诗没翻到，可能是数据刚更新。换一首试试。";
+        }
+      });
+      window.scrollTo(0, 0);
+      return;
+    }
+    showReading(item);
+  }
+
+  function showReading(item) {
+    st.poem = item;
+    $("todayView").hidden = true;
+    $("resultsView").hidden = true;
+    $("readingView").hidden = false;
+    fillCard("readCard", "r", item, st.tab);
+    setFoot("r", "乐园·诗库", false);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- 视图切换 ---------------- */
+  function setTab(tab) {
+    st.tab = tab;
+    var tabs = document.querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-tab") === tab ? "true" : "false");
+    }
+    var counts = document.querySelectorAll("[data-n]");
+    for (var j = 0; j < counts.length; j++) {
+      var t = counts[j].getAttribute("data-n");
+      var meta = tabMeta(t);
+      counts[j].textContent = meta.count ? num(meta.count) : "";
+    }
+  }
+
+  function showToday(push) {
+    st.v = "today";
+    st.random = false;
+    $("resultsView").hidden = true;
+    $("readingView").hidden = true;
+    $("todayView").hidden = false;
+    renderToday();
+    if (!push) history.replaceState({ v: "today", tab: st.tab }, "", location.href);
+  }
+
+  function goSearch() {
+    var q = $("q").value.trim();
+    if (!q) { if (st.v !== "today") history.back(); return; }
+    // 搜索只占一层：在今日之上开一层，之后换词就替换这一层，
+    // 这样「回今日」和顶栏返回永远只退一步，不会退回上一次的搜索结果
+    if (st.v === "today") {
+      history.pushState({ v: "results", tab: st.tab, q: q, page: 1 }, "", location.href);
+    } else {
+      history.replaceState({ v: "results", tab: st.tab, q: q, page: 1 }, "", location.href);
+    }
+    renderResults(q, 1);
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    // 先按示例渲染，远处有了真诗库就换过来，不让页面空着等
+    for (var k in DEMO) {
+      for (var m = 0; m < DEMO[k].length; m++) seen[DEMO[k][m].i] = DEMO[k][m];
+    }
+    setTab("modern");
+    showToday(true);
+    history.replaceState({ v: "today", tab: st.tab }, "", location.href);
+
+    getJSON(MANIFEST_URL, 6000).then(function (m) {
+      if (!m || !m.tabs) throw new Error("bad manifest");
+      manifest = m;
+      mode = "real";
+      setTab(st.tab);
+      if (st.v === "today") renderToday();
+    }).catch(function () {
+      mode = "demo";
+      setTab(st.tab);
+      if (st.v === "today") renderToday();
+    });
+
+    var tabs = document.querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function () {
+        var tab = this.getAttribute("data-tab");
+        if (tab === st.tab && st.v === "today") return;
+        setTab(tab);
+        history.replaceState({ v: "today", tab: tab }, "", location.href);
+        st.q = "";
+        $("q").value = "";
+        showToday(true);
+      });
+    }
+
+    $("rand").addEventListener("click", function () {
+      st.random = true;
+      renderToday();
+    });
+
+    // 古诗讲解：两个诗卡各一个按钮，讲的都是当前这首诗
+    $("pXlBtn").addEventListener("click", function () { xlAsk("p", st.poem); });
+    $("rXlBtn").addEventListener("click", function () { xlAsk("r", st.poem); });
+
+    $("go").addEventListener("click", goSearch);
+    $("q").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); goSearch(); }
+    });
+    $("q").addEventListener("search", function () {
+      if (!this.value.trim() && st.v === "results") {
+        history.back();
+      }
+    });
+
+    $("rClear").addEventListener("click", function () {
+      $("q").value = "";
+      history.back();
+    });
+
+    $("rBack").addEventListener("click", function () {
+      history.back();
+    });
+
+    $("pgPrev").addEventListener("click", function () { gotoPage(st.page - 1); });
+    $("pgNext").addEventListener("click", function () { gotoPage(st.page + 1); });
+    $("pgTo").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      var n = parseInt(this.value, 10);
+      this.value = "";
+      if (n >= 1) gotoPage(n);
+    });
+
+    // 顶栏的「回杂货店」：页面里还有上一层时，先退一层
+    $("back").addEventListener("click", function (e) {
+      if (st.v !== "today") {
+        e.preventDefault();
+        history.back();
+      }
+    });
+
+    window.addEventListener("popstate", function (e) {
+      var s = e.state;
+      if (!s || s.v === "today") {
+        if (s && s.tab) setTab(s.tab);
+        showToday(true);
+      } else if (s.v === "results") {
+        if (s.tab) setTab(s.tab);
+        st.q = s.q || "";
+        renderResults(s.q || "", s.page || 1, true);
+      } else if (s.v === "poem") {
+        if (s.tab) setTab(s.tab);
+        st.v = "poem";
+        st.q = s.q || "";
+        st.page = s.page || 1;
+        var it = seen[s.id];
+        if (it) { st.poem = it; showReading(it); }
+        else { renderResults(s.q || "", s.page || 1, true); }
+      }
+    });
+  }
+
+  boot();
+})();
+</script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+<script>
+  /* 与游园其他页面一致：没登录就回登录页 */
+  if (window.Park && Park.session) Park.session().then(s => { if (!s) location.replace('login.html'); });
+</script>
+</body>
+</html>

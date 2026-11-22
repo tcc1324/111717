@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的订阅 · 个人 · 给聆遇的游乐园</title>
+<meta name="description" content="查看和管理我的订阅。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+<style>
+:root{
+  --ink:#2b2320;
+  --ink-soft:#6b5b53;
+  --line:rgba(43,35,32,.14);
+  --accent:#c2707f;
+  --accent-soft:rgba(194,112,127,.12);
+  --gold:#b08a4a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:#ece2d7}
+body{
+  font-family:var(--font-body);color:var(--ink);
+  background:transparent;line-height:1.72;overflow-x:hidden;min-height:100vh;
+}
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 18% 8%,#f7dce6,transparent 62%),
+    radial-gradient(55% 60% at 88% 26%,#d7e4f6,transparent 64%),
+    radial-gradient(70% 60% at 50% 100%,#f3e6d6,transparent 70%),
+    #ece2d7;
+}
+main{
+  position:relative;z-index:1;max-width:640px;margin:0 auto;
+  padding:clamp(20px,4vh,40px) clamp(16px,4.5vw,32px) 80px;
+}
+.back{
+  display:inline-flex;align-items:center;font-size:13px;letter-spacing:.09em;
+  color:var(--ink-soft);text-decoration:none;padding:5px 0;margin:0 0 16px;
+  transition:color .18s ease;
+}
+.back:hover{color:var(--ink)}
+.head h1{
+  font-family:var(--font-body);font-size:clamp(24px,4.2vw,31px);
+  font-weight:normal;letter-spacing:.24em;line-height:1.12;margin:0;
+}
+.card-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 0 13px;border-bottom:1px dashed rgba(43,35,32,.1);
+}
+.card-top .srv{font-size:13px;letter-spacing:.1em;color:var(--ink)}
+.card-top .state{margin:0;padding:4px 10px;font-size:11px;letter-spacing:.1em;flex:none}
+.state{
+  display:inline-flex;align-items:center;gap:7px;
+  margin:18px 0 0;padding:5px 12px;border-radius:999px;
+  font-size:11.5px;letter-spacing:.12em;
+  background:rgba(255,255,255,.6);border:1px solid var(--line);
+  color:var(--ink-soft);
+}
+.state i{width:6px;height:6px;border-radius:50%;background:#9ec5a2;font-style:normal}
+.state.off i{background:#c9a06a}
+.state.gone i{background:#b9b0a6}
+.card{
+  margin:16px 0 0;padding:0 16px 14px;
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(253,249,242,.8);
+}
+.row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:11px 0;border-bottom:1px dashed rgba(43,35,32,.1);
+  font-size:13.5px;
+}
+.row:last-child{border-bottom:none}
+.row .k{color:var(--ink-soft);font-size:12.5px;letter-spacing:.04em;flex:none}
+.row .v{text-align:right;word-break:break-all}
+.row .v small{display:block;font-size:11.5px;color:rgba(107,91,83,.75);margin-top:1px}
+.row .v .on{color:var(--accent);font-weight:600}
+.sum{
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+  margin:14px 0 0;padding:13px 14px;border-radius:12px;background:var(--accent-soft);
+}
+.sum span{font-size:12.5px;color:var(--ink-soft);letter-spacing:.06em}
+.sum b{font-weight:normal;font-size:24px;color:var(--accent)}
+.sum i{font-style:normal;font-size:11.5px;color:var(--ink-soft);margin-left:auto}
+.acts{margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.btn{
+  width:100%;padding:12px 16px;font:inherit;font-size:13.5px;letter-spacing:.14em;
+  border-radius:999px;cursor:pointer;transition:opacity .18s ease;
+}
+.btn.ghost{background:rgba(255,255,255,.65);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{background:#fff}
+.btn.auto{transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn.auto.on{background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+.btn.auto.on:hover{background:#b9636f;border-color:#b9636f}
+.btn.solid{background:var(--ink);border:1px solid var(--ink);color:#fff}
+.btn.solid:hover{opacity:.9}
+.btn.danger{background:transparent;border:1px solid rgba(194,112,127,.5);color:var(--accent)}
+.btn.danger:hover{background:rgba(194,112,127,.08)}
+.btn[disabled]{opacity:.5;cursor:default}
+.empty{
+  margin:26px 0 0;text-align:center;padding:34px 18px;
+  border:1px dashed rgba(43,35,32,.18);border-radius:18px;
+  background:rgba(255,255,255,.42);
+}
+.empty p{margin:0;color:var(--ink-soft);font-size:13.5px;line-height:2}
+.mask{
+  position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(43,35,32,.36);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.dlg{
+  width:100%;max-width:400px;padding:22px 20px 18px;border-radius:18px;
+  background:rgba(253,249,242,.99);border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(60,40,34,.3);
+}
+.dlg h2{font-size:15.5px;font-weight:normal;letter-spacing:.18em;margin:0 0 10px}
+.dlg p{font-size:13px;color:var(--ink-soft);line-height:1.95;margin:0}
+.dlg .btns{display:flex;gap:10px;margin:18px 0 0}
+.dlg .btns button{
+  flex:1;padding:11px 12px;font:inherit;font-size:13px;letter-spacing:.1em;
+  border-radius:999px;cursor:pointer;
+}
+.dlg .keep{background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--ink)}
+.dlg .stop{background:var(--accent);border:1px solid var(--accent);color:#fff}
+.note{margin:12px 0 0;font-size:11.5px;color:rgba(107,91,83,.8);line-height:1.85;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn.auto,.back{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <a class="back" href="me.html">‹ 回个人</a>
+  <header class="head">
+    <h1>我的订阅</h1>
+  </header>
+
+  <div id="loading" class="state">正在取订阅…</div>
+
+  <section id="view" hidden>
+    <div class="card">
+      <div class="card-top">
+        <span class="srv">每日一诗 · 邮件推送</span>
+        <span class="state" id="st"><i></i><span id="stText">生效中</span></span>
+      </div>
+      <div id="rows"></div>
+
+      <div class="sum" id="sumBox">
+        <span>这一期付了</span><b id="paid">0</b><span style="font-size:12px">月光币</span><i>30 天</i>
+      </div>
+
+      <div class="acts" id="acts"></div>
+      <p class="note" id="note"></p>
+    </div>
+  </section>
+
+  <section id="empty" class="empty" hidden>
+    <p id="emptyText">还没有订阅。</p>
+  </section>
+</main>
+
+<div class="mask" id="mask" hidden>
+  <div class="dlg" role="dialog" aria-modal="true">
+    <h2>取消订阅？</h2>
+    <p>取消后，从今天起就不再寄信了；这一期的月光币不退。以后想再看，随时可以重新订阅。</p>
+    <div class="btns">
+      <button class="keep" id="keep" type="button">再想想</button>
+      <button class="stop" id="stop" type="button">确认取消</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const s = await Park.session();
+  if (!s) { location.replace('login.html'); return; }
+
+  const fmt = (iso) => {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (isNaN(d)) return '—';
+    const p = (x) => String(x).padStart(2, '0');
+    const z = new Date(d.getTime() + 8 * 3600 * 1000);
+    return (z.getUTCMonth() + 1) + '月' + z.getUTCDate() + '日 ' + p(z.getUTCHours()) + ':' + p(z.getUTCMinutes());
+  };
+  const day = (iso) => {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (isNaN(d)) return '—';
+    const z = new Date(d.getTime() + 8 * 3600 * 1000);
+    return z.getUTCFullYear() + '年' + (z.getUTCMonth() + 1) + '月' + z.getUTCDate() + '日';
+  };
+
+  let sub = null;
+  let loadErr = false;
+  try {
+    const r = await Park.api('rpc/poem_sub_my', { method: 'POST', body: '{}' });
+    if (r.ok) sub = await r.json();
+    else loadErr = true;
+  } catch (e) { loadErr = true; }
+  $('loading').hidden = true;
+
+  if (!sub) {
+    $('empty').hidden = false;
+    if (loadErr) $('emptyText').textContent = '没取到订阅，刷新试试。';
+    return;
+  }
+
+  const active = sub.status === 'active' && new Date(sub.expires_at).getTime() > Date.now();
+  const cancelled = sub.status === 'cancelled';
+  const expired = sub.status === 'expired' || (sub.status === 'active' && !active);
+
+  const n = Number(sub.n_poems) || 2;
+  const na = Number(sub.ancient_n) || Math.ceil(n / 2);
+  const nm = Number(sub.modern_n) || (n - Math.ceil(n / 2));
+
+  $('view').hidden = false;
+  const st = $('st');
+  if (active) { st.className = 'state'; $('stText').textContent = '生效中'; }
+  else if (cancelled) { st.className = 'state off'; $('stText').textContent = '已取消'; }
+  else { st.className = 'state gone'; $('stText').textContent = '已到期'; }
+
+  const rows = [];
+  rows.push(['每天', '古诗 ' + na + ' 首 · 现代诗 ' + nm + ' 首']);
+  rows.push(['古诗翻译与笺注', sub.ancient_tr ? '开' : '关']);
+  rows.push(['现代诗笺注', sub.modern_tr ? '开（+3 月光币）' : '关']);
+  rows.push(['推送时间', (Number(sub.send_hour) < 10 ? '0' + sub.send_hour : sub.send_hour) + ':00' + (sub.custom_time ? '（自行设定，+3 月光币）' : '（中午）')]);
+  if (active && sub.next_at) rows.push(['下一次寄出', fmt(sub.next_at)]);
+  rows.push(['自动续费', ((!!sub.auto_renew && sub.status !== 'cancelled') ? '<span class="on">已开启</span>' : '已关闭')
+    + (sub.status === 'expired' && sub.auto_renew ? '<small>已到期，这次没能续上</small>' : '')]);
+  rows.push(['有效期到', day(sub.expires_at)]);
+  if (sub.last_sent_at) rows.push(['上一次寄出', fmt(sub.last_sent_at)]);
+  rows.push(['收件邮箱', sub.email || '—']);
+
+  $('rows').innerHTML = rows.map(function (kv) {
+    return '<div class="row"><span class="k">' + kv[0] + '</span><span class="v">' + kv[1] + '</span></div>';
+  }).join('');
+  $('paid').textContent = sub.price;
+
+  const acts = $('acts');
+  if (active) {
+    const autoOn = !!sub.auto_renew;
+    const autoText = function (on) { return on ? '已开启' : '已关闭'; };
+    const autoHint = function (on) { return on ? '点击关闭自动续费' : '点击开启自动续费'; };
+    acts.innerHTML = '<button class="btn solid" id="editBtn" type="button">修改设置</button>'
+      + '<button class="btn auto' + (autoOn ? ' on' : ' ghost') + '" id="autoBtn" type="button" title="' + autoHint(autoOn) + '" aria-label="' + autoHint(autoOn) + '">' + autoText(autoOn) + '</button>'
+      + '<button class="btn danger" id="cancelBtn" type="button">取消订阅</button>';
+    $('editBtn').onclick = function () { location.href = 'zahuodian-poem-mail.html'; };
+    $('autoBtn').onclick = async function () {
+      const btn = this;
+      if (btn.disabled) return;
+      const want = !sub.auto_renew;
+      btn.disabled = true;
+      btn.textContent = want ? '正在开启…' : '正在关闭…';
+      try {
+        const r = await Park.api('rpc/poem_sub_auto', { method: 'POST', body: JSON.stringify({ p_on: want }) });
+        const j = r.ok ? await r.json() : null;
+        if (j && j.ok) {
+          if (want && j.enough === false) {
+            try {
+              sessionStorage.setItem('sub_auto_note', '自动续费已打开，但现在只有 ' + j.balance + ' 月光币，不够下个月的 ' + j.price + ' 月光币；到期前补上就能接上。');
+            } catch (e) {}
+          }
+          location.reload();
+          return;
+        }
+        $('note').textContent = (j && j.msg) ? j.msg : '没改成，稍后再试。';
+      } catch (e) {
+        $('note').textContent = '没改成，稍后再试。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = autoText(sub.auto_renew);
+        btn.title = autoHint(sub.auto_renew);
+        btn.setAttribute('aria-label', autoHint(sub.auto_renew));
+      }
+    };
+    $('cancelBtn').onclick = function () { $('mask').hidden = false; };
+  } else {
+    acts.innerHTML = '<button class="btn ghost" id="againBtn" type="button">重新订阅</button>';
+    $('againBtn').onclick = function () { location.href = 'zahuodian-poem-mail.html'; };
+    $('note').textContent = cancelled ? '这份订阅已经取消了，不会再寄信。' : '这一期已经结束，可以重新订阅。';
+  }
+
+  try {
+    const autoNote = sessionStorage.getItem('sub_auto_note');
+    if (autoNote) { sessionStorage.removeItem('sub_auto_note'); $('note').textContent = autoNote; }
+  } catch (e) {}
+
+  $('keep').onclick = function () { $('mask').hidden = true; };
+  $('mask').addEventListener('click', function (e) { if (e.target === $('mask')) $('mask').hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('mask').hidden = true; });
+
+  $('stop').onclick = async function () {
+    const btn = this;
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = '正在取消…';
+    try {
+      const r = await Park.api('rpc/poem_sub_cancel', { method: 'POST', body: '{}' });
+      const j = r.ok ? await r.json() : null;
+      if (j && j.ok) { location.reload(); return; }
+      $('mask').hidden = true;
+      $('note').textContent = (j && j.msg) ? j.msg : '没取消成，稍后再试。';
+    } catch (e) {
+      $('mask').hidden = true;
+      $('note').textContent = '没取消成，稍后再试。';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '确认取消';
+    }
+  };
+})();
+</script>
+</body>
+</html>

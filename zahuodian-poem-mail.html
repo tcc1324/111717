@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>订阅每日一诗 · 杂货店 · 给聆遇的游乐园</title>
+<meta name="description" content="每天一封诗笺，古诗与现代诗，寄到你的邮箱。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+<style>
+:root{
+  --ink:#2b2320;
+  --ink-soft:#6b5b53;
+  --paper:#fbf6ef;
+  --line:rgba(43,35,32,.14);
+  --accent:#c2707f;
+  --accent-soft:rgba(194,112,127,.12);
+  --gold:#b08a4a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:#ece2d7}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);background:transparent;
+  line-height:1.72;overflow-x:hidden;min-height:100vh;
+}
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 18% 8%,#f7dce6,transparent 62%),
+    radial-gradient(55% 60% at 88% 26%,#d7e4f6,transparent 64%),
+    radial-gradient(70% 60% at 50% 100%,#f3e6d6,transparent 70%),
+    #ece2d7;
+}
+main{
+  position:relative;z-index:1;
+  max-width:640px;margin:0 auto;
+  padding:clamp(20px,4vh,40px) clamp(16px,4.5vw,32px) 80px;
+}
+.back{
+  display:inline-flex;align-items:center;
+  font-size:13px;letter-spacing:.09em;
+  color:var(--ink-soft);text-decoration:none;
+  padding:5px 0;margin:0 0 16px;
+  transition:color .18s ease;
+}
+.back:hover{color:var(--ink)}
+.head h1{
+  font-family:var(--font-body);
+  font-size:clamp(25px,4.4vw,33px);
+  font-weight:normal;letter-spacing:.26em;line-height:1.12;margin:0;
+}
+.head .lead{
+  margin:14px 0 0;font-size:clamp(13.5px,1.7vw,14.5px);
+  color:var(--ink-soft);letter-spacing:.03em;line-height:1.9;
+}
+.plan{
+  margin:22px 0 0;padding:16px 18px;
+  border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.5);
+}
+.plan .big{font-size:15px;letter-spacing:.04em}
+.plan .big b{font-size:23px;font-weight:normal;letter-spacing:.02em;color:var(--gold)}
+.plan .small{margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+.plan .small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.card{
+  margin:20px 0 0;padding:18px 18px 20px;
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(253,249,242,.78);
+}
+.card h2{
+  font-size:12px;font-weight:normal;letter-spacing:.28em;
+  color:rgba(107,91,83,.8);margin:0 0 12px;
+}
+.facts{list-style:none;margin:0 0 18px}
+.facts li{
+  position:relative;padding:0 0 9px 16px;
+  font-size:13.5px;color:var(--ink);line-height:1.75;
+}
+.facts li::before{
+  content:"";position:absolute;left:2px;top:.72em;
+  width:4px;height:4px;border-radius:50%;background:var(--accent);
+  opacity:.55;
+}
+.base{
+  padding:14px 15px;border-radius:13px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(43,35,32,.08);
+}
+.base-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px}
+.base-h b{font-weight:normal;color:var(--gold);font-size:14px;letter-spacing:.02em}
+.incl{list-style:none;margin:10px 0 0}
+.incl li{
+  display:flex;align-items:baseline;gap:8px;
+  font-size:12.5px;color:var(--ink-soft);line-height:1.9;
+}
+.incl li::before{content:"·";color:rgba(107,91,83,.5)}
+.adds{margin:12px 0 0;border-top:1px dashed rgba(43,35,32,.12);padding-top:4px}
+.add{
+  display:flex;align-items:baseline;gap:8px;
+  padding:9px 2px;border-bottom:1px dashed rgba(43,35,32,.1);
+  font-size:13px;
+}
+.add:last-child{border-bottom:none}
+.add span{flex:none}
+.add b{font-weight:normal;color:var(--ink-soft);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.add i{font-style:normal;font-size:11.5px;color:rgba(107,91,83,.72);white-space:nowrap}
+.add .gm{color:var(--gold)}
+.open{
+  width:100%;margin:18px 0 0;padding:13px 16px;
+  font:inherit;font-size:14.5px;letter-spacing:.18em;
+  color:#fff;background:var(--ink);
+  border:1px solid var(--ink);border-radius:999px;
+  cursor:pointer;transition:opacity .18s ease,transform .18s ease;
+}
+.open:hover{opacity:.9}
+.open:active{transform:scale(.995)}
+.open[disabled]{opacity:.5;cursor:default}
+.tip{
+  margin:14px 0 0;font-size:12px;color:var(--ink-soft);
+  letter-spacing:.02em;line-height:1.85;text-align:center;
+}
+.tip a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* 弹窗 */
+.mask{
+  position:fixed;inset:0;z-index:30;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(43,35,32,.36);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.dlg{
+  position:relative;width:100%;max-width:460px;max-height:88vh;overflow:auto;
+  padding:22px 20px 20px;border-radius:20px;
+  background:rgba(253,249,242,.985);
+  border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(60,40,34,.3);
+  animation:dlg-in .26s ease both;
+}
+@keyframes dlg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dlg h2{font-size:16px;font-weight:normal;letter-spacing:.2em;margin:0 0 16px}
+.x{
+  position:absolute;top:12px;right:13px;
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid transparent;background:transparent;
+  color:var(--ink-soft);font-size:17px;line-height:1;cursor:pointer;
+}
+.x:hover{background:rgba(43,35,32,.06);color:var(--ink)}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 2px;border-bottom:1px dashed rgba(43,35,32,.1);
+}
+.opt:last-of-type{border-bottom:none}
+.cnt{margin:2px 2px 0;font-size:11.5px;color:rgba(107,91,83,.8);text-align:right;letter-spacing:.04em}
+.ol{flex:1;min-width:0}
+.ol span{display:block;font-size:13.5px;letter-spacing:.02em}
+.ol i{display:block;font-style:normal;font-size:11.5px;color:var(--ink-soft);margin:2px 0 0}
+.stepper{display:flex;align-items:center;gap:8px;flex:none}
+.stepper button{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(43,35,32,.18);background:rgba(255,255,255,.8);
+  color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
+}
+.stepper button:hover:not(:disabled){background:#fff;border-color:rgba(43,35,32,.3)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper b{min-width:18px;text-align:center;font-weight:normal;font-size:15px;font-variant-numeric:tabular-nums}
+.stepper .unit{font-size:11.5px;color:var(--ink-soft)}
+.sw{flex:none;position:relative;display:inline-block;width:44px;height:25px}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw span{
+  position:absolute;inset:0;border-radius:999px;
+  background:rgba(43,35,32,.16);transition:background .18s ease;
+}
+.sw span::after{
+  content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.16);transition:transform .18s ease;
+}
+.sw input:checked + span{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.sw input:checked + span::after{transform:translateX(19px)}
+.sw input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+#autoState{transition:color .18s ease}
+#autoState.on{color:var(--accent)}
+select#hour{
+  font:inherit;font-size:13px;padding:6px 9px;border-radius:9px;
+  border:1px solid rgba(43,35,32,.18);background:rgba(255,255,255,.85);color:var(--ink);
+}
+.sum{
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+  margin:18px 0 0;padding:13px 14px;border-radius:12px;
+  background:var(--accent-soft);
+}
+.sum span{font-size:12.5px;color:var(--ink-soft);letter-spacing:.06em}
+.sum b{font-weight:normal;font-size:25px;letter-spacing:.01em;color:var(--accent)}
+.sum .cur{font-size:12px;color:var(--ink-soft);margin-left:-2px}
+.sum i{font-style:normal;font-size:11.5px;color:var(--ink-soft);margin-left:auto}
+.mail{
+  margin:14px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.9;
+  padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(43,35,32,.07);
+}
+.mail b{font-weight:normal;color:var(--ink)}
+.mail .em{display:block;color:rgba(107,91,83,.85);margin-top:2px;word-break:break-all}
+.warn{margin:10px 0 0;font-size:12.5px;color:var(--accent);min-height:1em}
+.pay{
+  width:100%;margin:12px 0 0;padding:13px 16px;
+  font:inherit;font-size:14.5px;letter-spacing:.18em;
+  color:#fff;background:var(--accent);border:1px solid var(--accent);
+  border-radius:999px;cursor:pointer;transition:opacity .18s ease;
+}
+.pay:hover{opacity:.92}
+.pay[disabled]{opacity:.55;cursor:default}
+@media (max-width:360px){
+  .add{flex-wrap:wrap}
+  .add i{width:100%;order:3}
+}
+@media (prefers-reduced-motion:reduce){
+  .dlg{animation:none}
+  .open,.pay,.sw span,.sw span::after,#autoState,.stepper button{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <a class="back" href="zahuodian-poem.html">‹ 回每日一诗</a>
+
+  <header class="head">
+    <h1>订阅每日一诗</h1>
+    <p class="lead">我们会将推荐诗歌每日发送至您的邮箱。</p>
+  </header>
+
+  <section class="plan">
+    <p class="big">基础订阅 <b>77</b> 月光币每月</p>
+    <p class="small">可随时取消订阅（请前往 <a href="me.html">个人</a> → 我的订阅 中操作）</p>
+  </section>
+
+  <section class="card">
+    <h2>服务</h2>
+    <ul class="facts">
+      <li>每日一次，古诗 + 现代诗，上限 6 首</li>
+      <li>可选择现代诗笺注、古诗翻译与笺注</li>
+      <li>设定每日邮件推送时间</li>
+    </ul>
+
+    <div class="base">
+      <div class="base-h"><span>基础 · 77 月光币 开通</span><b>含</b></div>
+      <ul class="incl">
+        <li>古诗 + 现代诗各一首</li>
+        <li>古诗翻译与笺注（可取消）</li>
+        <li>每日中午 12 点推送</li>
+      </ul>
+    </div>
+
+    <div class="adds">
+      <div class="add"><span>+ 一首诗（古诗或现代诗）</span><b class="gm">5 月光币</b><i>（上限为每日 6 首）</i></div>
+      <div class="add"><span>+ 自行设定时间</span><b class="gm">3 月光币</b><i></i></div>
+      <div class="add"><span>+ 现代诗笺注</span><b class="gm">3 月光币</b><i></i></div>
+    </div>
+
+    <button class="open" id="open" type="button">开启订阅</button>
+  </section>
+
+  <p class="tip" id="tip">每天一封，不写够不凑数。<br>想先看看是什么样子，可以先订阅，再随时取消。</p>
+</main>
+
+<div class="mask" id="mask" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <button class="x" id="x" type="button" aria-label="关闭">×</button>
+    <h2 id="dlgTitle">订阅设置</h2>
+
+    <div class="opt">
+      <div class="ol"><span>古诗</span><i>基础 1 首，可以再加</i></div>
+      <div class="stepper">
+        <button id="aMinus" type="button" aria-label="古诗少一首">−</button>
+        <b id="aVal">1</b>
+        <button id="aPlus" type="button" aria-label="古诗多一首">+</button>
+        <span class="unit">首</span>
+      </div>
+    </div>
+
+    <div class="opt">
+      <div class="ol"><span>现代诗</span><i>基础 1 首，可以再加</i></div>
+      <div class="stepper">
+        <button id="mMinus" type="button" aria-label="现代诗少一首">−</button>
+        <b id="mVal">1</b>
+        <button id="mPlus" type="button" aria-label="现代诗多一首">+</button>
+        <span class="unit">首</span>
+      </div>
+    </div>
+
+    <p class="cnt" id="cntTip">共 2 首</p>
+
+    <div class="opt">
+      <div class="ol"><span>古诗翻译与笺注</span><i>含在基础里，可以不要</i></div>
+      <label class="sw"><input type="checkbox" id="ancChk" checked><span></span></label>
+    </div>
+
+    <div class="opt">
+      <div class="ol"><span>现代诗笺注</span><i>+ 3 月光币</i></div>
+      <label class="sw"><input type="checkbox" id="modChk"><span></span></label>
+    </div>
+
+    <div class="opt">
+      <div class="ol"><span>自行设定时间</span><i>+ 3 月光币</i></div>
+      <label class="sw"><input type="checkbox" id="timeChk"><span></span></label>
+    </div>
+
+    <div class="opt" id="hourRow" hidden>
+      <div class="ol"><span>推送时间</span><i>每天几点送到</i></div>
+      <select id="hour" aria-label="推送时间"></select>
+    </div>
+
+    <div class="opt">
+      <div class="ol"><span>自动续费</span><i id="autoState">已关闭</i></div>
+      <label class="sw"><input type="checkbox" id="autoChk"><span></span></label>
+    </div>
+    <p class="cnt" id="autoTip" hidden>到期会自动续上一月。</p>
+
+    <div class="sum">
+      <span id="sumLabel">本次支付</span><b id="total">77</b><span class="cur">月光币</span><i id="sumNote">30 天</i>
+    </div>
+    <p class="cnt" id="adjTip" hidden></p>
+
+    <p class="mail">
+      我们会将推送发送至您（<b id="who">…</b>）的乐园绑定邮箱。
+      <span class="em" id="mailto">…</span>
+    </p>
+    <p class="warn" id="warn"></p>
+    <button class="pay" id="pay" type="button">确认支付</button>
+  </div>
+</div>
+
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const s = await Park.session();
+  if (!s) { location.replace('login.html'); return; }
+
+  const sb = (window.Park && window.Park.sb) || {};
+  const token = s.access_token;
+  const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+  const uid = claims.sub;
+
+  let nickname = '你';
+  let email = '';
+  let mine = null; // 已有订阅
+
+  // 昵称
+  try {
+    const r = await Park.api('profiles?select=nickname&id=eq.' + uid);
+    if (r.ok) {
+      const rows = await r.json();
+      if (rows && rows[0] && rows[0].nickname) nickname = rows[0].nickname;
+    }
+  } catch (e) {}
+
+  // 绑定邮箱
+  try {
+    const ur = await fetch(sb.url + '/auth/v1/user', {
+      headers: { apikey: sb.key, Authorization: 'Bearer ' + token },
+    });
+    if (ur.ok) {
+      const uj = await ur.json();
+      email = (uj && uj.email) || '';
+    }
+  } catch (e) {}
+
+  // 已有订阅？
+  try {
+    const r = await Park.api('rpc/poem_sub_my', { method: 'POST', body: '{}' });
+    if (r.ok) mine = await r.json();
+  } catch (e) {}
+  // 已有订阅：直接进入修改模式，不用先取消
+  const activeMine = !!(mine && mine.status === 'active' && new Date(mine.expires_at).getTime() > Date.now());
+  if (activeMine) {
+    $('open').textContent = '修改我的订阅';
+    $('tip').hidden = true;
+  }
+
+  // 下拉选时间
+  for (let h = 0; h < 24; h++) {
+    const o = document.createElement('option');
+    o.value = String(h);
+    o.textContent = (h < 10 ? '0' + h : h) + ':00';
+    $('hour').appendChild(o);
+  }
+  $('hour').value = '12';
+
+  const mask = $('mask');
+  let na = 1; // 古诗
+  let nm = 1; // 现代诗
+  const editing = activeMine;
+  let oldPlan = null;
+  let payText = editing ? '保存修改' : '确认支付';
+  if (editing) {
+    na = Math.max(1, Number(mine.ancient_n) || 1);
+    nm = Math.max(1, Number(mine.modern_n) || 1);
+    $('ancChk').checked = mine.ancient_tr !== false;
+    $('modChk').checked = !!mine.modern_tr;
+    $('timeChk').checked = !!mine.custom_time;
+    $('hour').value = String(Math.max(0, Math.min(23, Number(mine.send_hour) || 12)));
+    $('autoChk').checked = !!mine.auto_renew;
+    oldPlan = { a: na, m: nm, mod: !!mine.modern_tr, tm: !!mine.custom_time };
+    $('sumLabel').textContent = '每月新价';
+    $('sumNote').textContent = '按剩余天数补退';
+    $('pay').textContent = payText;
+  }
+
+  function planPrice(a, m, mod, tm) {
+    return 77 + (a + m - 2) * 5 + (mod ? 3 : 0) + (tm ? 3 : 0);
+  }
+  function price() {
+    return planPrice(na, nm, $('modChk').checked, $('timeChk').checked);
+  }
+  function updateAdj() {
+    if (!editing || !oldPlan) { $('adjTip').hidden = true; return; }
+    const oldP = planPrice(oldPlan.a, oldPlan.m, oldPlan.mod, oldPlan.tm);
+    const newP = price();
+    const end = new Date(mine.expires_at).getTime();
+    const frac = Math.max(0, Math.min(1, (end - Date.now()) / (30 * 86400000)));
+    const adj = Math.round((newP - oldP) * frac);
+    $('adjTip').hidden = false;
+    if (adj > 0) $('adjTip').textContent = '按剩余天数，本次要补 ' + adj + ' 月光币';
+    else if (adj < 0) $('adjTip').textContent = '按剩余天数，本次退还 ' + (-adj) + ' 月光币';
+    else $('adjTip').textContent = '设置变化不影响本期费用';
+  }
+  function paint() {
+    $('aVal').textContent = na;
+    $('mVal').textContent = nm;
+    $('aMinus').disabled = na <= 1;
+    $('mMinus').disabled = nm <= 1;
+    $('aPlus').disabled = na + nm >= 6;
+    $('mPlus').disabled = na + nm >= 6;
+    $('cntTip').textContent = '共 ' + (na + nm) + ' 首';
+    $('total').textContent = price();
+    $('hourRow').hidden = !$('timeChk').checked;
+    $('autoTip').hidden = !$('autoChk').checked;
+    const autoOn = $('autoChk').checked;
+    $('autoState').textContent = autoOn ? '已开启' : '已关闭';
+    $('autoState').classList.toggle('on', autoOn);
+    updateAdj();
+  }
+  function openDlg() {
+    $('who').textContent = nickname;
+    $('mailto').textContent = email || '这个账号还没有绑定邮箱';
+    $('warn').textContent = '';
+    mask.hidden = false;
+    paint();
+    setTimeout(function () { $('pay').focus(); }, 60);
+  }
+  function closeDlg() { mask.hidden = true; }
+
+  $('open').addEventListener('click', openDlg);
+  $('x').addEventListener('click', closeDlg);
+  mask.addEventListener('click', function (e) { if (e.target === mask) closeDlg(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mask.hidden) closeDlg(); });
+
+  $('aMinus').addEventListener('click', function () { if (na > 1) { na--; paint(); } });
+  $('aPlus').addEventListener('click', function () { if (na + nm < 6) { na++; paint(); } });
+  $('mMinus').addEventListener('click', function () { if (nm > 1) { nm--; paint(); } });
+  $('mPlus').addEventListener('click', function () { if (na + nm < 6) { nm++; paint(); } });
+  ['ancChk', 'modChk', 'timeChk', 'autoChk'].forEach(function (id) {
+    $(id).addEventListener('change', paint);
+  });
+
+  $('pay').addEventListener('click', async function () {
+    const btn = this;
+    if (btn.disabled) return;
+    $('warn').textContent = '';
+    btn.disabled = true;
+    btn.textContent = editing ? '正在保存…' : '正在开通…';
+    try {
+      const r = await Park.api(editing ? 'rpc/poem_sub_update' : 'rpc/poem_sub_create', {
+        method: 'POST',
+        body: JSON.stringify({
+          p_ancient_n: na,
+          p_modern_n: nm,
+          p_tr_ancient: $('ancChk').checked,
+          p_tr_modern: $('modChk').checked,
+          p_custom: $('timeChk').checked,
+          p_hour: Number($('hour').value) || 12,
+          p_auto_renew: $('autoChk').checked,
+        }),
+      });
+      const j = r.ok ? await r.json() : null;
+      if (j && j.ok) {
+        mask.hidden = true;
+        const fmt = function (v) {
+          return v ? new Date(v).toLocaleString('zh-CN', { hour12: false, timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '明天';
+        };
+        let title, lines;
+        if (editing) {
+          title = '设置已保存';
+          lines = '下一次寄出：' + fmt(j.next_at) + '。';
+          const adj = Number(j.adjust) || 0;
+          if (adj > 0) lines += '按剩余天数补了 ' + adj + ' 月光币。';
+          else if (adj < 0) lines += '按剩余天数退还了 ' + (-adj) + ' 月光币。';
+          else lines += '本期费用不变。';
+          if (j.expires_at) lines += '有效期到 ' + new Date(j.expires_at).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' }) + '。';
+        } else {
+          title = '订阅开好了';
+          lines = '下一次寄出：' + fmt(j.next_at) + '。';
+        }
+        document.body.innerHTML = '<div class="bg" aria-hidden="true"></div>'
+          + '<main style="text-align:center;padding-top:26vh">'
+          + '<h1 style="font-size:23px;font-weight:normal;letter-spacing:.24em;margin:0">' + title + '</h1>'
+          + '<p style="margin:16px 0 0;color:#6b5b53;font-size:13.5px;line-height:2">' + lines + '</p>'
+          + (editing ? '' : '<p style="margin:8px 0 0;color:#6b5b53;font-size:13.5px">一共付了 ' + j.price + ' 月光币，有效期 30 天。</p>')
+          + '<p style="margin:6px 0 0;color:#6b5b53;font-size:13.5px">' + (j.auto_renew ? '已打开自动续费：到期自动扣 ' + j.price + ' 月光币，续 30 天。' : '没有打开自动续费：到期会寄一封「本次订阅已完结」的邮件。') + '</p>'
+          + '<p style="margin:24px 0 0"><a href="zahuodian-sub.html" style="font-size:13.5px;color:#2b2320;text-decoration:underline;text-underline-offset:4px">去看看我的订阅 ›</a></p>'
+          + '</main>';
+        return;
+      }
+      $('warn').textContent = (j && j.msg) ? j.msg : (editing ? '没改成，稍后再试。' : '没开成，稍后再试。');
+    } catch (e) {
+      $('warn').textContent = editing ? '没改成，稍后再试。' : '没开成，稍后再试。';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = payText;
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -240,17 +240,13 @@ main{
   </div>
 
   <section class="shelf" id="shelf">
-    <article class="card" data-title="文本分析" data-tool="text-analyze">
-      <h2>文本分析</h2>
-      <p>分析字符数、标点数等。</p>
-    </article>
-    <article class="card" data-title="翻译" data-tool="translate">
-      <h2>翻译</h2>
-      <p>翻译语言。</p>
-    </article>
     <article class="card" data-title="菜谱" data-tool="recipe">
       <h2>菜谱</h2>
       <p>今晚吃什么好呢？</p>
+    </article>
+    <article class="card" data-title="每日一诗" data-tool="poem">
+      <h2>每日一诗</h2>
+      <p>现代诗与古诗，每日随机一首。</p>
     </article>
   </section>
 
@@ -371,9 +367,8 @@ main{
       while (recent.length > 60) recent.pop();
       try { localStorage.setItem(REC, JSON.stringify(recent)); } catch (e) {}
       var tool = c.getAttribute('data-tool');
-      if (tool === 'text-analyze') { location.href = 'zahuodian-text.html'; return; }
-      if (tool === 'translate') { location.href = 'zahuodian-translate.html'; return; }
       if (tool === 'recipe') { location.href = 'zahuodian-recipe.html'; return; }
+      if (tool === 'poem') { location.href = 'zahuodian-poem.html'; return; }
     }
     c.addEventListener('click', enter);
     c.addEventListener('keydown', function (e) {
