@@ -635,7 +635,15 @@ main{
     }
     return idx;
   }
-
+  // 每日一诗偶尔会遇到不适合上墙的篇目：按日期指定当天的诗（值是那一栏的全局序号）
+  // 只覆盖这一天，之后照旧走 dailyIndex；诗库若重建、序号会变，届时复核这里
+  var DAILY_PICK = { "2026-11-23": { modern: 29206 } };
+  function todayIndex(tab, day) {
+    var pick = DAILY_PICK[ymd(day)];
+    var n = tabMeta(tab).count || 0;
+    if (pick && typeof pick[tab] === "number" && pick[tab] < n) return pick[tab];
+    return dailyIndex(tab, day);
+  }
   var recentRandom = { modern: [], ancient: [] };
   function randomIndex(tab, avoid) {
     var n = tabMeta(tab).count || 0;
@@ -868,7 +876,7 @@ main{
       else if (typeof st.poem.g === "number") cur = st.poem.g;
       else if (typeof st.poem.n === "number") cur = st.poem.n;
     }
-    var idx = st.random ? randomIndex(tab, cur) : dailyIndex(tab, d);
+    var idx = st.random ? randomIndex(tab, cur) : todayIndex(tab, d);
     var my = ++seq;
     itemAt(tab, idx).then(function (item) {
       if (my !== seq) return;
