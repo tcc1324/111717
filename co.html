@@ -1907,8 +1907,20 @@ const ZI_PH = { body: '故事从这里开始……', toc: '卷首语、分卷说
 const ZI_MODE = { any: '任意编辑', append: '续作编辑' };
 const ZI_MODE_D = { any: '所有人都可以修改任何内容', append: '别人只能接着写，不能改动已写下的内容' };
 
+/* 粘贴来的文本换行写法五花八门（\r\n、单独的 \r、\u2028）：统一成 \n 再拆 */
+function tidyPaste(t) {
+  let s = String(t == null ? '' : t).replace(/\r\n?/g, '\n').replace(/[\u2028\u2029]/g, '\n');
+  if (s.slice(-1) === '\n') s = s.slice(0, -1); /* 复制整段时带出来的那个尾换行，不算一段 */
+  return s;
+}
+/* keepBlank=true：空行留成空段（粘贴时用）；否则丢掉空行（建书导入用） */
+function splitParas(t, keepBlank) {
+  const raw = String(t == null ? '' : t).replace(/\r\n?/g, '\n').replace(/[\u2028\u2029]/g, '\n').split('\n');
+  if (!keepBlank) return raw.map(s => s.replace(/^[\s　]+/, '').replace(/[\s　]+$/, '')).filter(Boolean);
+  return raw.map(s => /^[\s　]*$/.test(s) ? '' : s);
+}
 function textToSegs(text, user, st0 = 0) {
-  return String(text || '').split(/\r?\n+/).map(s => s.replace(/^[\s　]+/, '').replace(/\s+$/, '')).filter(Boolean)
+  return String(text || '').split(/[\r\n\u2028\u2029]+/).map(s => s.replace(/^[\s　]+/, '').replace(/\s+$/, '')).filter(Boolean)
     .map((t, i) => ({ id: uid(8), au: user.id, an: user.name, c: user.color, text: t, ts: Date.now(), st: st0 + i + 1 }));
 }
 const segGt = (a, b) => a.st > b.st || (a.st === b.st && a.id > b.id);
@@ -2097,7 +2109,7 @@ class SegDoc {
     b.addEventListener('input', e => { if (e.isComposing || this.composing === 'tail') return; this.fromTail(); });
     b.addEventListener('compositionstart', () => { this.composing = 'tail'; });
     b.addEventListener('compositionend', () => { this.composing = null; this.fromTail(); });
-    b.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); if (t) { b.textContent = t; this.fromTail(); } });
+    b.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); if (t) this.fromTail(t); });
     b.addEventListener('focus', () => this.ed.setWhere(this.name, 'tail'));
     b.addEventListener('blur', () => this.ed.setWhere(null, null));
     b.addEventListener('keydown', e => {
@@ -2108,13 +2120,16 @@ class SegDoc {
       }
     });
   }
-  fromTail() {
-    const t = this.tailBody.textContent; if (!t.trim()) { if (t) this.tailBody.textContent = ''; return; }
+  fromTail(txt) {
+    const paste = typeof txt === 'string';
+    const t = paste ? tidyPaste(txt) : this.tailBody.textContent;
+    if (!t.trim()) { if (t) this.tailBody.textContent = ''; return; }
     this.tailBody.textContent = '';
-    const parts = textToSegs(t, this.ed.me, 0);
+    /* 手打的走 textToSegs（空行不留）；粘贴的原样分段，空行留成空段 */
+    const parts = paste ? splitParas(t, true) : textToSegs(t, this.ed.me, 0).map(s => s.text);
     let last = this.vis().slice(-1)[0], ns = null;
     const pd = this.ed.pend && this.ed.pend.id === 'tail' ? this.ed.pend.set : null, tf = this.ed.tailF; this.ed.pend = null; this.ed.tailF = null;
-    for (const p of parts) { ns = this.ed.newSegLocal(this.name, last ? last.id : null, p.text, undefined, pd ? mkApply(null, 0, p.text.length, pd, p.text.length) : undefined, tf); last = ns; }
+    for (const p of parts) { ns = this.ed.newSegLocal(this.name, last ? last.id : null, p, undefined, pd ? mkApply(null, 0, p.length, pd, p.length) : undefined, tf); last = ns; }
     if (ns) this.focusSeg(ns.id, 'end');
   }
   /* —— DOM 同步 —— */
@@ -2250,7 +2265,8 @@ class SegDoc {
     this.replaceSpan(a, cs.so, b, eo, ins);
   }
   pasteText(txt) {
-    const cs = this.crossSel(); txt = txt.replace(/\r/g, '');
+    const cs = this.crossSel(); txt = tidyPaste(txt);
+    if (!txt) return;
     if (cs) return this.crossEdit(cs, txt);
     const i = this.selInfo(); if (!i) return;
     const seg = this.segOfBody(i.ba); if (!seg || !this.ed.canEditSeg(seg)) return;
@@ -2259,7 +2275,7 @@ class SegDoc {
   }
   replaceSpan(a, so, b, eo, ins) {
     const vis = this.vis(), ia = vis.indexOf(a), ib = vis.indexOf(b);
-    const left = a.text.slice(0, so), right = b.text.slice(eo), parts = String(ins).split(/\n+/);
+    const left = a.text.slice(0, so), right = b.text.slice(eo), parts = splitParas(ins, true);
     let focusSeg = a, focusOff = (left + parts[0]).length;
     const lm = mkSlice(a.m, 0, so), rm = mkSlice(b.m, eo, b.text.length);
     if (parts.length === 1) this.ed.localSegText(this.name, a, left + parts[0] + right, (a === b ? mkSplice(a.m, so, eo, parts[0].length) : mkJoin(lm, (left + parts[0]).length, rm)) || null);
