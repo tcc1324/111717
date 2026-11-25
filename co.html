@@ -243,6 +243,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;backg
 .nums .w2{grid-column:span 2}.nums .w3{grid-column:span 3}
 
 /* ---------- 响应式 ---------- */
+/* 触屏设备（没有 hover）：¶ 常显；点进段落时更亮 */
+@media(hover:none){
+  .seg .hnd{opacity:.5}
+  .seg:focus-within .hnd{opacity:.95}
+}
 @media(max-width:760px){
   .brand{font-size:28px}
   .en{font-size:10.5px;letter-spacing:.3em;padding-left:.3em;margin-top:5px}
@@ -730,7 +735,7 @@ body.zw-on #app{overflow:hidden}
 .hnd{position:absolute;left:-62px;top:.45em;width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:var(--pk3);font-size:15px;cursor:pointer;opacity:0;transition:.2s;display:grid;place-items:center;font-family:var(--sans);padding:0;line-height:1;user-select:none}
 .seg:hover .hnd,.seg:focus-within .hnd{opacity:.8}
 .hnd:hover{background:var(--zsel);color:var(--zselk);opacity:1}
-.segdoc:not([data-doc=body]) .hnd{display:none}
+.segdoc[data-doc=lore] .hnd,.segdoc[data-doc=toc] .hnd{display:none}
 .nd{position:absolute;right:-30px;top:.65em;min-width:14px;height:14px;border-radius:7px;background:var(--rose);display:none;color:#fff;font-size:9px;line-height:14px;text-align:center;cursor:pointer;font-family:var(--sans);padding:0 3px;box-shadow:0 0 0 3px rgba(217,143,161,.22)}
 .seg.has-note .nd{display:block}
 .seg.has-note .seg-body{text-decoration:underline dotted rgba(217,143,161,.6);text-underline-offset:.32em;text-decoration-thickness:1.5px}
@@ -900,10 +905,11 @@ body.zw-on #app{overflow:hidden}
   .zw.read .zw-page{padding:44px 26px 54px}
   .zw-tb h1{font-size:24px}
   .zw-tb{padding-bottom:14px;margin-bottom:20px}
-  .hnd{left:auto;right:-20px;top:.2em}
-  .nd{right:auto;left:-16px}
+  /* 手机没有鼠标悬停：¶ 手柄放到段落左侧空白里，常显、点得到 */
+  .hnd{left:-24px;right:auto;top:.08em;width:24px;height:24px;font-size:14px;opacity:.5}
+  .nd{left:auto;right:-4px;top:.2em}
   .seg .au{display:none}
-  .seg::before{left:-14px}
+  .seg::before{left:-22px}
   .zw-foot{bottom:10px;font-size:12px;padding:3px 8px 3px 4px}
   .zpop{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:72%;z-index:14}
   .zw-unfocus{top:8px}
