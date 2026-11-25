@@ -2167,7 +2167,25 @@ class SegDoc {
   onInput(id) {
     const seg = this.find(id), el = this.els.get(id); if (!seg || !el) return;
     const body = el.firstChild; let now = body.textContent;
-    if (/[\r\n]/.test(now)) { now = now.replace(/[\r\n]+/g, ''); body.textContent = now; setCaret(body, now.length); }
+    /* 输入法/系统粘贴不走 paste 事件时，换行会在这里出现：按换行拆段，绝不能抹掉 */
+    if (/[\r\n]/.test(now)) {
+      if (!this.ed.canEditSeg(seg)) { renderBody(body, seg); return; }
+      const sel = getSel(body) || [now.length, now.length], caret = sel[0];
+      now = tidyPaste(now);
+      const parts = splitParas(now, true);
+      let acc = 0, pi = 0, po = 0;
+      for (let k = 0; k < parts.length; k++) {
+        const L = parts[k].length;
+        if (caret <= acc + L) { pi = k; po = Math.min(caret - acc, L); break; }
+        acc += L + 1; pi = k; po = L;
+      }
+      this.ed.localSegText(this.name, seg, parts[0], null);
+      const made = [seg];
+      for (let k = 1; k < parts.length; k++) made.push(this.ed.newSegLocal(this.name, made[made.length - 1].id, parts[k]));
+      const tgt = made[Math.min(pi, made.length - 1)];
+      this.focusSeg(tgt.id, Math.max(0, Math.min(po, tgt.text.length)));
+      return;
+    }
     if (now === seg.text) return;
     if (!this.ed.canEditSeg(seg)) { renderBody(body, seg); return; }
     let m = readMarks(body); const op = diffOp(seg.text, now), pd = this.ed.pend;
