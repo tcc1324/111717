@@ -6,7 +6,7 @@
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>留言墙 · 聆遇游乐园</title>
+<title>留言墙 · 给聆遇的游乐园</title>
 <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
 <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
 <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
@@ -68,7 +68,7 @@ button:focus-visible,.note:focus-visible,.swatch:focus-visible,.lid:focus-visibl
 .note{position:absolute;width:clamp(92px,23vw,126px);cursor:pointer;
   transform:translate(-50%,-50%) rotate(var(--rot));transition:transform .25s,filter .25s;
   filter:drop-shadow(0 1px 1px rgba(176,104,78,.22)) drop-shadow(0 10px 14px rgba(176,104,78,.16))}
-.note:hover,.note:focus-visible{z-index:60!important;transform:translate(-50%,-53%) rotate(var(--rot)) scale(1.06);
+.note:hover,.note:focus-visible{z-index:9999!important;transform:translate(-50%,-53%) rotate(var(--rot)) scale(1.06);
   filter:drop-shadow(0 1px 1px rgba(176,104,78,.22)) drop-shadow(0 18px 22px rgba(176,104,78,.22))}
 .paper{aspect-ratio:1/1.06;padding:18px 12px 12px;border-radius:2px;
   background:linear-gradient(170deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),var(--paper);
@@ -235,12 +235,12 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
     const p=document.createElement('div'); p.className='paper';
     const s=document.createElement('span'); s.textContent=text; p.appendChild(s); return p;
   }
-  function makeNote(n, inBox, idx){
+  function makeNote(n, inBox, idx, zTop){
     const el=document.createElement('div');
     el.className='note c'+n.color;
     el.style.setProperty('--rot',(inBox?rotB(n.id):rot(n.id))+'deg');
     if(!inBox){
-      el.style.left=n.x+'%'; el.style.top=n.y+'%'; el.style.zIndex=10+(n.id%30);
+      el.style.left=n.x+'%'; el.style.top=n.y+'%'; el.style.zIndex=zTop!=null?zTop:(10+(n.id%30));
       if(first){ el.classList.add('enter'); el.style.setProperty('--i',idx); }
     }
     el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label','查看纸条');
@@ -265,7 +265,8 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
       const e=document.createElement('div'); e.className='wall-empty';
       e.innerHTML='墙上还空着<br>贴下第一张纸条吧'; wall.appendChild(e);
     }
-    on.forEach((n,i)=>wall.appendChild(makeNote(n,false,i)));
+    /* 叠放按时间：最新的放最上层，不再用 id%30（会倒挂） */
+    on.forEach((n,i)=>wall.appendChild(makeNote(n,false,i,10+(on.length-1-i))));
     wall.appendChild(ghost);
     first=false;
     inner.innerHTML='';
