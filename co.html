@@ -2563,7 +2563,12 @@ class ZiEditor {
     if (v == null || !v.trim()) return;
     const cs = this.chList(), ch = { id: uid(8), title: v.trim().slice(0, 36), au: this.me.id, an: this.me.name, c: this.me.color, ts: Date.now(), st: this.tick() };
     const after = afterId !== undefined ? afterId : (cs.length ? cs[cs.length - 1].id : null);
-    this.insertCh(ch, after); this.conn.send('op', { t: 'ch-new', ch, after }); this.dirty();
+    this.insertCh(ch, after); this.conn.send('op', { t: 'ch-new', ch, after });
+    /* 先把新章写进云端再跳转：否则写作页会从云端读到还没保存的旧骨架，显示「还没有章节」 */
+    if (this.saver) this.saver.cancel();
+    this.refresh();
+    if (this.saveEl) { this.saveEl.textContent = '保存中…'; this.saveEl.classList.remove('ok'); }
+    await this.save();
     if (this.page === 'detail') this.goWrite(ch.id, true); else this.openCh(ch.id, { focus: true });
   }
   insertCh(ch, afterId) {
