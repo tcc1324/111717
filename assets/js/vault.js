@@ -46,9 +46,15 @@
   function upload(blob, kind) {
     var type = (blob && blob.type) || 'image/jpeg';
     var ext = /png/.test(type) ? 'png' : (/webp/.test(type) ? 'webp' : (/gif/.test(type) ? 'gif' : 'jpg'));
-    return call('?op=upload&kind=' + encodeURIComponent(kind || 'wz') + '&ext=' + ext, blob, { 'Content-Type': type }).then(function (j) {
-      if (j.key && j.url) cache.set(j.key, { url: j.url, exp: Date.now() + ((j.ttl || 3600) - 300) * 1000 });
-      return j;
+    /* 两步走：先向 vault 要一个短时上传地址，再由浏览器直传腾讯云 COS。
+       Edge Function 出网到 COS 会挂住直到超时（546），所以上传不能在服务端做。 */
+    return call('?op=upload-url&kind=' + encodeURIComponent(kind || 'wz') + '&ext=' + ext, '{}', { 'Content-Type': 'application/json' }).then(function (j) {
+      if (!j || !j.key || !j.putUrl) throw new Error('没拿到上传地址');
+      return fetch(j.putUrl, { method: 'PUT', headers: { 'Content-Type': type }, body: blob }).then(function (r) {
+        if (!r.ok) throw new Error('图片上传失败（' + r.status + '）');
+        if (j.key && j.url) cache.set(j.key, { url: j.url, exp: Date.now() + ((j.ttl || 3600) - 300) * 1000 });
+        return j;
+      });
     });
   }
 
@@ -123,6 +129,16 @@
           (j.deleted || []).forEach(function (k) { out.deleted.push(k); cache.delete(k); });
           (j.skipped || []).forEach(function (k) { out.skipped.push(k); });
           (j.failed || []).forEach(function (k) { out.failed.push(k); });
+          /* 服务端只给「自己的、没被内容引用的」key 发 5 分钟删除地址，浏览器直接删 COS */
+          var urls = j.deleteUrls || {};
+          return Object.keys(urls).reduce(function (q, k) {
+            return q.then(function () {
+              return fetch(urls[k], { method: 'DELETE' }).then(function (r) {
+                if (r.ok || r.status === 404) { out.deleted.push(k); cache.delete(k); }
+                else out.failed.push(k);
+              }).catch(function () { out.failed.push(k); });
+            });
+          }, Promise.resolve());
         }).catch(function () {
           ch.forEach(function (k) { out.failed.push(k); });
         });
