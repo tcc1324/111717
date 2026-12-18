@@ -50,9 +50,11 @@ textarea { min-height: 260px; resize: vertical; line-height: 2; border: none; ba
 .zoom.on { display: flex; }
 .zoom .zbg { position: absolute; inset: 0; background: rgba(28,24,18,.62); backdrop-filter: blur(2px); }
 .zoom .zbox { position: relative; width: 100%; max-width: 340px; text-align: center; }
-.zoom .zstamp { width: 200px; margin: 0 auto; box-sizing: border-box; padding: 11px; background: #fff; cursor: pointer;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 6px at 6px 6px, transparent 97%, #000) -6px -6px / 18px 18px;
-          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 6px at 6px 6px, transparent 97%, #000) -6px -6px / 18px 18px;
+/* 打孔网格的间距要能整除邮票的宽和高：198 = 9×22、242 = 11×22（176 宽 4:5 的图 + 上下各 11 边），
+   不然最下面一排孔会落在边里侧，看起来锯齿是反的、底下留一条白边。 */
+.zoom .zstamp { width: 198px; margin: 0 auto; box-sizing: border-box; padding: 11px; background: #fff; cursor: pointer;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 7px at 7px 7px, transparent 97%, #000) -7px -7px / 22px 22px;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 7px at 7px 7px, transparent 97%, #000) -7px -7px / 22px 22px;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
 .zoom .zstamp .in { width: 100%; aspect-ratio: 4 / 5; background: #f1ead9 center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 44px; color: #b9a78a; }
 .zoom .zinfo { color: #eee8d8; margin-top: 16px; }

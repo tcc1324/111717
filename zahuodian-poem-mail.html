@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
 <meta charset="utf-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>订阅每日一诗 · 杂货店 · 给聆遇的游乐园</title>
 <meta name="description" content="每天一封诗笺，古诗与现代诗，寄到你的邮箱。">
@@ -9,8 +17,12 @@
 <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
 <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
-<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
-<style>
+</head>
+<body data-page="zahuodian-poem-mail.html">
+  <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
+  <style>
 :root{
   --ink:#2b2320;
   --ink-soft:#6b5b53;
@@ -221,8 +233,7 @@ select#hour{
   .open,.pay,.sw span,.sw span::after,#autoState,.stepper button{transition:none}
 }
 </style>
-</head>
-<body>
+
 <div class="bg" aria-hidden="true"></div>
 <main>
   <a class="back" href="zahuodian-poem.html">‹ 回每日一诗</a>
@@ -263,7 +274,6 @@ select#hour{
     <button class="open" id="open" type="button">开启订阅</button>
   </section>
 
-  <p class="tip" id="tip">每天一封，不写够不凑数。<br>想先看看是什么样子，可以先订阅，再随时取消。</p>
 </main>
 
 <div class="mask" id="mask" hidden>
@@ -333,24 +343,24 @@ select#hour{
   </div>
 </div>
 
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
 <script>
 (async function () {
-  const $ = (id) => document.getElementById(id);
-  const s = await Park.session();
+  var $ = (id) => document.getElementById(id);
+  var s = await Park.session();
   if (!s) { location.replace('login.html'); return; }
 
   const sb = (window.Park && window.Park.sb) || {};
-  const token = s.access_token;
+  var token = s.access_token;
   const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
   const uid = claims.sub;
 
   let nickname = '你';
   let email = '';
-  let mine = null; // 已有订阅
+  var mine = null; // 已有订阅
 
   // 昵称
   try {
@@ -381,7 +391,6 @@ select#hour{
   const activeMine = !!(mine && mine.status === 'active' && new Date(mine.expires_at).getTime() > Date.now());
   if (activeMine) {
     $('open').textContent = '修改我的订阅';
-    $('tip').hidden = true;
   }
 
   // 下拉选时间
@@ -393,9 +402,9 @@ select#hour{
   }
   $('hour').value = '12';
 
-  const mask = $('mask');
-  let na = 1; // 古诗
-  let nm = 1; // 现代诗
+  var mask = $('mask');
+  var na = 1; // 古诗
+  var nm = 1; // 现代诗
   const editing = activeMine;
   let oldPlan = null;
   let payText = editing ? '保存修改' : '确认支付';
@@ -528,5 +537,8 @@ select#hour{
   });
 })();
 </script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

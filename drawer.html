@@ -1,18 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>秘密抽屉 · 聆遇游乐园</title>
+<title>秘密抽屉 · 给聆遇的游乐园</title>
 <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
-<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
-<style>
+</head>
+<body data-page="drawer.html">
+  <!-- 共享脚本放 body：Turbo 只换 body，head 里的脚本会一直留着 -->
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
+
+  <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
+  <style>
 :root{
   --paper:#f9f3e8;--cream:#fdf9f1;--line:rgba(122,92,72,.62);--ink:#5a463b;--soft:#a58d7d;
   --oat:#eadcc4;--blush:#f1d8cf;--butter:#f4e8c1;--in:#e3d2b8;
@@ -30,7 +44,7 @@ body{min-height:100vh;color:var(--ink);font-family:var(--kai);
 .sheet::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3px;
   background:linear-gradient(transparent 49.7%,rgba(122,92,72,.09) 49.85%,rgba(255,255,255,.7) 50.1%,transparent 50.4%)}
 .view{position:relative}
-.back{font:inherit;font-size:13px;color:var(--soft);background:none;border:0;padding:0;cursor:pointer;letter-spacing:.08em}
+.back{display:inline-block;font:inherit;font-size:13px;color:var(--soft);background:none;border:0;padding:0;cursor:pointer;letter-spacing:.08em;text-decoration:none}
 h1{margin:12px 0 2px;font-family:var(--ttl);font-weight:400;font-size:26px;letter-spacing:.3em}
 .en{margin:0 0 6px;font-size:12px;color:var(--soft);letter-spacing:.32em;opacity:.72}
 .sub{margin:8px 0 8px;font-size:13px;color:var(--soft);letter-spacing:.08em}
@@ -74,7 +88,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tab{font:inherit;font-size:14px;letter-spacing:.2em;background:none;border:0;color:var(--soft);padding:4px 2px 6px;
   cursor:pointer;border-bottom:1.5px solid transparent}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--line)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;min-height:150px;align-content:start}
 .it{position:relative;width:100%;min-height:98px;padding:10px 10px 8px;background:var(--cream);
   border:1px solid rgba(122,92,72,.38);border-radius:3px;font:inherit;font-size:13px;line-height:1.6;color:inherit;
   text-align:left;cursor:pointer;overflow:hidden;transform:rotate(var(--r,0deg));
@@ -324,10 +338,9 @@ html{overflow-anchor:none}
 /* 右上角音乐球：抽屉打开后的界面不显示 */
 body.mw-deep #mw-host{display:none!important}
 </style>
-</head>
-<body>
+
 <div class="sheet">
-  <button class="back" id="back">‹ 回去</button>
+  <a class="back" id="back" href="play.html">‹ 回去</a>
   <h1>秘密抽屉</h1>
   <p class="en">Secret Drawers</p>
   <p class="sub">藏起秘密</p>
@@ -366,7 +379,7 @@ body.mw-deep #mw-host{display:none!important}
           <div class="tabs" id="tabs" role="tablist"></div>
           <div class="items" id="items"></div>
           <div class="addrow"><button class="ghostbtn" id="addItem">＋ 放入一张纸条</button></div>
-          <p class="palt">抽屉的颜色</p>
+          <p class="palt" id="dPalLbl">抽屉的颜色</p>
           <div class="pal" id="dPal"></div>
           <button class="btn line del" id="dDel" style="display:block;width:fit-content;margin:16px auto 0;font-size:12px;padding:6px 14px">删掉这个抽屉</button>
         </div>
@@ -558,8 +571,8 @@ body.mw-deep #mw-host{display:none!important}
     return r.ok;
   }
 
-  const $=id=>document.getElementById(id);
-  const say=m=>typeof toast==='function'?toast(m):alert(m);
+  var $=id=>document.getElementById(id);
+  var say=m=>typeof toast==='function'?toast(m):alert(m);
   const DAY=864e5, now=()=>Date.now();
   const KIND={note:'纸条',photo:'相册',diary:'日记本'};
   const LOCK={none:'无锁',password:'密码锁',question:'问题锁',time:'时间锁'};
@@ -588,7 +601,7 @@ body.mw-deep #mw-host{display:none!important}
   const patOf=b=>{ const l=patList(b.kind); return l.some(p=>p[0]===b.pattern)?b.pattern:l[0][0]; };
   const okHex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
   const colorOf=(d,i)=>okHex(d.color)?d.color:PAL[i%3];
-  const h=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+  var h=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
   const fmtDate=iso=>{const d=new Date(iso); return isNaN(d)?'':(d.getMonth()+1)+' 月 '+d.getDate()+' 日';};
   const coarse=()=>window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 
@@ -782,6 +795,10 @@ body.mw-deep #mw-host{display:none!important}
   }
   async function openDrawer(d,i){
     cur=d; curIdx=i; tab='note';
+    const writable=!!cur.mine;
+    $('dDel').hidden=!writable;
+    $('dPal').hidden=!writable;
+    $('dPalLbl').hidden=!writable;
     resetArm($('dDel'),'删掉这个抽屉');
     navOpen(()=>shut());   /* 返回键先回抽屉列表 */
     show('vIn');
@@ -793,17 +810,18 @@ body.mw-deep #mw-host{display:none!important}
     if(r.err){ say(r.err); return; }
     cur.items=(Array.isArray(r.data)?r.data:[]).map(parseItem);
     cur._loaded=true; cur.n_items=cur.items.length; $('inSub').textContent=sub(cur);
-    await migrateInherit();
+    if(writable)await migrateInherit();
     renderItems();
-    palette($('dPal'),()=>colorOf(cur,curIdx),
+    if(writable)palette($('dPal'),()=>colorOf(cur,curIdx),
       c=>{ cur.color=c; $('tray').style.setProperty('--tone',c); },
-      async c=>{ const r=await rpc('drawer_update',{p_id:cur.id,p_color:c}); if(r.err) say(r.err); });
+      async c=>{ if(!cur||!cur.mine)return; const r=await rpc('drawer_update',{p_id:cur.id,p_color:c}); if(r.err) say(r.err); });
+    else $('dPal').innerHTML='';
     requestAnimationFrame(()=>requestAnimationFrame(()=>$('tray').classList.add('opened')));
     window.scrollTo({top:0,behavior:'smooth'});
   }
   /* 迁移：抽屉有密码/问题锁时，把旧的无锁明文内容用抽屉密码加密回写 */
   async function migrateInherit(){
-    if(!cur || !(cur.lock_kind==='password'||cur.lock_kind==='question') || !cur._pass) return;
+    if(!cur || !cur.mine || !(cur.lock_kind==='password'||cur.lock_kind==='question') || !cur._pass) return;
     const targets=cur.items.filter(it=>it.lock_kind==='none'||it.lock_kind==='inherit'||(it.lock_kind==='time'&&!it.lock_salt));
     if(!targets.length) return;
     const key=await _derive(cur._pass, cur.lock_salt);
@@ -832,7 +850,7 @@ body.mw-deep #mw-host{display:none!important}
     $('tray').classList.remove('opened');
     setTimeout(()=>{ show('vList'); cur=null; renderList(); },720);
   }
-  $('dDel').onclick=()=>armRun($('dDel'),'删掉这个抽屉',async()=>{
+  $('dDel').onclick=()=>{if(!cur||!cur.mine){say('别人的抽屉只能阅读');return}armRun($('dDel'),'删掉这个抽屉',async()=>{
     /* 先把已经解开过的相册里的照片路径记下来，删完抽屉再把文件清掉，不留占空间的无用文件 */
     const photoPaths=[];
     try{
@@ -848,7 +866,7 @@ body.mw-deep #mw-host{display:none!important}
     navClose(); say('抽屉删掉了');
     /* 照片文件不归数据库管，删抽屉不会连带删：按「本子 id + _」前缀清干净（没打开过的相册也能清） */
     purgeDrawerPhotos(itemIds, photoPaths).catch(()=>{});
-  });
+  });};
 
   /* 抽屉内部 */
   function renderTabs(){
@@ -931,9 +949,11 @@ body.mw-deep #mw-host{display:none!important}
 
   function renderItems(){
     const W=$('items'); W.innerHTML='';
-    $('addItem').parentNode.hidden=(tab==='diary'||tab==='photo');
+    const writable=!!(cur&&cur.mine);
+    $('addItem').parentNode.hidden=!writable||tab==='diary'||tab==='photo';
     const list=cur.items.filter(i=>i.kind===tab);
     if(tab==='diary'||tab==='photo'){
+      if(!list.length) W.appendChild(h('div','empty','这一格还空着'));
       list.forEach(b=>{
         const k=lockedOf(b), e=bookEl(b);
         if(k && (!isInherited(b) || k==='time')) e.appendChild(h('span','lk','🔒 '+LOCK[k]));
@@ -962,9 +982,11 @@ body.mw-deep #mw-host{display:none!important}
         };
         W.appendChild(e);
       });
-      const n=h('button','bk new'); n.type='button'; n.appendChild(h('div','cv'));
-      const tg=h('div','tg'); tg.appendChild(h('b','',tab==='photo'?'＋ 新相册':'＋ 新日记本')); n.appendChild(tg);
-      n.onclick=()=>openCover(null); W.appendChild(n);
+      if(writable){
+        const n=h('button','bk new'); n.type='button'; n.appendChild(h('div','cv'));
+        const tg=h('div','tg'); tg.appendChild(h('b','',tab==='photo'?'＋ 新相册':'＋ 新日记本')); n.appendChild(tg);
+        n.onclick=()=>{if(!cur||!cur.mine)return;openCover(null)}; W.appendChild(n);
+      }
       return;
     }
     if(!list.length){ W.appendChild(h('div','empty','这一格还空着')); return; }
@@ -1023,6 +1045,7 @@ e.onclick=async()=>{
     });
   }
   function openCover(b){
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     editing=b;
     coverKind=b?b.kind:tab;
     draft=b?{color:b.color,pattern:patOf(b)}
@@ -1044,6 +1067,7 @@ e.onclick=async()=>{
   });
   $('cvCancel').onclick=()=>{ if(!navClose()) leaveCover(); };
   $('cvOk').onclick=async()=>{
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     const t=$('cvTitle').value.trim();
     if(!t){ say('先给它起个名字吧'); return; }
     if(editing){
@@ -1101,10 +1125,11 @@ e.onclick=async()=>{
     $('pno').textContent=p?'— '+(pi+1)+' —':'';
     $('pOf').textContent=n?'第 '+(pi+1)+' / '+n+(isPhoto?' 张':' 页'):'0 '+(isPhoto?'张':'页');
     $('pPrev').disabled=pi<=0; $('pNext').disabled=pi>=n-1;
-    $('pJump').hidden=!(n>1&&pi<n-1); $('pEdit').hidden=!p; $('rdActs').classList.toggle('center',!p);
+    const writable=!!(cur&&cur.mine);
+    $('pJump').hidden=!(n>1&&pi<n-1); $('pEdit').hidden=!writable||!p; $('rdActs').classList.toggle('center',!p||!writable);
     $('pNew').textContent=isPhoto?'＋ 放一张照片':'＋ 写新的一页';
     $('pEdit').textContent=isPhoto?'改这张':'改这页';
-    $('pDel').hidden=!p; delArm=false; clearTimeout(delTimer); $('pDel').classList.remove('arm');
+    $('pDel').hidden=!writable||!p; delArm=false; clearTimeout(delTimer); $('pDel').classList.remove('arm');
     $('pDel').textContent=isPhoto?'删掉这张':'撕掉这页';
     if(anim){ const l=$('leaf'); l.classList.remove('turn'); void l.offsetWidth; l.classList.add('turn'); }
   }
@@ -1132,6 +1157,7 @@ e.onclick=async()=>{
   /* 字体（一见倾心）晚到时会重排行高，到位后再量一次 */
   try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ syncLh(); growWr(); }); }catch(e){}
   function setWrite(on,mode){
+    if(on&&(!cur||!cur.mine)){ say('别人的抽屉只能阅读'); return; }
     wmode=on?mode:null;
     /* 右上角的日期：写新的一页就是今天，改旧页就是那一页的日子（以前写的时候不改，会停在上一次看的那页） */
     if(on){
@@ -1146,7 +1172,7 @@ e.onclick=async()=>{
       }
     }
     $('rdCover').disabled=on; $('bDel').disabled=on;   /* 正在写的时候，别让人误点删本子/改封面把没写完的字带走 */
-    $('ptxt').hidden=on; $('wr').hidden=!on; $('wrActs').hidden=!on; $('rdActs').hidden=on; $('rdnav').hidden=on;
+    $('ptxt').hidden=on; $('wr').hidden=!on; $('wrActs').hidden=!on; $('rdActs').hidden=on||!canEditCur(); $('rdnav').hidden=on;
     if(on){ syncLh(); growWr(); } else $('wr').style.height='';   /* 进写作就按内容撑开；退出时恢复默认高度 */
     if(book && book.kind==='photo') $('albph').hidden=on;
     if(!on){
@@ -1222,9 +1248,14 @@ e.onclick=async()=>{
     return ok?img:null;
   }
   function openRead(b, restore){
+    const writable=!!(cur&&cur.mine);
+    if(!writable&&wmode)setWrite(false);
     book=b; pi=0;   /* 打开时总从第一页看起，想跳到末尾有「跳至最后」 */
     resetArm($('bDel'),b.kind==='photo'?'删掉相册':'删掉日记本');
-    $('rdTitle').textContent=b.title; $('wr').placeholder=b.kind==='photo'?'给这张照片写句说明……':'写下今天的事……';
+    $('rdTitle').textContent=b.title;
+    $('bDel').hidden=!writable; $('rdCover').hidden=!writable;
+    $('pNew').hidden=!writable; $('rdActs').hidden=!writable;
+    $('wr').placeholder=b.kind==='photo'?'给这张照片写句说明……':'写下今天的事……';
     setWrite(false); renderPage(false);
     show('vRead'); window.scrollTo(0,0);
     if(!restore) navOpen(readClose);   /* 从抽屉里点开本子：压一层，返回键先回抽屉 */
@@ -1236,7 +1267,8 @@ e.onclick=async()=>{
     dropPhotoURL();
     show('vIn'); renderItems(); $('inSub').textContent=sub(cur);
   }
-  $('bDel').onclick=()=>armRun($('bDel'),book.kind==='photo'?'删掉相册':'删掉日记本',async()=>{
+  const canEditCur=()=>!!(cur&&cur.mine);
+  $('bDel').onclick=()=>{if(!canEditCur()){say('别人的抽屉只能阅读');return}armRun($('bDel'),book.kind==='photo'?'删掉相册':'删掉日记本',async()=>{
     const k=book.kind;
     const photoPaths = k==='photo' ? (book.pages||[]).map(p=>p.img&&p.img.path).filter(Boolean) : [];
     const r=await rpc('drawer_item_remove',{p_id:book.id}); if(r.err){ say(r.err); return; }
@@ -1244,7 +1276,7 @@ e.onclick=async()=>{
     book=null; dropPhotoURL(); navClose(); say(k==='photo'?'相册删掉了':'日记本删掉了');
     // 数据库记录已删，再清 Storage 里的照片文件（失败仅留下无害孤儿文件，不阻断）
     photoPaths.forEach(p=>storageDelete(p).catch(()=>{}));
-  });
+  });};
   $('pPrev').onclick=()=>{ if(pi>0){ pi--; renderPage(true); } };
   $('pNext').onclick=()=>{ if(pi<book.pages.length-1){ pi++; renderPage(true); } };
   $('pJump').onclick=()=>{ if(book&&book.pages.length&&pi<book.pages.length-1){ pi=book.pages.length-1; renderPage(true); } };
@@ -1256,6 +1288,7 @@ e.onclick=async()=>{
     if(dx<-50) $('pNext').click(); else if(dx>50) $('pPrev').click();
   });
   $('pNew').onclick=()=>{
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     if(book.kind==='photo'){
       pendingImg=null; $('phPrev').hidden=true; $('phPrev').src='';
       $('phFile').click();
@@ -1275,8 +1308,9 @@ e.onclick=async()=>{
     $('wr').value=''; setWrite(true,'new');
     if(!coarse()) $('wr').focus({preventScroll:true});
   };
-  $('pEdit').onclick=()=>{ $('wr').value=book.kind==='photo'?book.pages[pi].cap:book.pages[pi].text; setWrite(true,'edit'); if(!coarse()) $('wr').focus({preventScroll:true}); };
+  $('pEdit').onclick=()=>{if(!canEditCur()){say('别人的抽屉只能阅读');return} $('wr').value=book.kind==='photo'?book.pages[pi].cap:book.pages[pi].text; setWrite(true,'edit'); if(!coarse()) $('wr').focus({preventScroll:true}); };
   $('pDel').onclick=()=>{
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     if(delArm){ doDel(); return; }
     delArm=true;
     $('pDel').classList.add('arm');
@@ -1285,6 +1319,7 @@ e.onclick=async()=>{
     delTimer=setTimeout(()=>{ delArm=false; $('pDel').classList.remove('arm'); $('pDel').textContent=book.kind==='photo'?'删掉这张':'撕掉这页'; },5000);
   };
   async function doDel(){
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     if(savingNow) return; savingNow=true;
     try{
     clearTimeout(delTimer); delArm=false;
@@ -1303,6 +1338,7 @@ e.onclick=async()=>{
   }
   $('wrCancel').onclick=()=>{ if(document.activeElement===$('wr')) $('wr').blur(); setWrite(false); renderPage(false); };
   $('wrOk').onclick=async()=>{
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     if(savingNow) return; savingNow=true;      /* 连点两下不要写进去两页 */
     try{
     const t=$('wr').value.trim();
@@ -1331,7 +1367,7 @@ e.onclick=async()=>{
     }finally{ savingNow=false; }
   };
   $('rdBack').onclick=()=>{ if(!navClose()) readClose(); };
-  $('rdCover').onclick=()=>openCover(book);
+  $('rdCover').onclick=()=>{if(!canEditCur()){say('别人的抽屉只能阅读');return}openCover(book)};
 
   /* 新开抽屉：页面里的一个视图，没有浮层 */
   const pvSub=()=>{ const lk=$('nLock').value; $('pvS').textContent=(lk==='none'?'':'🔒 '+LOCK[lk]+' · ')+'还是空的'; };
@@ -1380,7 +1416,7 @@ e.onclick=async()=>{
     if(!navClose()) closeNew(); renderList(); say('新抽屉放好了');
   };
   $('nCancel').onclick=()=>{ if(!navClose()) closeNew(); };
-  function openNoteView(){ $('mView').classList.add('on'); navOpen(closeNoteView); }
+  function openNoteView(){ $('vDel').hidden=!canEditCur(); $('mView').classList.add('on'); navOpen(closeNoteView); }
   function closeNoteView(){ $('mView').classList.remove('on'); }
   $('vClose').onclick=()=>{ if(!navClose()) closeNoteView(); };
   $('mView').addEventListener('click',e=>{ if(e.target===$('mView')){ if(!navClose()) closeNoteView(); } });
@@ -1391,15 +1427,16 @@ e.onclick=async()=>{
     btn.dataset.arm='1'; btn.classList.add('arm'); btn.textContent='再点一下删除';
     clearTimeout(btn._t); btn._t=setTimeout(()=>resetArm(btn,label),5000);
   }
-  $('vDel').onclick=()=>armRun($('vDel'),'删掉',async()=>{
+  $('vDel').onclick=()=>{if(!canEditCur()){say('别人的抽屉只能阅读');return}armRun($('vDel'),'删掉',async()=>{
     const it=curNote; if(!it) return;
     const r=await rpc('drawer_item_remove',{p_id:it.id}); if(r.err){ say(r.err); return; }
     cur.items=cur.items.filter(x=>x.id!==it.id);
     if(!navClose()) closeNoteView(); renderItems(); say('纸条删掉了');
-  });
+  });};
   $('shut').onclick=()=>{ if(!navClose()) shut(); };
   /* 新建纸条：颜色 + 纹路 */
   function openNote(){
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     $('noteTxt').value='';
     noteColor=PAL[0]; notePattern='petal';
     $('noteLock').value='none'; lockUI('noteLock','notePass','noteQ'); resetTime('note');
@@ -1414,6 +1451,7 @@ e.onclick=async()=>{
   $('noteCancel').onclick=()=>{ if(!navClose()) closeNoteBox(); };
   $('mNote').addEventListener('click',e=>{ if(e.target===$('mNote')){ if(!navClose()) closeNoteBox(); } });
   $('noteOk').onclick=async()=>{
+    if(!canEditCur()){say('别人的抽屉只能阅读');return}
     const t=$('noteTxt').value.trim();
     if(!t){ say('先写点什么再放进去'); return; }
     const wantTime=$('noteLock').value==='time';
@@ -1446,8 +1484,7 @@ e.onclick=async()=>{
     if(!navClose()) closeNoteBox();
     renderItems(); say('纸条放进去了');
   };
-  $('addItem').onclick=openNote;
-  $('back').onclick=()=>{ location.href='play.html'; };
+  $('addItem').onclick=()=>{if(!canEditCur()){say('别人的抽屉只能阅读');return}openNote()};
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape') return;
     if(NAV.length){ navClose(); return; }        /* 键盘 Esc 与返回键同一套：一层一层退 */
@@ -1458,6 +1495,9 @@ e.onclick=async()=>{
   loadDrawers();
 })();
 </script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

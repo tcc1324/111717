@@ -54,15 +54,11 @@ reports/
 
 # 本地备份与后台函数源码不上传
 .backup/
-supabase/
+supabase/.temp/
 
 # 字体源文件（3MB，仅本地子集化用，不上传）
 assets/fonts/hanyi-youyuan-src.ttf
 assets/fonts/*-src.ttf
 
-# 未完工页面（别推线上）
-/shop.html
-/yuniao.html
-/article.html
-/assets/js/wz-db.js
+# 临时素材（别推线上）
 /assets/music/kinema-betsuno-test.mp3

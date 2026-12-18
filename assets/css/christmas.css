@@ -1,0 +1,363 @@
+/* =====================================================================
+ *  圣诞夜主题（预览版）
+ *  - 默认不生效：<html class="xmas"> 才启用
+ *  - 目前接入：index / park / play（其余页面逐页适配后再接）
+ *  - 不含任何文案，只有夜色、落雪、挂灯
+ * ===================================================================== */
+html.xmas{background:#070f1e !important}
+
+/* 夜色只换背景层，不动卡片与正文（卡片自身是纸色，仍可读） */
+html.xmas body{
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+}
+
+/* 夜空：星点 + 顶部暖光 + 底部冷暗 + 竖向渐变 */
+html.xmas body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 18% 26%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1px 1px at 27% 9%, rgba(255,246,220,.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 21%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 46% 6%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1.2px 1.2px at 57% 17%, rgba(255,240,210,.7), transparent 60%),
+    radial-gradient(1px 1px at 66% 29%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 74% 10%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 83% 22%, rgba(255,246,220,.75), transparent 60%),
+    radial-gradient(1.2px 1.2px at 91% 7%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 12% 44%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 48%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(80% 52% at 50% -14%, rgba(255,206,138,.18), transparent 62%),
+    radial-gradient(52% 36% at 10% 0%, rgba(255,156,188,.10), transparent 62%),
+    radial-gradient(60% 38% at 90% 0%, rgba(150,196,255,.10), transparent 64%),
+    linear-gradient(180deg,#0a1730 0%,#081122 34%,#060d1a 68%,#050a14 100%);
+}
+
+/* 四周暗角，让中间的纸页浮在夜色里 */
+html.xmas body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(130% 92% at 50% 44%, transparent 0 52%, rgba(2,5,11,.55) 100%);
+}
+
+/* —— 落雪 + 挂灯（装饰层，不接鼠标） —— */
+html.xmas .xmas-deco{position:fixed; inset:0; pointer-events:none; z-index:45; overflow:hidden}
+html.xmas .xmas-snow{position:absolute; inset:0; width:100%; height:100%; display:block}
+html.xmas .xmas-lights{position:absolute; left:12%; right:12%; top:2px; height:42px}
+html.xmas .xmas-lights svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+html.xmas .xmas-lights .bulb{
+  position:absolute; width:7px; height:9px; border-radius:50% 50% 44% 44%;
+  background:var(--c);
+  box-shadow:0 0 6px 1px var(--c), 0 0 18px 5px rgba(255,240,200,.06);
+  opacity:.45; transform:translate(-50%,-50%);
+  animation:xb var(--sp,3.2s) ease-in-out infinite;
+  animation-delay:var(--d,0s);
+}
+@keyframes xb{0%,100%{opacity:.38}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  html.xmas .xmas-lights .bulb{animation:none; opacity:.85}
+  html.xmas .xmas-snow{display:none}
+}
+
+/* —— 页面 1：登录入口（index.html，body.home） —— */
+html.xmas body.home .title{
+  color:#f7e8d3 !important;
+  text-shadow:0 0 24px rgba(255,210,150,.38), 0 1px 0 rgba(0,0,0,.25);
+}
+html.xmas body.home .subtitle span{
+  background-image:linear-gradient(90deg,#f3d3a8,#e9b8d0,#f6e8c4,#f3d3a8);
+}
+html.xmas body.home .glow span{opacity:.16 !important}
+html.xmas body.home .sparkles{opacity:.38}
+
+/* —— 页面 2：乐园首页（park.html，body.xp-park） —— */
+html.xmas body.xp-park{color:#ece2d0}
+html.xmas body.xp-park .sky svg *{stroke:#e6d5b8 !important}
+html.xmas body.xp-park .hi{color:#e8dcc8}
+
+/* —— 页面 3：游玩目录（play.html，body.xp-play） —— */
+html.xmas body.xp-play{background:transparent !important; color:#ece2d0}
+html.xmas body.xp-play .top a{color:#ece2d0}
+html.xmas body.xp-play h1{color:#f4e8d5}
+html.xmas body.xp-play .sub{color:#a99d8b}
+html.xmas body.xp-play li a{color:#ece2d0}
+html.xmas body.xp-play li a::before{color:#c9a879}
+html.xmas body.xp-play li span{color:#776e5f}
+html.xmas body.xp-play .dots{border-bottom-color:rgba(255,255,255,.18)}
+html.xmas body.xp-play .pg{color:#b3a690}
+html.xmas body.xp-play .end{color:#776e5f}
+
+/* index 的登录/注册按钮：夜里改成玻璃灯罩，不要白块 */
+html.xmas body.home .btn-login{
+  background:rgba(255,255,255,.10) !important;
+  color:#f3e6d3 !important;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html.xmas body.home .btn-login:hover{background:rgba(255,255,255,.17) !important}
+html.xmas body.home .link-small{color:#dccbb0}
+html.xmas body.home .credit{color:#8d8272}
+
+/* 注册：不要实心白块，改成细线框 */
+html.xmas body.home .entry .link-small{
+  background:rgba(255,255,255,.04) !important;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  color:#e8d8bd !important;
+}
+html.xmas body.home .entry .link-small::after{display:none}
+
+/* 乐园首页三个入口：夜色里的透明玻璃灯罩 */
+html.xmas body.xp-park .menu a{
+  background:radial-gradient(130% 100% at 18% 6%, rgba(255,255,255,.12), transparent 58%), rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  border-radius:26px;
+  box-shadow:0 10px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  color:#f3e7d3 !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(9px) saturate(1.05);
+  backdrop-filter:blur(9px) saturate(1.05);
+}
+html.xmas body.xp-park .menu a:hover{
+  background:rgba(255,255,255,.10) !important;
+}
+html.xmas body.xp-park .menu a:active{
+  transform:translate(2px,3px) scale(.995);
+  box-shadow:0 4px 16px rgba(0,0,0,.45), inset 0 2px 8px rgba(0,0,0,.28) !important;
+}
+
+/* ===== 全站页面级适配 ===== */
+/* 通用顶栏（个人 / 银行 / 投资 / 市场 / 卡 / 寄 / 投寄 / 信箱 / 邮局 / 集邮册 / 旧音馆） */
+html.xmas .top a,html.xmas .top h1,html.xmas .top small,html.xmas .top span{color:#f0e4d1 !important}
+html.xmas .top a{opacity:.85}
+html.xmas .top small{opacity:.55}
+
+/* 个人页时钟 */
+html.xmas .clock .t{color:#ece2d0 !important}
+html.xmas .clock .d,html.xmas .clock .hi{color:#b9ad9b !important}
+
+/* 投资卡工具条与空态 */
+html.xmas .bar .coin,html.xmas .bar .coin b{color:#ece2d0 !important}
+html.xmas .empty h3,html.xmas .empty p{color:#ece2d0 !important}
+
+/* 寄 / 投寄 / 信箱 / 邮局 / 集邮册 */
+html.xmas .page h1{color:#f0e4d1 !important}
+html.xmas .page .sub{color:#a99d8b !important}
+html.xmas .page > h2{color:#e6dac6 !important}
+html.xmas .tabs b{color:#d8cbb6 !important}
+html.xmas .tabs b.on{color:#f6ead8 !important}
+html.xmas body.xp-oldmusic .note{color:#cbbfae !important}
+
+/* 音乐小屋顶栏 */
+html.xmas .hs-bar,html.xmas .hs-bar *{color:#f0e4d1 !important}
+
+/* 杂货店四个子页：整页铺夜色 */
+html.xmas body.xp-z .back{color:#d9cbb6 !important}
+html.xmas body.xp-z .head h1{color:#f4e8d5 !important}
+html.xmas body.xp-z .head .sub{color:#a99d8b !important}
+html.xmas body.xp-z .mail-link{color:#e8dcc8 !important}
+
+/* 杂货店主页简介 */
+html.xmas p.intro{color:#e2d6c2 !important}
+
+/* 修正项：只针对页面级元素 */
+/* 诗页 */
+/* 投资卡顶部切换 */
+
+/* 信封入口 */
+html.xmas .who{color:#ece2d0 !important}
+html.xmas .when{color:#a99d8b !important}
+/* 个人页行与 ID */
+
+/* 邮局系列切换 */
+html.xmas .series-tabs a{color:#d8cbb6 !important}
+html.xmas .series-tabs a.on{color:#f6ead8 !important}
+/* 音乐小屋插画小字 */
+html.xmas .hs-stage svg text[fill="#6a4636"]{fill:#cdbda8 !important}
+
+/* 个人页（只限 me） */
+html.xmas body.xp-me .row .label{color:#a99d8b !important}
+html.xmas body.xp-me .row span{color:#e6dac6 !important}
+html.xmas body.xp-me .row .id{color:#cfc2ae !important}
+/* 投资卡切换（只限 invest） */
+html.xmas body.xp-invest .tabs button{color:#d8cbb6 !important}
+html.xmas body.xp-invest .tabs button.on{color:#f6ead8 !important}
+
+/* 杂货店子页：去掉页面自己的浅色背景层，让夜空透出来 */
+html.xmas body.xp-z .bg{display:none !important}
+/* 诗库切换按钮在浅色卡片上，保持深字 */
+html.xmas body.xp-z .tabs .tab{color:#5b4f45 !important}
+html.xmas body.xp-z .tabs .tab[aria-selected="true"]{color:#2b2320 !important}
+html.xmas body.xp-z .tabs .tab .n{color:inherit !important}
+/* 留言墙空态提示 */
+html.xmas .wall-empty{color:#cfc3b0 !important}
+
+/* ===== 把灰白实心块换成夜色玻璃 ===== */
+/* 登录 / 注册 / 找回密码 */
+html.xmas .auth input{
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  color:#f3e7d3 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+html.xmas .auth input::placeholder{color:#a99d8b !important}
+html.xmas .auth input:focus{
+  border-color:rgba(255,214,150,.55) !important;
+  box-shadow:0 0 0 4px rgba(255,214,150,.10) !important;
+}
+html.xmas .auth .btn-ok{
+  background:rgba(255,255,255,.10) !important;
+  color:#f6ead8 !important;
+  border:1px solid rgba(255,255,255,.24) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+html.xmas .auth .hello{color:#e8dcc8 !important}
+html.xmas .auth .links,html.xmas .auth .links a,html.xmas .auth .links button,html.xmas .auth .tip{color:#b9ad9b !important}
+
+/* 银行 */
+html.xmas .bal{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  color:#e9dfcd !important;
+}
+html.xmas .bal .lb{color:#b9ad9b !important}
+html.xmas .bal .num{color:#f6ead8 !important}
+html.xmas .ckbtn{color:#f0d9a8 !important;border-color:rgba(255,220,160,.45) !important;background:rgba(255,255,255,.04) !important}
+html.xmas .ckbtn.done{color:#8f8577 !important;border-color:rgba(255,255,255,.14) !important}
+html.xmas .act{
+  background:rgba(255,255,255,.06) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  color:#e9dfcd !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+html.xmas .act *{color:inherit !important}
+html.xmas .sheet{
+  background:rgba(16,24,40,.94) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#e9dfcd !important;
+}
+html.xmas .sheet input{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.2) !important;color:#f2e7d5 !important}
+html.xmas .go{background:rgba(255,255,255,.12) !important;color:#f6ead8 !important;border:1px solid rgba(255,255,255,.22) !important}
+
+/* 旧音馆 */
+html.xmas body.xp-oldmusic .card{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  color:#e9dfcd !important;
+}
+html.xmas body.xp-oldmusic .card ol.songs li{color:#e9dfcd !important;border-bottom-color:rgba(255,255,255,.10) !important}
+html.xmas body.xp-oldmusic .card .t{color:#e9dfcd !important}
+html.xmas body.xp-oldmusic .card .no{color:#b3a68f !important}
+
+/* 市场 / 投资卡：把大白块换成夜色玻璃，文字转暖白 */
+html.xmas body.xp-market .idx,html.xmas body.xp-market .stalls,
+html.xmas body.xp-card .card,html.xmas body.xp-card section.panel{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+/* 市场 */
+html.xmas body.xp-market .idx .lb{color:#d9b86a !important}
+html.xmas body.xp-market .idx .num{color:#f6ead8 !important}
+html.xmas body.xp-market .stats span{color:#a99d8b !important}
+html.xmas body.xp-market .stats b{color:#d8cbb6 !important}
+html.xmas body.xp-market .seedline{color:#8f8577 !important;border-top-color:rgba(255,255,255,.12) !important}
+html.xmas body.xp-market .seedline b{color:#d9b86a !important}
+html.xmas body.xp-market .up,html.xmas body.xp-market .dn{color:#a9c8ff !important}
+html.xmas body.xp-market .stalls h3{color:#d9b86a !important}
+html.xmas body.xp-market .stalls h3 small{color:#8f8577 !important}
+html.xmas body.xp-market .stall .n{color:#ece2d0 !important}
+html.xmas body.xp-market .stall .r{color:#b3a68f !important}
+html.xmas body.xp-market .stall .p{color:#d9b86a !important}
+html.xmas body.xp-market .stall .s{color:#a99d8b !important}
+html.xmas body.xp-market .stall.on .s{color:#8fd0e0 !important}
+html.xmas body.xp-market .stall.up .s{color:#e8c078 !important}
+html.xmas body.xp-market .stall .go{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.18) !important;color:#d8cbb6 !important}
+html.xmas body.xp-market .stall .go.lit{background:#7d93b4 !important;color:#fff !important}
+/* 单张投资卡 */
+html.xmas body.xp-card .card h2{color:#f2e6d2 !important}
+html.xmas body.xp-card .card .sub{color:#b3a68f !important}
+html.xmas body.xp-card .card .desc{color:#d8cbb6 !important}
+html.xmas body.xp-card .panel h3{color:#d9b86a !important}
+html.xmas body.xp-card .panel h3 small{color:#8f8577 !important}
+html.xmas body.xp-card .row span{color:#b3a68f !important}
+html.xmas body.xp-card .row b{color:#ece2d0 !important}
+html.xmas body.xp-card .row.total b{color:#f6ead8 !important}
+html.xmas body.xp-card .step button{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.2) !important;color:#e6dac6 !important}
+html.xmas body.xp-card .step b{color:#f2e6d2 !important}
+html.xmas body.xp-card .quick{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important;filter:none !important;color:#e6dac6 !important}
+html.xmas body.xp-card .tip{color:#b3a68f !important}
+html.xmas body.xp-card .rule p{color:#d8cbb6 !important}
+html.xmas body.xp-card .odds .o{color:#ece2d0 !important;background:rgba(255,255,255,.06) !important}
+html.xmas body.xp-card .odds .o.neg{color:#ffb3a0 !important;background:rgba(255,120,90,.12) !important}
+html.xmas body.xp-card .odds .sum{color:#b3a68f !important}
+
+/* 杂货店四个子页：卡片/输入/按钮一并玻璃化 */
+html.xmas body.xp-z .card,html.xmas body.xp-z .base,html.xmas body.xp-z .plan,
+html.xmas body.xp-z .poem,html.xmas body.xp-z .sheet{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  color:#e9dfcd !important;
+}
+html.xmas body.xp-z input,html.xmas body.xp-z select,html.xmas body.xp-z textarea{
+  background:rgba(255,255,255,.07) !important;
+  border-color:rgba(255,255,255,.20) !important;
+  color:#f2e7d5 !important;
+}
+html.xmas body.xp-z input::placeholder{color:#a99d8b !important}
+html.xmas body.xp-z .poem h2{color:#f4e8d5 !important}
+html.xmas body.xp-z .poem .pBody{color:#e8dcc8 !important}
+html.xmas body.xp-z .poem .pMeta,html.xmas body.xp-z .poem .pFoot{color:#b3a68f !important}
+html.xmas body.xp-z .poem span{color:#c9bca6 !important}
+html.xmas body.xp-z .tabs .tab{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.16) !important;color:#d8cbb6 !important}
+html.xmas body.xp-z .tabs .tab[aria-selected="true"]{background:rgba(255,255,255,.15) !important;color:#f6ead8 !important}
+html.xmas body.xp-z button.btn,html.xmas body.xp-z .btn{background:rgba(255,255,255,.10) !important;border:1px solid rgba(255,255,255,.22) !important;color:#f2e6d2 !important}
+html.xmas body.xp-z button.btn.pri,html.xmas body.xp-z .btn.pri{background:#7d93b4 !important;border-color:#7d93b4 !important;color:#fff !important}
+html.xmas body.xp-z .big{color:#f6ead8 !important}
+html.xmas body.xp-z .lead{color:#d8cbb6 !important}
+html.xmas body.xp-z .small,html.xmas body.xp-z .tip{color:#b3a68f !important}
+html.xmas body.xp-z .k,html.xmas body.xp-z .v{color:#d8cbb6 !important}
+html.xmas body.xp-z .cnt{color:#a99d8b !important}
+
+/* 收尾修正 */
+html.xmas body.xp-z .tabs{background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.14) !important}
+html.xmas body.xp-z li{color:#d8cbb6 !important}
+html.xmas body.xp-z .srv{color:#ece2d0 !important}
+html.xmas body.xp-z .note{color:#b3a68f !important}
+html.xmas body.xp-card .rule b{color:#f2e6d2 !important}
+
+/* 杂货店主页 */
+html.xmas body.xp-grocery article.card{
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+html.xmas body.xp-grocery article.card:hover{background:rgba(255,255,255,.09) !important}
+html.xmas body.xp-grocery article.card h2{color:#f2e6d2 !important}
+html.xmas body.xp-grocery article.card p{color:#b3a68f !important}
+html.xmas body.xp-grocery input{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.2) !important;color:#f2e7d5 !important}
+html.xmas body.xp-grocery input::placeholder{color:#a99d8b !important}
+
+/* 共创页页面级文字 */
+html.xmas body.xp-co #brand{color:#f4e8d5 !important}
+html.xmas body.xp-co #top .en{color:#a99d8b !important}
+html.xmas body.xp-co #nav a{color:#b9ad9b !important}
+html.xmas body.xp-co #nav a.on{color:#f6ead8 !important}
+html.xmas body.xp-co #bk{color:#b9ad9b !important}
+html.xmas body.xp-co #me .nm{color:#b9ad9b !important}
+html.xmas body.xp-co .zl-ttl h2{color:#f2e6d2 !important}
+html.xmas body.xp-co .zl-ttl p{color:#b3a68f !important}
+html.xmas body.xp-co .zl-empty h3{color:#d8cbb6 !important}
+html.xmas body.xp-co .zl-empty p{color:#b3a68f !important}
+html.xmas body.xp-co .btn.pri{background:#7d93b4 !important;border-color:#7d93b4 !important;color:#fff !important}

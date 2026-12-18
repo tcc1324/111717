@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>唐甜甜 · 样式预览</title>
+</head>
+<body data-page="butler-preview.html">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
   <style>
 @font-face{font-family:'WeiDu';src:url('assets/fonts/weidu-read.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
     html, body { min-height: 100%; margin: 0; }
@@ -28,8 +40,7 @@
 /* 2026-10-24 铃儿：手写体不加粗，大字号合成粗会糊 */
 h1,h2,h3,h4,h5,h6{font-weight:400!important}
 </style>
-</head>
-<body>
+
   <div class="tip">
     <div style="font-size:32px;margin-bottom:6px">🍭</div>
     <b>右下角那个棒棒糖，就是唐甜甜的气泡按钮</b><br>
@@ -59,7 +70,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
   </div>
 
   <script>
-    const bodyEl = document.getElementById('bodyEl');
+    var bodyEl = document.getElementById('bodyEl');
     function add(role, text) {
       const row = document.createElement('div');
       row.className = 'butler-msg ' + role;
@@ -82,5 +93,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
     function toggle() { document.getElementById('win').classList.toggle('on'); }
     addWelcome();
   </script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

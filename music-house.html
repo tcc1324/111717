@@ -1,9 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="utf-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>音乐小屋 · 给聆遇的游乐园</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏡%3C/text%3E%3C/svg%3E">
@@ -20,7 +28,7 @@
   function ease(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
   function put(list,v){for(var i=0;i<list.length;i++)list[i].style.opacity=String(Math.round(v*1000)/1000)}
   function apply(){
-    if(!els)els={veil:all('#hsVeil'),ns:all('.hs-ns'),fx:all('.hs-fx'),dy:all('.hs-dy')};
+    if(!els||!els.veil||!els.veil.length||!els.veil[0].isConnected)els={veil:all('#hsVeil'),ns:all('.hs-ns'),fx:all('.hs-fx'),dy:all('.hs-dy')};
     var v=ease(p);
     put(els.veil,v);put(els.ns,v);put(els.dy,1-v);put(els.fx,ease((p-.5)/.5));
     var b=document.getElementById('nightBtn');if(b)b.setAttribute('aria-pressed',target?'true':'false');
@@ -40,14 +48,22 @@
     if(tip&&typeof toast==='function'){try{toast(on?'夜深了，藏起来吧':'天亮了')}catch(e){}}
   };
   window.houseNightToggle=function(){window.houseNight(!r.hasAttribute('data-night'),true)};
-  function init(){var on=r.hasAttribute('data-night');p=target=on?1:0;apply()}
+  function init(){var on=r.hasAttribute('data-night');p=target=on?1:0;els=null;apply()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  /* Turbo 换页后 body 会换成新的：夜色层要按新页面重新对一次，不然遮罩可能停在旧状态 */
+  document.addEventListener('turbo:load',function(){if(document.body&&document.body.dataset.page==='music-house.html')init()});
 })();
 </script>
 <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
-<link rel="stylesheet" href="assets/css/music.css?v=2026100903">
-<link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
-<style>
+  <link rel="stylesheet" href="assets/css/music.css?v=2026100903" data-turbo-track="dynamic">
+</head>
+
+
+<body data-page="music-house.html" data-music="none">
+  <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+
+  <!-- 页面私有内联样式：随 body 一起替换（外链私有样式放 head 并标 data-turbo-track="dynamic"，换页时由 Turbo 等待加载并自动清掉） -->
+  <style>
 /* ============================================================
    【壁纸变量】--wall ：以后换图只改这一行，例如
    --wall: url('assets/img/wall.jpg') center / cover no-repeat;
@@ -125,9 +141,7 @@ body[data-music="none"] .music-house-link, body[data-music="none"] .music-note {
 /* 2026-10-24 铃儿：手写体不加粗，大字号合成粗会糊 */
 h1,h2,h3,h4,h5,h6{font-weight:400!important}
 </style>
-</head>
 
-<body data-music="none">
 <div class="wallbg"></div>
 <div class="hs-tint"></div>
 
@@ -303,11 +317,11 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
   </div>
 </div>
 
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
-<script src="assets/js/music.js?v=2026101011"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823"></script>
-<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
+<script src="assets/js/music.js?v=2026121801" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823" data-turbo-eval="false"></script>
+<script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
 <script>
 (function(){
   var KEY='park.house.dark', root=document.documentElement, NS='http://www.w3.org/2000/svg';
@@ -355,7 +369,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
   btn.addEventListener('click',tog);
   btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
   note.addEventListener('click',function(){if(ready())Music.open()});
-  if(window.Music){Music.onChange(render);render({playing:Music.isPlaying()})}
+  if(window.Music){var offMu=Music.onChange(render);render({playing:Music.isPlaying()});if(window.onPageLeave)window.onPageLeave(function(){try{offMu&&offMu()}catch(e){}})}
 
   /* ===== 主题切换：换氛围 ===== */
   var THEME_KEY='park.house.theme', THEMES=['default','peach','mint','dusk','cream'];
@@ -372,8 +386,12 @@ h1,h2,h3,h4,h5,h6{font-weight:400!important}
   $$('.theme-card').forEach(function(c){c.addEventListener('click',function(){paint(c.getAttribute('data-theme'))})});
   $$('.theme-close').forEach(function(b){b.addEventListener('click',function(){closeTheme();try{say('氛围换好啦')}catch(e){}})});
   tp.addEventListener('click',function(e){if(!e.target.closest('.theme-panel__sheet'))closeTheme()});
-  paint(curTheme());
+  /* 氛围以本机存的为准：Turbo 换页后 <html> 上可能留着别的页面写的 data-theme，不能拿它覆盖存档 */
+  (function(){var t='default';try{var sv=localStorage.getItem(THEME_KEY);if(THEMES.indexOf(sv)>=0)t=sv}catch(e){}paint(t)})();
 })();
 </script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

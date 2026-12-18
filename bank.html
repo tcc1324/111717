@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>银行 · 给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+</head>
+<body data-page="bank.html">
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
   <style>
     body { min-height: 100vh; margin: 0; background: linear-gradient(180deg, #fff8e1 0%, #fdeaf0 52%, #e6f1ff 100%); color: #222; display: flex; flex-direction: column; align-items: center; }
     .top { width: calc(100% - 32px); max-width: 480px; display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
@@ -76,8 +87,7 @@
     .foot { margin-top: auto; padding: 40px 0 26px; color: #ab9a8b; font-size: 12.5px; letter-spacing: .07em; text-align: center; max-width: 400px; line-height: 2; }
     [hidden] { display: none !important; }
   </style>
-</head>
-<body>
+
   <div class="top"><a href="me.html">‹ 回去</a><h1>银行<small>MOONLIGHT BANK</small></h1><span style="width:48px"></span></div>
 
   <div class="bal">
@@ -129,8 +139,8 @@
 
   <div class="foot">圆圆的黄硬币，想拿走<br>给你夹娃娃</div>
 
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
   <script>
     (async function () {
       const $ = id => document.getElementById(id);
@@ -373,6 +383,9 @@
       await loadMyId();
     })();
   </script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

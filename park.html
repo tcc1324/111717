@@ -1,17 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#fff3c4">
   <title>给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎠%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+  <link rel="stylesheet" href="assets/css/christmas.css?v=2026121802">
+  <link rel="stylesheet" href="assets/css/xmas-ball.css?v=2026121802" data-turbo-track="dynamic">
   <link rel="preload" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/fonts/hanyi-youyuan.woff2?v=2026102915" as="font" type="font/woff2" crossorigin>
+</head>
 
+
+<body data-page="park.html" class="xp-park">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
+
+  <!-- 页面私有内联样式：随 body 一起替换（外链私有样式放 head 并标 data-turbo-track="dynamic"，换页时由 Turbo 等待加载并自动清掉） -->
   <style>
     html, body { min-height: 100%; margin: 0; }
     body {
@@ -34,16 +49,23 @@
       flex: 1; display: block; text-align: center; text-decoration: none; color: #2b2b2b;
       font-size: 22px; letter-spacing: .12em; padding: 0; height: 13vh; min-height: 88px; max-height: 130px;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,.72); border: 2px solid #222; border-radius: 28px;
-      box-shadow: 3px 4px 0 #222; transition: transform .15s, box-shadow .15s;
+      position: relative;
+      --sx: 4px; --sy: 6px;
+      background: rgba(255,252,244,.92); border: 2px solid #2b2b2b; border-radius: 28px;
+      /* 纸片叠层风格：底部错开一层浅杏色纸片（带一圈淡边），不再是黑色硬阴影 */
+      box-shadow: var(--sx) var(--sy) 0 #f1dabb;
+      transition: transform .15s, box-shadow .15s;
     }
+    /* 三个按钮的纸片同色同量，只让露出的方向有细微差别，不突出任何一个 */
+    .menu a:nth-child(1) { --sx: 4px; --sy: 6px; }
+    .menu a:nth-child(2) { --sx: 6px; --sy: 5px; }
+    .menu a:nth-child(3) { --sx: 3px; --sy: 7px; }
     /* 字体没到位就先不显示字：避免先闪一下系统字体（铃儿 2026-10-24） */
     .menu.font-wait a { opacity: 0; }
-    .menu a:active { transform: translate(3px,4px); box-shadow: 0 0 0 #222; }
+    .menu a:active { transform: translate(calc(var(--sx) - 1px), calc(var(--sy) - 2px)); box-shadow: 1px 2px 0 #f1dabb; }
     @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
   </style>
-</head>
-<body>
+
   <header class="sky" aria-hidden="true">
     <svg viewBox="0 0 520 260">
       <g class="spin">
@@ -69,10 +91,28 @@
     <a href="shop.html">书店</a>
     <a href="me.html">个人</a>
   </nav>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
+  <!-- 圣诞主题：小王子玻璃球挂件（只在 html.xmas 时显示在正下方，平时不下载图片）
+       style 内联隐身：Turbo 换页样式未到时也不闪出破图；样式/首图就绪后由 xmas-ball.js 定位并显示 -->
+  <div class="mascot-widget xmas-ball" id="xmasBall" aria-label="圣诞小人挂件" style="visibility:hidden">
+    <div class="mascot-stage" id="xmasBallStage">
+      <div class="mascot-glow"></div>
+      <div class="burst-layer" id="xmasBallBurst"></div>
+      <div class="mascot-figure" id="xmasBallFigure">
+        <img id="xmasBallPose0" class="active" alt="" aria-hidden="true" draggable="false" data-src="assets/img/xmas/pose-0.png">
+        <img id="xmasBallPose1" alt="" aria-hidden="true" draggable="false" data-src="assets/img/xmas/pose-1.png">
+        <img id="xmasBallPose2" alt="" aria-hidden="true" draggable="false" data-src="assets/img/xmas/pose-2.png">
+        <img id="xmasBallPose3" alt="" aria-hidden="true" draggable="false" data-src="assets/img/xmas/pose-3.png">
+        <img id="xmasBallPose4" alt="" aria-hidden="true" draggable="false" data-src="assets/img/xmas/pose-4.png">
+      </div>
+    </div>
+    <div class="caption-text" id="xmasBallBubble" role="status" aria-live="polite">
+      <span id="xmasBallText"></span>
+    </div>
+  </div>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
   <script>
     (async function () {
       const s = await Park.session();
@@ -95,6 +135,10 @@
       nav.hidden = false;
     })();
   </script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/xmas-ball.js?v=2026121802"></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

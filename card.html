@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>投资卡 · 给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;%3E%3Ctext y=&#39;.9em&#39; font-size=&#39;90&#39;%3E🌙%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+</head>
+<body data-page="card.html">
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
   <style>
     /* 本地最小的重置：Supabase 上的 base.css 偶尔会连不上，
        不能因为那份没到就连内边距都塌掉 */
@@ -59,8 +70,7 @@
 
     .foot { margin-top: 26px; padding-bottom: 34px; color: #ab9a8b; font-size: 11.5px; letter-spacing: .06em; text-align: center; line-height: 2; width: calc(100% - 60px); max-width: 440px; }
   </style>
-</head>
-<body>
+
   <div class="top"><a href="invest.html" id="back">‹ 投资卡</a><h1 id="name">—</h1><span style="width:56px"></span></div>
 
   <div class="card" style="--c:#6f9fb0">
@@ -125,10 +135,17 @@
   </section>
 
   <script src="assets/js/card-pool.js?v=2026112003"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
   <script>
     (function () {
+      /* Turbo 换页：上次进来开的轮询先清掉，离开页面时也清掉，别让它在别的页面上接着跑 */
+      if (window.__cardTimer) clearInterval(window.__cardTimer);
+      window.__cardTimer = 0;
+      if (window.onPageLeave) window.onPageLeave(function () {
+        if (window.__cardTimer) { clearInterval(window.__cardTimer); window.__cardTimer = 0; }
+        try { document.documentElement.style.removeProperty('--c'); } catch (e) { }
+      });
       const $ = id => document.getElementById(id);
       const QS = new URLSearchParams(location.search);
       const POOL = window.CARD_POOL || [];
@@ -137,7 +154,7 @@
       const money = v => (Number.isInteger(v) ? String(v) : String(Number(Number(v).toFixed(4))));
       if (!c) { $('cname').textContent = '找不到这张卡'; return; }
 
-      document.title = c.name + ' · 投资卡';
+      document.title = c.name + ' · 投资卡 · 给聆遇的游乐园';
       document.documentElement.style.setProperty('--c', c.c);
       document.querySelectorAll('.card, .panel').forEach(function (e) { e.style.setProperty('--c', c.c); });
       $('name').innerHTML = esc(c.name) + '<small>INVESTMENT CARD</small>';
@@ -485,7 +502,7 @@
         if (!ok) return;
         await loadMine();
       })();
-      setInterval(function () {
+      window.__cardTimer = setInterval(function () {
         if (document.visibilityState !== 'visible') return;
         loadLive(); loadIndex();
       }, 30000);
@@ -494,5 +511,8 @@
       });
     })();
   </script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

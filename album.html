@@ -1,15 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>集邮册 · 给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📔%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+  <link rel="stylesheet" href="assets/css/ji.css?v=2026121701" data-turbo-track="dynamic">
+</head>
+
+<body data-page="album.html">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/butler.css?v=2026102910">
-  <link rel="stylesheet" href="assets/css/ji.css?v=2026102403">
+
+  <!-- 页面私有内联样式：随 body 一起替换（外链私有样式放 head 并标 data-turbo-track="dynamic"，换页时由 Turbo 等待加载并自动清掉） -->
   <style>
     /* 主体：收起来的来信邮票墙 */
     .note { color: #8a7a60; font-size: 13px; text-align: center; letter-spacing: .08em; margin: 2px 0 18px; }
@@ -63,9 +76,9 @@
     .zoom.on { display: flex; }
     .zoom .zbg { position: absolute; inset: 0; background: rgba(28,24,18,.62); backdrop-filter: blur(2px); }
     .zoom .zbox { position: relative; width: 100%; max-width: 340px; text-align: center; }
-    .zoom .zstamp { width: 200px; margin: 0 auto; box-sizing: border-box; padding: 11px; background: #fff; cursor: pointer;
-      -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 6px at 6px 6px, transparent 97%, #000) -6px -6px / 18px 18px;
-              mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 6px at 6px 6px, transparent 97%, #000) -6px -6px / 18px 18px;
+    .zoom .zstamp { width: 198px; margin: 0 auto; box-sizing: border-box; padding: 11px; background: #fff; cursor: pointer;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 7px at 7px 7px, transparent 97%, #000) -7px -7px / 22px 22px;
+              mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 7px at 7px 7px, transparent 97%, #000) -7px -7px / 22px 22px;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
     .zoom .zstamp .in { width: 100%; aspect-ratio: 4 / 5; background: #f1ead9 center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 44px; color: #b9a78a; }
     .zoom .zinfo { color: #eee8d8; margin-top: 16px; }
@@ -76,8 +89,7 @@
     .zoom.full .zimg { display: block; margin: 0 auto; }
     .zoom.full .zinfo { display: none; }
   </style>
-</head>
-<body>
+
   <div class="top"><a href="ji.html">‹ 回去</a><span></span></div>
   <div class="page">
     <h1>集邮册</h1>
@@ -118,21 +130,103 @@
     </div>
   </div>
 
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026102910"></script>
-  <script src="assets/js/ji.js?v=2026100802"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/html2canvas.min.js?v=2026102823" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
+  <!-- 寄的小工具内联：Turbo 换页时外部脚本不保证先于内联脚本执行，内联最稳 -->
   <script>
-    const $ = id => document.getElementById(id);
-    const names = { made: '我做过的', claimed: '我领过的', used: '我用过的', owned: '我拥有的' };
-    let view = 'received';
-    let mode = 'all';
-    let data = { received: [], made: [], claimed: [], used: [], owned: [] };
-    let cur = [];
-    let shown = null;
-    let seriesList = [];
-    let joinSid = null;
+// 寄：几个页面共用的小工具
+(function () {
+  Park.session().then(s => { if (!s) location.replace('login.html'); });
+  async function rpc(name, args) {
+    try {
+      const r = await Park.api('rpc/' + name, { method: 'POST', body: JSON.stringify(args || {}) });
+      if (!r.ok) return { err: '出了点小问题，稍后再试' };
+      return { data: await r.json() };
+    } catch { return { err: '网络不太好，稍后再试' }; }
+  }
+  var esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&'+'quot;', "'": '&#39;' }[c]));
+  var hrs = h => (+h % 1 ? (+h).toFixed(1) : +h) + ' 小时';
+  // 一张邮票的样子
+  function stamp(s, extra) {
+    const pic = s.img ? `style="background-image:url('${esc(s.img)}')"` : '';
+    const sid = s.sid ? `<div class="sid">${esc(s.sid)}</div>` : '';
+    const st = s.series_theme ? (s.series_theme.length > 20 ? s.series_theme.slice(0, 20) + '…' : s.series_theme) : '';
+    const series = s.series_title ? `<div class="series"><span class="sn">${esc(s.series_title)}</span>${st ? `<span class="st">${esc(st)}</span>` : ''}</div>` : '';
+    return `<div class="stamp ${extra || ''}" data-id="${s.id}"><div class="face"><div class="in" ${pic}>${s.img ? '' : '✉'}</div></div>
+      ${sid}${series}<div class="cap">${esc(s.words)}<br>${hrs(s.hours)}</div></div>`;
+  }
+  var when = t => {
+    const d = new Date(t), p = n => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}`;
+  };
+
+  // ---- 邮票放大：公共弹层（邮局等页面共用，点一下看大图）----
+  var zoomBox = null, zoomShown = null;
+  function zoomInit() {
+    if (zoomBox) return;
+    const d = document.createElement('div');
+    d.id = 'stampZoom';
+    d.className = 'zoom';
+    d.innerHTML = '<div class="zbg"></div><div class="zbox">'
+      + '<div class="zstamp" id="stampZoomStamp"></div>'
+      + '<img class="zimg" id="stampZoomImg" alt="邮票">'
+      + '<div class="zinfo" id="stampZoomInfo"></div>'
+      + '<div class="zact" id="stampZoomAct"></div>'
+      + '</div>';
+    document.body.appendChild(d);
+    zoomBox = d;
+    d.querySelector('.zbg').onclick = zoomClose;
+    d.querySelector('.zimg').onclick = e => { e.stopPropagation(); zoomClose(); };
+    d.querySelector('.zstamp').onclick = e => { e.stopPropagation(); if (zoomShown && zoomShown.img) d.classList.add('full'); };
+  }
+  function zoomClose() { if (zoomBox) { zoomBox.classList.remove('on'); zoomBox.classList.remove('full'); } }
+  // s：邮票对象；action：可选 { label, onClick }，用于「领取」等按钮
+  function zoom(s, action) {
+    zoomInit();
+    zoomShown = s;
+    const d = zoomBox, g = id => document.getElementById(id);
+    const pic = s.img ? `style="background-image:url('${esc(s.img)}')"` : '';
+    g('stampZoomStamp').innerHTML = `<div class="in" ${pic}>${s.img ? '' : '✉'}</div>`;
+    g('stampZoomImg').src = s.img || '';
+    const bits = [];
+    if (s.sid) bits.push(esc(s.sid));
+    if (s.n) bits.push('收到 ×' + s.n);
+    if (s.maker_nick) bits.push(esc(s.maker_nick));
+    const at = s.last_at || s.created_at || s.got_at || s.used_at;
+    if (at) bits.push(when(at));
+    if (s.hours != null) bits.push(hrs(s.hours));
+    const series = s.series_title ? `<div class="zseries"><b>${esc(s.series_title)}</b>${s.series_theme ? `<span>${esc(s.series_theme)}</span>` : ''}</div>` : '';
+    const w = s.words ? esc(s.words) : '';
+    g('stampZoomInfo').innerHTML = (w ? `<div class="w">${w}</div>` : '') + series + (bits.length ? `<div class="m">${bits.join(' · ')}</div>` : '');
+    const act = g('stampZoomAct');
+    if (action) {
+      act.style.display = 'block';
+      act.innerHTML = `<button class="btn" id="stampZoomBtn"${action.disabled ? ' disabled' : ''}>${esc(action.label)}</button>`;
+      if (!action.disabled) g('stampZoomBtn').onclick = () => action.onClick();
+    } else {
+      act.style.display = 'none';
+      act.innerHTML = '';
+    }
+    d.classList.remove('full');
+    d.classList.add('on');
+  }
+
+  window.Ji = { rpc, esc, hrs, stamp, when, zoom, zoomClose };
+})();
+
+  </script>
+  <script>
+    var $ = id => document.getElementById(id);
+    var names = { made: '我做过的', claimed: '我领过的', used: '我用过的', owned: '我拥有的' };
+    var view = 'received';
+    var mode = 'all';
+    var data = { received: [], made: [], claimed: [], used: [], owned: [] };
+    var cur = [];
+    var shown = null;
+    var seriesList = [];
+    var joinSid = null;
 
     async function loadSeries() {
       const sl = await Ji.rpc('post_series_list');
@@ -315,6 +409,9 @@
     $('joinlayer').querySelector('.jbg').onclick = closeJoin;
     load(); loadSeries();
   </script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

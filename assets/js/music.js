@@ -538,6 +538,10 @@
     onChange: (fn) => {
       listeners.push(fn);
       fn({ playing, currentId, title: currentId && track(currentId) ? track(currentId).title : null });
+      return () => {
+        const i = listeners.indexOf(fn);
+        if (i >= 0) listeners.splice(i, 1);
+      };
     },
   };
   init();

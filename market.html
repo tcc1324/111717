@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>市场 · 给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+</head>
+<body data-page="market.html">
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
   <style>
     body { min-height: 100vh; margin: 0; background: linear-gradient(180deg, #fff8e1 0%, #fdeaf0 52%, #e6f1ff 100%); color: #222; display: flex; flex-direction: column; align-items: center; }
     .top { width: calc(100% - 32px); max-width: 480px; display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
@@ -63,8 +74,7 @@
     .stall .qty button { width: 19px; height: 19px; padding: 0; border-radius: 50%; border: 1px solid rgba(150,124,98,.3); background: rgba(255,255,255,.7); color: #6f6255; font-size: 12px; line-height: 1; cursor: pointer; }
     .stall .qty b { min-width: 24px; text-align: center; font-weight: normal; }
   </style>
-</head>
-<body>
+
   <div class="top"><a href="bank.html" id="back">‹ 回去</a><h1>市场<small>MOONLIGHT INDEX</small></h1><span style="width:48px"></span></div>
 
   <div class="idx">
@@ -94,6 +104,14 @@
 <script src="assets/js/card-pool.js?v=2026112003"></script>
 <script>
   (function () {
+    /* Turbo 换页：上次进来开的定时器先清掉，离开页面时也清掉，避免越开越多（指数越走越快） */
+    if (window.__mkTimers) window.__mkTimers.forEach(clearInterval);
+    const MK_TIMERS = window.__mkTimers = [];
+    if (window.onPageLeave) window.onPageLeave(function () {
+      MK_TIMERS.forEach(clearInterval); MK_TIMERS.length = 0;
+      if (window.__mkTimers === MK_TIMERS) window.__mkTimers = null;
+    });
+    const every = function (fn, ms) { const t = setInterval(fn, ms); MK_TIMERS.push(t); return t; };
     const $ = id => document.getElementById(id);
     const money = v => {
       const n = Number(v);
@@ -513,7 +531,7 @@
       } catch (e) {}
     }
     loadQuotes();
-    setInterval(function () { if (document.visibilityState === 'visible') loadQuotes(); }, 30000);
+    every(function () { if (document.visibilityState === 'visible') loadQuotes(); }, 30000);
     /* ========== 我手上的卡：掷售台只摆自己有的 ========== */
     let HOLD = {}, HOLD_STATE = 'loading';
     async function loadMine() {
@@ -539,7 +557,7 @@
       drawStip();
     }
     loadMine();
-    setInterval(function () { if (document.visibilityState === 'visible') loadMine(); }, 30000);
+    every(function () { if (document.visibilityState === 'visible') loadMine(); }, 30000);
     function myPool() {
       return (window.CARD_POOL || []).filter(function (c) { return !!HOLD[c.id]; });
     }
@@ -782,11 +800,9 @@
 
     /* 定时器 + 前后台对表：后端模式和本地模式共用 */
     function startTicking() {
-      if (!window.__syncTimer) {
-        window.__syncTimer = setInterval(syncServerIdx, 15000);
-        syncServerIdx();
-      }
-      setInterval(() => {
+      window.__syncTimer = every(syncServerIdx, 15000);
+      syncServerIdx();
+      every(() => {
         if (stepsLocal >= STEPS_DAY) { location.reload(); return; }   // 走满一天，刷新进入新的一天
         tickOnce();
       }, PERIOD);
@@ -830,5 +846,8 @@
     boot();
   })();
 </script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

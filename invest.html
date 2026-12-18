@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="assets/vendor/turbo.js?v=2026121321"></script>
+  <script src="assets/js/turbo-rec.js?v=2026121802"></script>
+
   <link rel="preconnect" href="https://zvuvncxdyxsgiqurkork.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//zvuvncxdyxsgiqurkork.supabase.co">
   <meta charset="UTF-8">
+  <meta name="turbo-cache-control" content="no-cache">
+  <script>/* 圣诞主题时间窗：2026-12-24 22:00 ~ 2026-12-26 00:00（北京时间）；预览已关闭（进页顺手清掉旧的预览标记） */
+  try{var _xq=new URLSearchParams(location.search).get('xmas');try{localStorage.removeItem('xmas')}catch(e){}try{sessionStorage.removeItem('xmas')}catch(e){}try{if(/(?:^|;\s*)park_xmas=/.test(document.cookie))document.cookie='park_xmas=; path=/; max-age=0; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}var _xn=Date.now(),_xts=Date.UTC(2026,11,25,16),_xp=(location.pathname.split('/').pop()||'index.html').toLowerCase(),_xt=['index.html','login.html','register.html','reset.html','park.html','play.html','me.html','about.html','shop.html','article.html','course.html','yuniao.html'].indexOf(_xp)>=0;if(_xq!=='0'&&_xt&&_xn>=Date.UTC(2026,11,24,14)&&_xn<_xts)document.documentElement.classList.add('xmas')}catch(e){}
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>投资卡 · 给聆遇的游乐园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;%3E%3Ctext y=&#39;.9em&#39; font-size=&#39;90&#39;%3E🌙%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/css/base.css?v=2026112002">
+</head>
+<body data-page="invest.html">
+  <!-- 页面私有样式：放进 body，Turbo 换页时随 body 一起替换 -->
   <style>
     /* 本地最小的重置：Supabase 上的 base.css 偶尔会连不上，
        不能因为那份没到就连内边距都塌掉 */
@@ -89,8 +100,7 @@
 
     .foot { margin-top: auto; padding: 40px 0 28px; color: #ab9a8b; font-size: 12.5px; letter-spacing: .07em; text-align: center; line-height: 2.1; }
   </style>
-</head>
-<body>
+
   <div class="top"><a href="bank.html" id="back">‹ 回去</a><h1>投资卡<small>INVESTMENT CARDS</small></h1><span style="width:48px"></span></div>
 
   <div class="bar">
@@ -111,19 +121,25 @@
   </section>
 
   <section class="pane" id="pane-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
-    <div class="hint">每张卡按 0.1 股起买，一张卡共 10 股<br>要卖的时候，得等月光指数走到卡上写的那一段</div>
+    <div class="hint">每张卡按 0.1 股起买，一张卡共 10 股<br>要卖的时候，须等月光指数到达卡标注的区间</div>
 
-    <div class="tomarket"><a href="market.html">要卖的时候，去市场的窗口 ›</a></div>
+    <div class="tomarket"><a href="market.html">要卖的时候，去市场 ›</a></div>
 
     <div class="cards" id="cards"></div>
   </section>
 
 
   <script src="assets/js/card-pool.js?v=2026112003"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802"></script>
-  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/common.js?v=2026100802" data-turbo-eval="false"></script>
+  <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
   <script>
     (function () {
+      /* Turbo 换页：上次进来开的轮询先清掉，离开页面时也清掉 */
+      if (window.__investTimer) clearInterval(window.__investTimer);
+      window.__investTimer = 0;
+      if (window.onPageLeave) window.onPageLeave(function () {
+        if (window.__investTimer) { clearInterval(window.__investTimer); window.__investTimer = 0; }
+      });
       const $ = id => document.getElementById(id);
       const PREVIEW = new URLSearchParams(location.search).has('preview');
       // 卡池数值统一放在 assets/js/card-pool.js
@@ -243,7 +259,7 @@
         if (!MW) {
           MW = true;
           const mw = document.createElement('script');
-          mw.src = 'https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026110222';
+          mw.src = 'https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802';
           document.body.appendChild(mw);
         }
 
@@ -324,7 +340,7 @@
 
       load();
       // 行情每 30 秒刷一次（卡价是活的）
-      setInterval(function () {
+      window.__investTimer = setInterval(function () {
         if (document.visibilityState === 'visible') loadQuotes();
       }, 30000);
       // 从详情页退回时（bfcache）重新讀一次，余额和持仓才是新的
@@ -334,5 +350,8 @@
       });
     })();
   </script>
+  <script src="assets/js/christmas.js?v=2026121806" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-patch.js?v=2026121805" data-turbo-eval="false" defer></script>
+  <script src="assets/js/turbo-init.js?v=2026121810" data-turbo-eval="false" defer></script>
 </body>
 </html>

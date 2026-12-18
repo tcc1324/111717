@@ -222,15 +222,18 @@
     body = document.getElementById('butlerBody');
     input = document.getElementById('butlerInput');
 
-    // ===== 悬浮球：可拖到任意位置，松手吸附到左右两侧（铃儿 2026-10-28） =====
+    // ===== 悬浮球：可拖到页面任意位置，松手停在原地（不再吸附左右两侧） =====
     const LS_POS = 'park.butler.pos';
     const FAB = 44;
     const PAD = 8;
     const SIDE_GAP = 14;
-    let fabSide = 'right';
-    let fabY = window.innerHeight - FAB - 16;
+    let fabX = 0, fabY = 0;
     let posCustom = false;   // 没拖过之前，完全交给 CSS 的右下角默认位置
 
+    function clampX(x) {
+      const max = Math.max(PAD, window.innerWidth - FAB - PAD);
+      return Math.min(Math.max(PAD, x), max);
+    }
     function clampY(y) {
       const max = Math.max(PAD, window.innerHeight - FAB - PAD);
       return Math.min(Math.max(PAD, y), max);
@@ -240,63 +243,77 @@
       if (side === 'left') { win.style.left = PAD + 'px'; win.style.right = 'auto'; }
       else { win.style.right = SIDE_GAP + 'px'; win.style.left = 'auto'; }
     }
-    function placeFab(side, y) {
-      fab.style.left = 'auto'; fab.style.right = 'auto'; fab.style.bottom = 'auto';
-      fab.style.top = clampY(y) + 'px';
-      if (side === 'left') fab.style.left = PAD + 'px';
-      else fab.style.right = SIDE_GAP + 'px';
-      syncWin(side);
+    function placeFab(x, y) {
+      const cx = clampX(x), cy = clampY(y);
+      fab.style.right = 'auto'; fab.style.bottom = 'auto';
+      fab.style.left = cx + 'px'; fab.style.top = cy + 'px';
+      syncWin(cx + FAB / 2 < window.innerWidth / 2 ? 'left' : 'right');
     }
     function savePos() {
-      try { localStorage.setItem(LS_POS, JSON.stringify({ side: fabSide, y: fabY })); } catch (e) {}
+      try { localStorage.setItem(LS_POS, JSON.stringify({ x: fabX, y: fabY })); } catch (e) {}
     }
     (function restorePos() {
       try {
         const p = JSON.parse(localStorage.getItem(LS_POS) || 'null');
-        if (p && (p.side === 'left' || p.side === 'right') && typeof p.y === 'number') {
-          fabSide = p.side; fabY = p.y; posCustom = true;
+        if (p && typeof p.x === 'number' && typeof p.y === 'number') {
+          fabX = p.x; fabY = p.y; posCustom = true;
+        } else if (p && (p.side === 'left' || p.side === 'right') && typeof p.y === 'number') {
+          /* 旧数据（只记左右侧 + y）：换算成自由坐标接着用 */
+          fabX = p.side === 'left' ? PAD : window.innerWidth - FAB - SIDE_GAP;
+          fabY = p.y; posCustom = true;
         }
       } catch (e) {}
-      if (posCustom) placeFab(fabSide, fabY);
+      if (posCustom) placeFab(fabX, fabY);
       else syncWin('right');
     })();
 
     let dragId = null, dragX = 0, dragY0 = 0, dragL = 0, dragT = 0, dragMoved = false, suppressClick = false;
-    fab.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
-      const r = fab.getBoundingClientRect();
-      dragId = e.pointerId; dragX = e.clientX; dragY0 = e.clientY;
-      dragL = r.left; dragT = r.top; dragMoved = false;
-      fab.classList.add('dragging');
-      try { fab.setPointerCapture(dragId); } catch (err) {}
-    });
-    fab.addEventListener('pointermove', (e) => {
+    function onDragMove(e) {
       if (dragId === null || e.pointerId !== dragId) return;
       const dx = e.clientX - dragX, dy = e.clientY - dragY0;
       if (!dragMoved && Math.abs(dx) + Math.abs(dy) < 6) return;  // 手指几乎没动，就当是点击
       dragMoved = true;
-      const maxX = Math.max(PAD, window.innerWidth - FAB - PAD);
-      const x = Math.min(Math.max(PAD, dragL + dx), maxX);
+      const x = clampX(dragL + dx);
       const y = clampY(dragT + dy);
       fab.style.right = 'auto'; fab.style.bottom = 'auto';
       fab.style.left = x + 'px'; fab.style.top = y + 'px';
       syncWin(x + FAB / 2 < window.innerWidth / 2 ? 'left' : 'right');
-    });
-    function endDrag() {
-      if (dragId === null) return;
-      dragId = null;
-      fab.classList.remove('dragging');
-      const r = fab.getBoundingClientRect();
-      fabSide = (r.left + FAB / 2 < window.innerWidth / 2) ? 'left' : 'right';
-      fabY = clampY(r.top);
-      posCustom = true;
-      placeFab(fabSide, fabY);   // 吸附到最近的一侧
-      savePos();
-      if (dragMoved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 320); }
+      if (e.cancelable) e.preventDefault();
     }
-    fab.addEventListener('pointerup', endDrag);
-    fab.addEventListener('pointercancel', endDrag);
-    window.addEventListener('resize', () => { if (!posCustom) return; fabY = clampY(fabY); placeFab(fabSide, fabY); });
+    function endDrag(e) {
+      if (dragId === null) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== dragId) return;
+      dragId = null;
+      window.removeEventListener('pointermove', onDragMove, true);
+      window.removeEventListener('pointerup', endDrag, true);
+      window.removeEventListener('pointercancel', endDrag, true);
+      fab.classList.remove('dragging');
+      /* 只是点了一下（没拖动）：保持原位，不要把默认的右下角定位改成写死的 top，
+         否则手机键盘一弹一收，球就永远停在更高的地方了 */
+      if (!dragMoved) return;
+      const r = fab.getBoundingClientRect();
+      fabX = clampX(r.left); fabY = clampY(r.top);
+      posCustom = true;
+      placeFab(fabX, fabY);   // 松手停在当前位置，不吸附两侧
+      savePos();
+      suppressClick = true; setTimeout(() => { suppressClick = false; }, 320);
+    }
+    /* 不要在 pointerdown 里 setPointerCapture：捕获会把随后的 click 目标改成外层 div，
+       里面的按钮就收不到点击、聊天窗点不开。和音乐球一样改挂 window 监听，拖多快都跟得上 */
+    fab.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (dragId !== null) endDrag();
+      const r = fab.getBoundingClientRect();
+      dragId = e.pointerId; dragX = e.clientX; dragY0 = e.clientY;
+      dragL = r.left; dragT = r.top; dragMoved = false;
+      fab.classList.add('dragging');
+      window.addEventListener('pointermove', onDragMove, true);
+      window.addEventListener('pointerup', endDrag, true);
+      window.addEventListener('pointercancel', endDrag, true);
+    });
+    /* resize（含手机键盘弹出/收起）只做临时视觉夹取，不改保存的坐标：
+       键盘收起后回到原来记下的位置，不会越跳越高 */
+    window.addEventListener('resize', () => { if (!posCustom) return; placeFab(fabX, fabY); });
 
     btn.onclick = () => {
       if (suppressClick) return;            // 刚拖完松手，不要顺手打开聊天窗
