@@ -1,4 +1,4 @@
-/* 版本 2026121810
+/* 版本 2026121902
  * Turbo 页面级初始化：主题类切换、轻量页关闭拦截
  * 注意：本文件挂 data-turbo-eval="false"，只在首屏执行一次；换页逻辑走 turbo:load
  */
@@ -7,6 +7,12 @@
   window.__turboInit = true;
 
   var THEMED = ['index.html', 'login.html', 'register.html', 'reset.html', 'park.html', 'play.html', 'me.html', 'about.html', 'shop.html', 'article.html', 'course.html', 'yuniao.html'];
+  /* 书店三模块（文章/课程/语鸟）：自带页内路由、页内历史层，页面又大。
+     一律整页加载，不走 Turbo 无刷新换页——之前多次「一直加载、点不开」都是
+     Turbo 的 visit/renderPromise 卡死或 aria-busy 挂着，整页加载最稳。 */
+  var FULL_PAGES = ['article.html', 'course.html', 'yuniao.html'];
+  /* 在书店区域里也停掉 Turbo Drive：链接点击直接走浏览器整页跳转 */
+  var BOOKSHOP = ['shop.html'].concat(FULL_PAGES);
   var target = location.href;
 
   function pageName(u) {
@@ -41,6 +47,11 @@
       var has = Array.prototype.some.call(root.querySelectorAll('script[src]'), function (s) { return s.src.indexOf(n) >= 0; });
       if (!has) full = false;
     });
+    /* 书店/文章/课程/语鸟：Drive 一律关掉，站内链接全部整页跳转。
+       （语鸟页下面另有额外处理：停掉 Turbo 历史接管 + 返回兜底） */
+    if (document.body && BOOKSHOP.indexOf(document.body.dataset.page || '') >= 0) {
+      full = false;
+    }
     /* 语鸟是一整页一次性启动的大脚本（顶层 await、全局状态都在闭包里），Turbo 二次执行会叠出两套实例。
        所以语鸟页里把 Drive 关掉：站内链接全部整页跳转，离开时旧环境直接销毁。 */
     if (document.body && document.body.dataset.page === 'yuniao.html') {
@@ -105,18 +116,39 @@
     setTimeout(finishSamePageVisit, 400);
   });
 
+  /* Turbo 卡死看门狗：visit 发起 8 秒还没进入渲染（请求挂住 / renderPromise 卡死），
+     就放弃 Turbo，改走整页加载——绝不能让人对着「一直加载」干等。 */
+  var visitWatch = 0;
+  function clearVisitWatch() {
+    if (visitWatch) { clearTimeout(visitWatch); visitWatch = 0; }
+  }
   document.addEventListener('turbo:visit', function (e) {
     target = (e.detail && e.detail.url) || location.href;
+    clearVisitWatch();
+    var url = target;
+    visitWatch = setTimeout(function () {
+      visitWatch = 0;
+      try {
+        var nav = window.Turbo && window.Turbo.session && window.Turbo.session.navigator;
+        var v = nav && nav.currentVisit;
+        if (!v || v.state !== 'started') return;
+        hardGo(url);
+      } catch (e) { }
+    }, 8000);
   });
+  ['turbo:render', 'turbo:load'].forEach(function (n) {
+    document.addEventListener(n, clearVisitWatch);
+  });
+
   document.addEventListener('turbo:before-render', function (e) {
     var cur = document.body && document.body.dataset.page;
     var nb = e.detail && e.detail.newBody;
     var tgt = (nb && nb.dataset && nb.dataset.page) || pageName(target || location.href);
-    /* 从语鸟离开改走整页：别让语鸟的旧实例留在内存里；进入语鸟仍走 Turbo（同文档换页，音乐不断）。
+    /* 进入文章/课程/语鸟一律整页加载；从语鸟离开也整页：别让语鸟的旧实例留在内存里。
        注意：这里不能用 preventDefault() —— 被拦截的渲染会一直等 resume，
        view.renderPromise 永不结束，之后任何访问都卡在 await renderPromise（页面一直转圈）。
        改为接管渲染这一步（detail.render）：管线正常收尾，同时整页跳转。 */
-    if (cur === 'yuniao.html' && tgt !== 'yuniao.html') {
+    if (FULL_PAGES.indexOf(tgt) >= 0 || (cur === 'yuniao.html' && tgt !== 'yuniao.html')) {
       var dst = target || location.href;
       if (e.detail) e.detail.render = function () { hardGo(dst); };
       else hardGo(dst);
@@ -129,9 +161,23 @@
       try { window.__shopSyncTab(); } catch (e) { }
     }
   }
+  /* 指向文章/课程/语鸟的链接打上 data-turbo="false"：点击直接走浏览器整页跳转，
+     免得 Turbo 先把整页（800KB+）fetch 一遍再被 before-render 拦去整页下第二遍 */
+  function tagFullLinks(root) {
+    try {
+      var list = (root || document).querySelectorAll('a[href]');
+      for (var i = 0; i < list.length; i++) {
+        var p = pageName(list[i].getAttribute('href'));
+        if (FULL_PAGES.indexOf(p) >= 0 && list[i].getAttribute('data-turbo') !== 'false') {
+          list[i].setAttribute('data-turbo', 'false');
+        }
+      }
+    } catch (e) { }
+  }
   document.addEventListener('turbo:load', function () {
     applyTheme(location.href);
     applyDrive();
+    tagFullLinks(document);
     if (typeof window.__xmasTurbo === 'function') window.__xmasTurbo();
     syncShopTab();
   });
@@ -147,4 +193,6 @@
   /* 首屏也要生效：不能只等 turbo:load */
   applyTheme(location.href);
   applyDrive();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { tagFullLinks(document); });
+  else tagFullLinks(document);
 })();
