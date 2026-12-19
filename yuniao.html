@@ -1067,7 +1067,8 @@ function h(tag,props,...kids){
   Element.prototype.append=function(...kids){return raw.apply(this,kids.filter(k=>k!=null&&k!==false));};
 })();
 const uid=()=>Math.random().toString(36).slice(2,10);
-const str=(v,max)=>String(v==null?'':v).replace(/[\u0000-\u0008\u000b-\u001f]/g,' ').trim().slice(0,max);
+const cut=(t,max)=>{t=String(t==null?'':t);if(t.length<=max)return t;t=t.slice(0,max);const c=t.charCodeAt(t.length-1);return c>=0xD800&&c<=0xDFFF?t.slice(0,-1):t;};   /* 截断时别把一个字（emoji 是两个字）劈成半个，不然会冒出 � / 问号乱码 */
+const str=(v,max)=>cut(String(v==null?'':v).replace(/[\u0000-\u0008\u000b-\u001f]/g,' ').trim(),max);
 const NUM=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 const mark=i=>i<NUM.length?NUM[i]:String(i+1);
 const two=n=>String(n).padStart(2,'0');
@@ -2193,7 +2194,7 @@ function normalizeWork(r,fresh,isPub){
     const seen=new Set();
     nd.choices=cs.filter(c=>c&&typeof c==='object').map(c=>{
       const to=str(c.to,40);
-      const html=sanitizeInline(c.html!=null&&c.html!==''?(oldRv?migHtml(c.html):String(c.html)).slice(0,4000):esc(str(c.text,200)));
+      const html=sanitizeInline(c.html!=null&&c.html!==''?cut(oldRv?migHtml(c.html):String(c.html),4000):esc(str(c.text,200)));
       let cid=str(c.id,40)||uid();
       if(seen.has(cid))cid=uid();
       seen.add(cid);
@@ -2205,7 +2206,7 @@ function normalizeWork(r,fresh,isPub){
         if(g.type==='card'&&cardIds.has(g.card))gate={type:'card',card:g.card,words:[],mode};
         else if(g.type==='input')gate={type:'input',card:'',words:cap(g.words,20).map(t=>str(t,20)).filter(Boolean),mode};
       }
-      return {id:cid,script:str(c.script,3000),html,text:plain(html).trim().slice(0,200),to:used.has(to)?to:'',grants,draw:normDraw(c.draw,cardIds),gate,routes:cap(c.routes,8),mark:typeof c.mark==='string'?str(c.mark,6):null,markColor:okColor(c.markColor)?String(c.markColor).toLowerCase():null,reveal:['none','type','fade'].includes(c.reveal)?c.reveal:'',rvSpeed:sp(c.rvSpeed),sound:okSnd(c.sound)};
+      return {id:cid,script:str(c.script,3000),html,text:cut(plain(html).trim(),200),to:used.has(to)?to:'',grants,draw:normDraw(c.draw,cardIds),gate,routes:cap(c.routes,8),mark:typeof c.mark==='string'?str(c.mark,6):null,markColor:okColor(c.markColor)?String(c.markColor).toLowerCase():null,reveal:['none','type','fade'].includes(c.reveal)?c.reveal:'',rvSpeed:sp(c.rvSpeed),sound:okSnd(c.sound)};
     });
   });
   const sets=normSets(r.sets,{ach:achIds,cards:cardIds,events:eventIds});
@@ -4962,7 +4963,7 @@ function armButton(btn,label,armedLabel,action){
   let t=null;
   btn.textContent=label;
   btn.onclick=()=>{
-    if(t){clearTimeout(t);t=null;action();return;}
+    if(t){clearTimeout(t);t=null;btn.textContent=label;btn.classList.remove('armed');action();return;}
     btn.textContent=armedLabel;btn.classList.add('armed');
     t=setTimeout(()=>{t=null;btn.textContent=label;btn.classList.remove('armed');},3000);
   };

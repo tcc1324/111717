@@ -343,6 +343,8 @@ svg .ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stro
 .tsep{flex:0 0 auto;width:0;height:1.3rem;border-left:1.5px dashed var(--line);margin:0 .25rem}
 .ctx{max-width:640px;margin:0 auto;display:flex;gap:.4rem;flex-wrap:wrap;padding:.4rem max(18px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-bottom:1.5px dashed var(--line)}
 .ctx button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
+.imgdel{position:absolute;z-index:70;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #fff;background:#e2584a;color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.imgdel[hidden]{display:none}
 #chEd{position:relative;min-height:46vh;outline:0;padding:1rem 0 4rem;caret-color:var(--acc)}
 #chEd:empty::before,#chEd.blank::before{content:attr(data-ph);color:var(--ink2);opacity:.6;pointer-events:none;position:absolute}
 #chEd figcaption:empty::before{content:"添加图注（可以不填）";opacity:.45}
@@ -768,6 +770,17 @@ html.shopen,html.shopen body{overflow:hidden}
 .opt-go{font-size:1.6rem;color:var(--ink2);line-height:1}
 .form-h{margin:.2rem 0 1rem;padding-bottom:.45rem;border-bottom:3px double var(--pencil);font-family:var(--f-serif);font-weight:900;font-size:1.25rem;letter-spacing:.12em}
 .form-tip{color:var(--ink2);font-size:.85rem;line-height:1.8;margin-top:.9rem}
+/* —— 开课 · 草稿 —— */
+.nwd{margin-top:1.8rem}
+.nwd-h{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .6rem;padding-bottom:.35rem;border-bottom:2px dashed var(--pencil);font-family:var(--f-serif);font-weight:900;letter-spacing:.12em;color:var(--ink)}
+.nwd-h small{font-family:var(--f-body);font-weight:400;letter-spacing:0;font-size:.78rem;color:var(--ink2)}
+.nwd-list{display:flex;flex-direction:column;gap:.55rem}
+.nwd-i{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.65rem .8rem;border:1.5px solid color-mix(in srgb,var(--pencil) 55%,transparent);border-radius:8px 5px 9px 6px;background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 -1px color-mix(in srgb,var(--pencil) 22%,transparent)}
+.nwd-i:active{transform:translate(1px,1px);box-shadow:none}
+.nwd-t{flex:1;min-width:0}
+.nwd-t b{display:block;font-family:var(--f-serif);font-weight:800;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nwd-t small{display:block;color:var(--ink2);font-size:.78rem;margin-top:.15rem}
+.nwd-go{color:var(--ink2);font-size:1.3rem;line-height:1}
 .nwtop{display:flex;gap:1rem;align-items:flex-start;margin-bottom:.9rem}
 .nwpv{flex:0 0 6.4rem;width:6.4rem}
 .nwr{flex:1;min-width:0}
@@ -2559,9 +2572,18 @@ var  OPT_SVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" d="M7
 function paneNew(){
   if(!S.canWrite){pane.innerHTML='<div class="empty"><p class="em-t">现在只能阅读</p><p>没有开课的权限。</p></div>';return}
   if(S.newStep==='form')return paneNewForm();
+  /* 没发布的课（草稿）都留在云上，列在这里，点开接着写（2026-12-20） */
+  const drafts=[...S.courses.values()].filter(c=>c.uid===S.uid&&!c.pub).sort((a,b)=>(b.upd||b.ts||0)-(a.upd||a.ts||0));
+  const dhtml=drafts.length?('<div class="nwd"><div class="nwd-h">草稿<small>没写完的课都存着，点开接着写</small></div><div class="nwd-list">'+drafts.map(c=>{
+    const n=countOf(c);const t=+c.upd||+c.ts||0;const d=t?new Date(t):null;
+    const ds=d?(d.getMonth()+1)+'月'+d.getDate()+'日':'';
+    return '<button class="nwd-i" type="button" data-draft="'+esc(c.id)+'"><span class="nwd-t"><b>'+esc(c.title||'未命名课程')+'</b><small>'+n.nl+' 课 · '+n.nc+' 节'+(ds?' · 更新于 '+ds:'')+' · 未发布</small></span><span class="nwd-go" aria-hidden="true">›</span></button>';
+  }).join('')+'</div></div>'):'';
   pane.innerHTML=`<div class="kai"><p class="kai-lead">自己知道的东西，可以开成一门课，将芝士分享出来。</p>
-   <button class="opt" id="optOwn" type="button"><span class="opt-i">${OPT_SVG}</span><span class="opt-t"><b>开一门自己的课程</b><small>起个课程名，排好课和章节，再写每一节</small></span><span class="opt-go" aria-hidden="true">›</span></button></div>`;
+   <button class="opt" id="optOwn" type="button"><span class="opt-i">${OPT_SVG}</span><span class="opt-t"><b>开一门自己的课程</b><small>起个课程名，排好课和章节，再写每一节</small></span><span class="opt-go" aria-hidden="true">›</span></button>
+   ${dhtml}</div>`;
   $('#optOwn').addEventListener('click',()=>{location.hash='#newc'});
+  $$('.nwd-i',pane).forEach(b=>b.addEventListener('click',()=>{location.hash='#x-'+b.dataset.draft}));
 }
 function paneNewForm(){
   let color=Math.floor(Math.random()*6);
@@ -3079,19 +3101,72 @@ function tblOps(cell){
     delTbl:()=>table.remove()
   };
 }
+/* 图片右上角的 × + 图注完成确认（2026-12-20） */
+var imgX=document.createElement('button');imgX.type='button';imgX.id='imgDel';imgX.className='imgdel';imgX.setAttribute('aria-label','删除图片');imgX.textContent='×';imgX.hidden=true;document.body.appendChild(imgX);
+function delSelImg(){const im=E.sel;if(!im||!ed.contains(im))return;const f=im.closest('figure');(f||im).remove();E.sel=null;touch();updateCtx()}
+imgX.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();delSelImg()});
+imgX.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+function syncImgDel(){
+  if(!imgX)return;
+  if(E.sel&&ed.contains(E.sel)&&ed.offsetWidth>0){
+    const r=E.sel.getBoundingClientRect();
+    if(r.width>1&&r.height>1){
+      imgX.hidden=false;
+      imgX.style.left=Math.max(2,Math.min(window.scrollX+window.innerWidth-32,r.right+window.scrollX-14))+'px';
+      imgX.style.top=Math.max(2,r.top+window.scrollY-14)+'px';
+      return;
+    }
+  }
+  imgX.hidden=true;
+}
+window.addEventListener('scroll',syncImgDel,{passive:true});
+window.addEventListener('resize',syncImgDel);
+/* 光标在 figcaption 里时返回那个图注 */
+function selFigcap(){
+  const s=getSelection();if(!s.rangeCount||!s.anchorNode)return null;
+  const n=s.anchorNode,el=n.nodeType===1?n:n.parentElement;
+  if(!el||!ed.contains(el))return null;
+  const c=el.closest?el.closest('figcaption'):null;
+  return c&&ed.contains(c)?c:null;
+}
+/* 结束图注：把光标挪到图片下面那段正文（没有就补一段），并清掉图片选中态 */
+function leaveFigcap(cap){
+  const fig=cap&&cap.closest('figure');if(!fig||!ed.contains(fig))return;
+  let nx=fig.nextElementSibling;
+  if(!nx||!/^(P|DIV|H2|H3|H4|BLOCKQUOTE|UL|OL|PRE)$/.test(nx.tagName)){
+    nx=document.createElement('p');nx.appendChild(document.createElement('br'));fig.after(nx);
+  }
+  const r=document.createRange();r.selectNodeContents(nx);r.collapse(true);
+  const s=getSelection();s.removeAllRanges();s.addRange(r);
+  E.sel=null;$$('img.sel',ed).forEach(i=>i.classList.remove('sel'));
+  ed.focus();touch();updateCtx();
+}
+/* 图注里按回车：光标在末尾就直接结束图注回到正文；在中间就正常换行 */
+ed.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;
+  const cap=selFigcap();if(!cap)return;
+  const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return;
+  const r=document.createRange();r.setStart(s.anchorNode,s.anchorOffset);r.setEnd(cap,cap.childNodes.length);
+  if(r.toString().replace(/\u200b/g,'').trim())return;
+  e.preventDefault();leaveFigcap(cap);
+});
 /* 图片 / 表格的小工具条 */
 function updateCtx(){
   let h='';const s=getSelection();
-  if(E.sel&&ed.contains(E.sel)){h='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>'}
+  const cap=selFigcap();
+  if(cap){h='<button data-a="capok">✓ 图注写完了</button>'}
+  else if(E.sel&&ed.contains(E.sel)){h='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>'}
   else{
     const cell=s.anchorNode&&ed.contains(s.anchorNode)?(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement).closest('td,th'):null;
     if(cell)h='<button data-a="tr">＋ 行</button><button data-a="tc">＋ 列</button><button data-a="dr">－ 行</button><button data-a="dc">－ 列</button><button data-a="dt">删除表格</button>';
   }
   ctx.innerHTML=h;ctx.hidden=!h;
+  syncImgDel();
 }
 ctx.addEventListener('mousedown',e=>e.preventDefault());
 ctx.addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  if(a==='capok'){const c=selFigcap();if(c)leaveFigcap(c);return;}
   if(a[0]==='i'&&E.sel){
     const im=E.sel;
     if(a==='is')im.setAttribute('data-w','s');if(a==='im')im.setAttribute('data-w','m');if(a==='if')im.removeAttribute('data-w');
