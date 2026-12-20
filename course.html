@@ -3151,9 +3151,10 @@ ed.addEventListener('keydown',e=>{
   e.preventDefault();leaveFigcap(cap);
 });
 /* 图片 / 表格的小工具条 */
+var capRef=null;   /* 光标在哪个图注里，就记住它；点「写完」时选区丢了也能用 */
 function updateCtx(){
   let h='';const s=getSelection();
-  const cap=selFigcap();
+  const cap=selFigcap();capRef=cap;
   if(cap){h='<button data-a="capok">✓ 图注写完了</button>'}
   else if(E.sel&&ed.contains(E.sel)){h='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>'}
   else{
@@ -3166,7 +3167,7 @@ function updateCtx(){
 ctx.addEventListener('mousedown',e=>e.preventDefault());
 ctx.addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.a;if(!a)return;
-  if(a==='capok'){const c=selFigcap();if(c)leaveFigcap(c);return;}
+  if(a==='capok'){const c=selFigcap()||(capRef&&ed.contains(capRef)?capRef:null);if(c)leaveFigcap(c);return;}
   if(a[0]==='i'&&E.sel){
     const im=E.sel;
     if(a==='is')im.setAttribute('data-w','s');if(a==='im')im.setAttribute('data-w','m');if(a==='if')im.removeAttribute('data-w');
