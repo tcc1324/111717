@@ -358,6 +358,9 @@ svg .ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stro
 .ctx button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
 .imgdel{position:absolute;z-index:70;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #fff;background:#e2584a;color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .imgdel[hidden]{display:none}
+.imgbar{position:absolute;z-index:75;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:min(92vw,340px);padding:.35rem .45rem;border:1.3px solid var(--cpencil);border-radius:14px;background:var(--cpaper);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.imgbar[hidden]{display:none}
+.imgbar button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
 .capdone{position:absolute;z-index:70;padding:5px 14px;border-radius:999px;border:1.5px solid #c9a876;background:#fff8ec;color:#5f5142;font-size:14px;line-height:1.4;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.14);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .capdone[hidden]{display:none}
 #ed{position:relative;min-height:46vh;outline:0;padding:1rem 0 4rem;caret-color:var(--acc)}
@@ -2037,6 +2040,32 @@ function syncCapDone(){
 }
 window.addEventListener('scroll',syncCapDone,{passive:true});
 window.addEventListener('resize',syncCapDone);
+/* 选中图片时的设置条：浮在图片上方（2026-12-21） */
+var IMG_BTNS='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>';
+var imgBar=document.createElement('div');imgBar.id='imgBar';imgBar.className='imgbar';imgBar.hidden=true;document.body.appendChild(imgBar);
+imgBar.addEventListener('mousedown',e=>e.preventDefault());
+imgBar.addEventListener('click',e=>{
+  const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  const im=E.sel;if(!im||!ed.contains(im))return;
+  if(a==='is')im.setAttribute('data-w','s');
+  if(a==='im')im.setAttribute('data-w','m');
+  if(a==='if')im.removeAttribute('data-w');
+  if(a==='ia'){const f=im.closest('figure');const c=f&&f.querySelector('figcaption');if(c){const r=document.createRange();r.selectNodeContents(c);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);ed.focus()}}
+  if(a==='id'){const f=im.closest('figure');(f||im).remove();E.sel=null}
+  touch();updateCtx();
+});
+function syncImgBar(){
+  if(!imgBar||imgBar.hidden)return;
+  const im=E.sel;
+  if(!im||!ed.contains(im)||ed.offsetWidth<=0){imgBar.hidden=true;return}
+  const r=im.getBoundingClientRect();
+  if(r.width<=1||r.height<=1){imgBar.hidden=true;return}
+  const bw=imgBar.offsetWidth||220,bh=imgBar.offsetHeight||38;
+  imgBar.style.left=Math.max(6,Math.min(window.scrollX+window.innerWidth-bw-6,r.left+window.scrollX+(r.width-bw)/2))+'px';
+  imgBar.style.top=Math.max(6,r.top+window.scrollY-bh-8)+'px';
+}
+window.addEventListener('scroll',syncImgBar,{passive:true});
+window.addEventListener('resize',syncImgBar);
 /* 光标在 figcaption 里时返回那个图注 */
 function selFigcap(){
   const s=getSelection();if(!s.rangeCount||!s.anchorNode)return null;
@@ -2074,17 +2103,19 @@ ed.addEventListener('keydown',e=>{
 });
 var capRef=null;   /* 光标在哪个图注里，就记住它；点「写完」时选区丢了也能用 */
 function updateCtx(){
-  var h='';const s=getSelection();
+  var h='',ih='';const s=getSelection();
   const cap=selFigcap();capRef=cap;
   if(cap){h=''}
-  else if(E.sel&&ed.contains(E.sel)){h='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>'}
+  else if(E.sel&&ed.contains(E.sel)){ih=IMG_BTNS}
   else{
     const cell=s.anchorNode&&ed.contains(s.anchorNode)?(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement).closest('td,th'):null;
     if(cell)h='<button data-a="tr">＋ 行</button><button data-a="tc">＋ 列</button><button data-a="dr">－ 行</button><button data-a="dc">－ 列</button><button data-a="dt">删除表格</button>';
   }
   ctx.innerHTML=h;ctx.hidden=!h;
+  imgBar.innerHTML=ih;imgBar.hidden=!ih;
   syncImgDel();
   syncCapDone();
+  syncImgBar();
 }
 ctx.addEventListener('mousedown',e=>e.preventDefault());
 ctx.addEventListener('click',e=>{
