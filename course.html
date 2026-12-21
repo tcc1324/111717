@@ -343,8 +343,6 @@ svg .ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stro
 .tsep{flex:0 0 auto;width:0;height:1.3rem;border-left:1.5px dashed var(--line);margin:0 .25rem}
 .ctx{max-width:640px;margin:0 auto;display:flex;gap:.4rem;flex-wrap:wrap;padding:.4rem max(18px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-bottom:1.5px dashed var(--line)}
 .ctx button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
-.imgdel{position:absolute;z-index:70;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #fff;background:#e2584a;color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.imgdel[hidden]{display:none}
 .imgbar{position:absolute;z-index:75;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:min(92vw,340px);padding:.35rem .45rem;border:1.3px solid var(--cpencil);border-radius:14px;background:var(--cpaper);box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .imgbar[hidden]{display:none}
 .imgbar button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
@@ -3105,26 +3103,7 @@ function tblOps(cell){
     delTbl:()=>table.remove()
   };
 }
-/* 图片右上角的 × + 图注完成确认（2026-12-20） */
-var imgX=document.createElement('button');imgX.type='button';imgX.id='imgDel';imgX.className='imgdel';imgX.setAttribute('aria-label','删除图片');imgX.textContent='×';imgX.hidden=true;document.body.appendChild(imgX);
-function delSelImg(){const im=E.sel;if(!im||!ed.contains(im))return;const f=im.closest('figure');(f||im).remove();E.sel=null;touch();updateCtx()}
-imgX.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();delSelImg()});
-imgX.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
-function syncImgDel(){
-  if(!imgX)return;
-  if(E.sel&&ed.contains(E.sel)&&ed.offsetWidth>0){
-    const r=E.sel.getBoundingClientRect();
-    if(r.width>1&&r.height>1){
-      imgX.hidden=false;
-      imgX.style.left=Math.max(2,Math.min(window.scrollX+window.innerWidth-32,r.right+window.scrollX-14))+'px';
-      imgX.style.top=Math.max(2,r.top+window.scrollY-14)+'px';
-      return;
-    }
-  }
-  imgX.hidden=true;
-}
-window.addEventListener('scroll',syncImgDel,{passive:true});
-window.addEventListener('resize',syncImgDel);
+/* 图注完成确认（2026-12-20） */
 
 /* 图注下面的「完成」按钮（2026-12-21） */
 var capDone=document.createElement('button');capDone.type='button';capDone.id='capDone';capDone.className='capdone';capDone.textContent='完成';capDone.hidden=true;document.body.appendChild(capDone);
@@ -3221,7 +3200,6 @@ function updateCtx(){
   }
   ctx.innerHTML=h;ctx.hidden=!h;
   imgBar.innerHTML=ih;imgBar.hidden=!ih;
-  syncImgDel();
   syncCapDone();
   syncImgBar();
 }
