@@ -19,7 +19,7 @@
   <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/auth.js?v=2026100802" data-turbo-eval="false"></script>
   <script src="assets/js/shop-pay.js?v=2026121901"></script>
   <script>/* 测试环境（jsdom）没有滚动实现，统一兜底 */if(/jsdom/i.test(navigator.userAgent)){window.scrollTo=function(){};window.scrollBy=function(){};window.scroll=function(){}}</script>
-  <script src="assets/js/course-backend.js?v=2026121901"></script>
+  <script src="assets/js/course-backend.js?v=2026122101"></script>
   <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/butler.js?v=2026121802" data-turbo-eval="false"></script>
   <script src="https://zvuvncxdyxsgiqurkork.supabase.co/storage/v1/object/public/static/js/music-widget.js?v=2026121802" data-turbo-eval="false"></script>
 
@@ -2251,6 +2251,7 @@ async function ensureNames(root){
 var  thaw=o=>o==null?o:JSON.parse(JSON.stringify(o));
 var  Store={
   subscribe(){
+    if(S._subbed)return;S._subbed=true;   /* 只订阅一次；离开页面时 __kcOnStop 会复位 */
     if(S.mode==='db'){
       S.db.collection('courses').limit(300).onSnapshot(snap=>{
         const m=new Map();snap.docs.forEach(d=>m.set(d.id,Object.assign({id:d.id},thaw(d.data()))));
@@ -3789,17 +3790,27 @@ $('#xvPub').addEventListener('click',async()=>{
       try{
         if(user){
           S.uid=(await user.id())||'anon';
-          try{const me=await user.me();if(me&&me.name)S.myName=me.name}catch(e){}
-          try{const cw=await user.can('data.write');S.canWrite=cw!==false}catch(e){}
-          try{S.isAdmin=!!((await user.canEdit())||(await user.isOwner()))}catch(e){S.isAdmin=false}
-        }else{S.uid='anon';S.isAdmin=false}
-        if(S.uid==='anon')S.canWrite=false;
-        if(S.uid!=='anon'){try{const d=await db.doc('data/users/'+S.uid+'/prefs').get();S.prefsOk=true;S.joined=(d.exists&&Array.isArray(d.data().joined))?d.data().joined:[]}catch(e){}}
+          if(S.uid!=='anon'){
+            /* 课程列表 / 资料 / 权限 / 选课偏好同时发出，不再一个个等（2026-12-21） */
+            try{Store.subscribe()}catch(e){}
+            const [meR,cwR,admR,prefR]=await Promise.all([
+              Promise.resolve().then(()=>user.me()).catch(()=>null),
+              Promise.resolve().then(()=>user.can('data.write')).catch(()=>undefined),
+              Promise.resolve().then(async()=>!!((await user.canEdit())||(await user.isOwner()))).catch(()=>false),
+              Promise.resolve().then(()=>db.doc('data/users/'+S.uid+'/prefs').get()).catch(()=>null)
+            ]);
+            if(meR&&meR.name)S.myName=meR.name;
+            if(cwR!==undefined)S.canWrite=cwR!==false;
+            S.isAdmin=!!admR;
+            if(prefR){S.prefsOk=true;S.joined=(prefR.exists&&Array.isArray(prefR.data().joined))?prefR.data().joined:[]}
+          }else{S.canWrite=false;S.isAdmin=false}
+        }else{S.uid='anon';S.isAdmin=false;S.canWrite=false}
       }catch(e){}
     }
   }
   } catch(e){ window.__kcAttachErr=String(e&&e.stack||e); } }
   window.__kcAttach=attachHost;
+window.__kcOnStop=function(){S._subbed=false;};   /* 适配器的轮询被停掉时（离开页面），允许重新订阅 */
 
 function ensureHomeLink(){
   if(typeof BOOK_URL!=='undefined'&&BOOK_URL){var _hl=$('#homeLink');if(_hl){_hl.href=BOOK_URL;_hl.hidden=false;_hl.removeAttribute('target')}}

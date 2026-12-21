@@ -1,4 +1,4 @@
-/* 版本 2026121361
+/* 版本 2026122101
  * 书店 · 课程的后端适配：把页面里的 window.claude（Firestore 风格 API）接到 Supabase。
  * 路径映射：
  *   courses/{id}                  → public.course
@@ -20,7 +20,7 @@
   var meCache = null, uidCache = null;
   var pollers = [];
 
-  function stopPollers() { pollers.forEach(function (f) { try { f(); } catch (e) { } }); pollers = []; }
+  function stopPollers() { pollers.forEach(function (f) { try { f(); } catch (e) { } }); pollers = []; try { if (window.__kcOnStop) window.__kcOnStop(); } catch (e) { } }
   window.__kcStopPollers = stopPollers;
   document.addEventListener('turbo:before-cache', stopPollers);
   document.addEventListener('turbo:before-render', stopPollers);
@@ -198,10 +198,15 @@
     async function fetchAll() {
       var qs = build();
       if (!qs) return { size: 0, docs: [], sig: '' };
-      var rows = (await json(await api(qs))) || [];
+      var rows, pr = null;
       if (path === 'courses' && uidCache) {
+        /* 课程列表和「买过的课」同时发请求，不再等列表回来才发（2026-12-21） */
+        var pList = Promise.resolve().then(function () { return api(qs); }).then(json);
+        var pBuy = Promise.resolve().then(function () { return api('content_purchase?select=content_id&kind=eq.course&buyer=eq.' + q(uidCache)); }).then(json)
+          .then(function (x) { return x || []; }, function () { return []; });
+        rows = (await pList) || [];
+        pr = await pBuy;
         try {
-          var pr = (await json(await api('content_purchase?select=content_id&kind=eq.course&buyer=eq.' + q(uidCache)))) || [];
           var have = {};
           rows.forEach(function (r) { have[r.id] = 1; });
           var extra = pr.map(function (x) { return x.content_id; }).filter(function (id) { return id && !have[id]; });
@@ -210,6 +215,8 @@
             rows = rows.concat(more);
           }
         } catch (e) { }
+      } else {
+        rows = (await json(await api(qs))) || [];
       }
       var sig = JSON.stringify(rows);
       var docs = rows.map(function (r) {
