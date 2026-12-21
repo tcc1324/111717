@@ -772,8 +772,7 @@ html.shopen,html.shopen body{overflow:hidden}
 .form-tip{color:var(--ink2);font-size:.85rem;line-height:1.8;margin-top:.9rem}
 /* —— 开课 · 草稿 —— */
 .nwd{margin-top:1.8rem}
-.nwd-h{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .6rem;padding-bottom:.35rem;border-bottom:2px dashed var(--pencil);font-family:var(--f-serif);font-weight:900;letter-spacing:.12em;color:var(--ink)}
-.nwd-h small{font-family:var(--f-body);font-weight:400;letter-spacing:0;font-size:.78rem;color:var(--ink2)}
+.nwd-h{margin:0 0 .6rem;font-family:var(--f-serif);font-weight:900;letter-spacing:.12em;color:var(--ink)}
 .nwd-list{display:flex;flex-direction:column;gap:.55rem}
 .nwd-i{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.65rem .8rem;border:1.5px solid color-mix(in srgb,var(--pencil) 55%,transparent);border-radius:8px 5px 9px 6px;background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 -1px color-mix(in srgb,var(--pencil) 22%,transparent)}
 .nwd-i:active{transform:translate(1px,1px);box-shadow:none}
@@ -2574,7 +2573,7 @@ function paneNew(){
   if(S.newStep==='form')return paneNewForm();
   /* 没发布的课（草稿）都留在云上，列在这里，点开接着写（2026-12-20） */
   const drafts=[...S.courses.values()].filter(c=>c.uid===S.uid&&!c.pub).sort((a,b)=>(b.upd||b.ts||0)-(a.upd||a.ts||0));
-  const dhtml=drafts.length?('<div class="nwd"><div class="nwd-h">草稿<small>没写完的课都存着，点开接着写</small></div><div class="nwd-list">'+drafts.map(c=>{
+  const dhtml=drafts.length?('<div class="nwd"><div class="nwd-h">草稿</div><div class="nwd-list">'+drafts.map(c=>{
     const n=countOf(c);const t=+c.upd||+c.ts||0;const d=t?new Date(t):null;
     const ds=d?(d.getMonth()+1)+'月'+d.getDate()+'日':'';
     return '<button class="nwd-i" type="button" data-draft="'+esc(c.id)+'"><span class="nwd-t"><b>'+esc(c.title||'未命名课程')+'</b><small>'+n.nl+' 课 · '+n.nc+' 节'+(ds?' · 更新于 '+ds:'')+' · 未发布</small></span><span class="nwd-go" aria-hidden="true">›</span></button>';
