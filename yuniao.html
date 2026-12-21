@@ -10382,6 +10382,15 @@ function openSheet(build){
   if(!navQuiet)navPush('sheet');
   const first=card.querySelector('textarea,button');if(first)first.focus();
 }
+/* 实在取不到页面源文件时的兜底：用当前页面 DOM 克隆，但把弹层/提示这些临时状态清掉 */
+function liveAppSrc(){
+  try{
+    const c=document.documentElement.cloneNode(true);
+    ['#sheet','#moodScrim','#moodPanel','#toast'].forEach(sel=>{const e=c.querySelector(sel);if(e)e.hidden=true;});
+    const sc=c.querySelector('#sheetCard');if(sc)sc.innerHTML='';
+    return '<!doctype html>\n'+c.outerHTML;
+  }catch(e){return '<!doctype html>\n'+document.documentElement.outerHTML;}
+}
 /* 导出单个网页文件时才取整页 HTML：先取本站页面源文件（跟刚打开时一样干净，走浏览器缓存），失败再用当前页面 */
 async function loadAppSrc(){
   if(APP_SRC)return APP_SRC;
@@ -10396,12 +10405,12 @@ async function loadAppSrc(){
       }finally{if(tm)clearTimeout(tm)}
     }
   }catch(e){}
-  APP_SRC=t||('<!doctype html>\n'+document.documentElement.outerHTML);
+  APP_SRC=t||liveAppSrc();
   return APP_SRC;
 }
 /* 做成单个网页文件：整个阅读程序 + 这部作品的数据（含图片）都在里面，不需要网络 */
 function buildStandalone(w,useDraft){
-  if(!APP_SRC)APP_SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+  if(!APP_SRC)APP_SRC=liveAppSrc();
   const base=useDraft||!w.pub?w:w.pub;
   const imgs={};imgIdsIn(JSON.stringify(Object.assign({},base,{pub:null,history:null}))).forEach(i=>{if(IMGS[i])imgs[i]=IMGS[i];});
   const work=JSON.parse(JSON.stringify(base));
