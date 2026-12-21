@@ -358,6 +358,8 @@ svg .ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stro
 .ctx button{padding:.1rem .7rem;border:1.3px solid var(--cpencil);border-radius:12px 8px 12px 9px;background:var(--cpaper);color:var(--cink);font-size:.85rem}
 .imgdel{position:absolute;z-index:70;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #fff;background:#e2584a;color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .imgdel[hidden]{display:none}
+.capdone{position:absolute;z-index:70;padding:5px 14px;border-radius:999px;border:1.5px solid #c9a876;background:#fff8ec;color:#5f5142;font-size:14px;line-height:1.4;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.14);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.capdone[hidden]{display:none}
 #ed{position:relative;min-height:46vh;outline:0;padding:1rem 0 4rem;caret-color:var(--acc)}
 #ed:empty::before,#ed.blank::before{content:attr(data-ph);color:var(--ink2);opacity:.6;pointer-events:none;position:absolute}
 #ed figcaption:empty::before{content:"添加图注（可以不填）";opacity:.45}
@@ -2012,6 +2014,29 @@ function syncImgDel(){
 }
 window.addEventListener('scroll',syncImgDel,{passive:true});
 window.addEventListener('resize',syncImgDel);
+
+/* 图注下面的「完成」按钮（2026-12-21） */
+var capDone=document.createElement('button');capDone.type='button';capDone.id='capDone';capDone.className='capdone';capDone.textContent='完成';capDone.hidden=true;document.body.appendChild(capDone);
+function finishCap(){const c=selFigcap()||(capRef&&ed.contains(capRef)?capRef:null);if(c)leaveFigcap(c)}
+capDone.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();finishCap()});
+capDone.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+function syncCapDone(){
+  if(!capDone)return;
+  const c=capRef;
+  if(c&&ed.contains(c)&&ed.offsetWidth>0){
+    const r=c.getBoundingClientRect();
+    if(r.width>1||r.height>1){
+      capDone.hidden=false;
+      const bw=capDone.offsetWidth||56;
+      capDone.style.left=Math.max(6,Math.min(window.scrollX+window.innerWidth-bw-6,r.left+window.scrollX+(r.width-bw)/2))+'px';
+      capDone.style.top=(r.bottom+window.scrollY+6)+'px';
+      return;
+    }
+  }
+  capDone.hidden=true;
+}
+window.addEventListener('scroll',syncCapDone,{passive:true});
+window.addEventListener('resize',syncCapDone);
 /* 光标在 figcaption 里时返回那个图注 */
 function selFigcap(){
   const s=getSelection();if(!s.rangeCount||!s.anchorNode)return null;
@@ -2032,21 +2057,26 @@ function leaveFigcap(cap){
   E.sel=null;$$('img.sel',ed).forEach(i=>i.classList.remove('sel'));
   ed.focus();touch();updateCtx();
 }
-/* 图注里按回车：光标在末尾就直接结束图注回到正文；在中间就正常换行 */
-ed.addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;
-  const cap=selFigcap();if(!cap)return;
-  const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return;
-  const r=document.createRange();r.setStart(s.anchorNode,s.anchorOffset);r.setEnd(cap,cap.childNodes.length);
-  if(r.toString().replace(/\u200b/g,'').trim())return;
-  e.preventDefault();leaveFigcap(cap);
-});
 /* 图片 / 表格的小工具条 */
+/* 图注里按回车只是换行（留在同一个图注里，不自动结束） */
+ed.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const cap=selFigcap();if(!cap)return;
+  e.preventDefault();
+  if(!document.execCommand('insertLineBreak')){
+    const s=getSelection();if(!s.rangeCount)return;
+    const br=document.createElement('br'),r=s.getRangeAt(0);
+    r.deleteContents();r.insertNode(br);
+    const r2=document.createRange();r2.setStartAfter(br);r2.collapse(true);
+    s.removeAllRanges();s.addRange(r2);
+  }
+  touch();updateCtx();
+});
 var capRef=null;   /* 光标在哪个图注里，就记住它；点「写完」时选区丢了也能用 */
 function updateCtx(){
   var h='';const s=getSelection();
   const cap=selFigcap();capRef=cap;
-  if(cap){h='<button data-a="capok">✓ 图注写完了</button>'}
+  if(cap){h=''}
   else if(E.sel&&ed.contains(E.sel)){h='<button data-a="is">小图</button><button data-a="im">中图</button><button data-a="if">整行</button><button data-a="ia">写图注</button><button data-a="id">删除图片</button>'}
   else{
     const cell=s.anchorNode&&ed.contains(s.anchorNode)?(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement).closest('td,th'):null;
@@ -2054,11 +2084,11 @@ function updateCtx(){
   }
   ctx.innerHTML=h;ctx.hidden=!h;
   syncImgDel();
+  syncCapDone();
 }
 ctx.addEventListener('mousedown',e=>e.preventDefault());
 ctx.addEventListener('click',e=>{
   var a=e.target.closest('button')?.dataset.a;if(!a)return;
-  if(a==='capok'){const c=selFigcap()||(capRef&&ed.contains(capRef)?capRef:null);if(c)leaveFigcap(c);return;}
   if(a[0]==='i'&&E.sel){
     const im=E.sel;
     if(a==='is')im.setAttribute('data-w','s');if(a==='im')im.setAttribute('data-w','m');if(a==='if')im.removeAttribute('data-w');
