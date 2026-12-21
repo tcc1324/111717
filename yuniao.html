@@ -1035,7 +1035,7 @@ button.tag:focus-visible{outline:2px solid var(--hero-blue);outline-offset:2px}
 (async function(){
 'use strict';
 /* 一开始就把整页的原样存下来：导出「单个网页文件」时用它 */
-const APP_SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+let APP_SRC='';   /* 导出单个网页文件时才取整页 HTML；打开页面时不再复制一份整页源码（2026-12-22） */
 /* 导出的单文件里带着一部作品：这时只当阅读器用，数据另存在带前缀的存储里，不碰别的 */
 const SA=(()=>{try{const e=document.getElementById('qilu-pack');if(!e)return null;const d=JSON.parse(e.textContent);return d&&d.work&&typeof d.work==='object'&&Array.isArray(d.work.nodes)?d:null;}catch(err){return null;}})();
 const KNS=SA?'sa.'+String(SA.work.id||'x').replace(/[^a-z0-9]/gi,'').slice(0,12)+'.':'';
@@ -10382,8 +10382,26 @@ function openSheet(build){
   if(!navQuiet)navPush('sheet');
   const first=card.querySelector('textarea,button');if(first)first.focus();
 }
+/* 导出单个网页文件时才取整页 HTML：先取本站页面源文件（跟刚打开时一样干净，走浏览器缓存），失败再用当前页面 */
+async function loadAppSrc(){
+  if(APP_SRC)return APP_SRC;
+  let t='';
+  try{
+    if(location.protocol==='http:'||location.protocol==='https:'){
+      const ctrl=(typeof AbortController==='function')?new AbortController():null;
+      const tm=ctrl?setTimeout(()=>{try{ctrl.abort()}catch(e){}},4000):0;
+      try{
+        const r=await fetch(location.href,{cache:'force-cache',signal:ctrl?ctrl.signal:undefined});
+        if(r.ok){const x=await r.text();if(x.indexOf('id="qilu-app"')>=0)t=x;}
+      }finally{if(tm)clearTimeout(tm)}
+    }
+  }catch(e){}
+  APP_SRC=t||('<!doctype html>\n'+document.documentElement.outerHTML);
+  return APP_SRC;
+}
 /* 做成单个网页文件：整个阅读程序 + 这部作品的数据（含图片）都在里面，不需要网络 */
 function buildStandalone(w,useDraft){
+  if(!APP_SRC)APP_SRC='<!doctype html>\n'+document.documentElement.outerHTML;
   const base=useDraft||!w.pub?w:w.pub;
   const imgs={};imgIdsIn(JSON.stringify(Object.assign({},base,{pub:null,history:null}))).forEach(i=>{if(IMGS[i])imgs[i]=IMGS[i];});
   const work=JSON.parse(JSON.stringify(base));
@@ -10401,7 +10419,8 @@ function buildStandalone(w,useDraft){
   t.textContent=str(base.title,80)||'作品';
   return '<!doctype html>\n'+doc.documentElement.outerHTML;
 }
-function openStandalone(w){
+async function openStandalone(w){
+  try{await loadAppSrc();}catch(e){}
   const dirty=!!w.pub&&isDirty(w);
   openSheet((card,close)=>{
     const msg=h('p',{class:'muted small',role:'status'});
