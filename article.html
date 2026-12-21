@@ -1941,12 +1941,15 @@ function todoList(){
   if(ul){ul.className='todo';$$('li',ul).forEach(li=>{if(!li.getAttribute('data-done'))li.setAttribute('data-done','0')})}
   afterEdit();
 }
+/* 点图片：只选中图片，不移动光标、不弹输入框（2026-12-21） */
+ed.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('img'))e.preventDefault()});
 ed.addEventListener('click',e=>{
   const li=e.target.closest('ul.todo>li');
   if(li&&e.offsetX<li.getBoundingClientRect().width&&e.clientX<li.getBoundingClientRect().left+26){li.setAttribute('data-done',li.getAttribute('data-done')==='1'?'0':'1');touch()}
   const mj=e.target.closest('.mj');
   if(mj){mathDlg({display:mj.classList.contains('mjd'),tex:mj.getAttribute('data-tex'),node:mj});return}
   const img=e.target.closest('img');
+  if(img)e.preventDefault();
   $$('img.sel',ed).forEach(i=>i.classList.remove('sel'));
   E.sel=null;if(img){img.classList.add('sel');E.sel=img}
   updateCtx();
@@ -2029,7 +2032,7 @@ imgBar.addEventListener('click',e=>{
   if(a==='is')im.setAttribute('data-w','s');
   if(a==='im')im.setAttribute('data-w','m');
   if(a==='if')im.removeAttribute('data-w');
-  if(a==='ia'){const f=im.closest('figure');const c=f&&f.querySelector('figcaption');if(c){const r=document.createRange();r.selectNodeContents(c);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);ed.focus()}}
+  if(a==='ia'){const f=im.closest('figure');const c=f&&f.querySelector('figcaption');if(c){const r=document.createRange();r.selectNodeContents(c);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ed.focus({preventScroll:true})}catch(x){ed.focus()}try{c.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}}
   if(a==='id'){const f=im.closest('figure');(f||im).remove();E.sel=null}
   touch();updateCtx();
 });
@@ -2101,7 +2104,7 @@ ctx.addEventListener('click',e=>{
   if(a[0]==='i'&&E.sel){
     const im=E.sel;
     if(a==='is')im.setAttribute('data-w','s');if(a==='im')im.setAttribute('data-w','m');if(a==='if')im.removeAttribute('data-w');
-    if(a==='ia'){const f=im.closest('figure');const c=f&&f.querySelector('figcaption');if(c){const r=document.createRange();r.selectNodeContents(c);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);ed.focus()}}
+    if(a==='ia'){const f=im.closest('figure');const c=f&&f.querySelector('figcaption');if(c){const r=document.createRange();r.selectNodeContents(c);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ed.focus({preventScroll:true})}catch(x){ed.focus()}try{c.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}}}
     if(a==='id'){const f=im.closest('figure');(f||im).remove();E.sel=null}
     touch();updateCtx();return;
   }
